@@ -59,6 +59,17 @@ jobs:
       - name: OID register must be committed
         run: git diff --exit-code ig/oids.ini
 
+      # Generated outputs repeat terminology display names for TW and zh-TW
+      # that this IG does not use. The page header override in
+      # ig/local-template shows "Taiwan"; the clean-up script drops the build
+      # logs and dependency bundle that carry the names and converts the zh-TW
+      # table label to traditional characters (see its docstring). The check
+      # then scans every file to be published, archives included.
+      - name: Clean generated jurisdiction wording and check it
+        run: |
+          python3 scripts/clean_published_site.py ig/output
+          python3 scripts/check_jurisdiction_wording.py ig/output
+
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ig/output
