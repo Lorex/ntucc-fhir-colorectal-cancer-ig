@@ -7,6 +7,8 @@
    (a bundle of the dependency packages, including the FHIR core languages
    ValueSet; package.tgz is the IG's own package). They are removed from
    full-ig.zip as well.
+   The jurisdiction flag image (assets/images/twn.svg) is removed too: the page
+   header no longer shows a flag.
 2. Converts the zh-TW label the Publisher writes on ValueSet expansion tables
    from simplified to traditional characters. It appears in the ValueSet
    pages, expansions.json/.xml and the zips that copy them.
@@ -28,6 +30,7 @@ DROP_NAMES = {
     "qa-time-report.tsv",
     "package-combined.tgz",
     "package-combined.manifest.json",
+    "twn.svg",  # jurisdiction flag; no page shows it (ig/local-template)
 }
 TEXT_SUFFIXES = {".html", ".htm", ".json", ".xml", ".ttl", ".js", ".txt", ".csv", ".tsv", ".md"}
 # (simplified, traditional)

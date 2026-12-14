@@ -70,17 +70,6 @@
             <br/>
             <span style="display:inline-block;">{{site.data.fhir.ig.version}} - {{status}}
 {% assign igId = site.data.fhir.ig.id | prepend: "ImplementationGuide/" %}
-{% for jurisdiction in site.data.resources[igId].jurisdictions %}
-{% assign jurisdictionName = jurisdiction.name %}
-{% if jurisdiction.flag == 'twn' or jurisdiction.code == 'TW' %}{% assign jurisdictionName = 'Taiwan' %}{% endif %}
-{% if jurisdiction.flag %}
-  <img alt="{{jurisdictionName}} {{site.data.stringsBase[include.lang]['CountryFlag']}}" src="assets/images/{{jurisdiction.flag}}.svg" height="16" title="{{jurisdictionName}}"/>
-{% elsif jurisdiction.code %}
-  <span title="{{jurisdictionName}}">{{jurisdiction.code}}</span>
-{% else %}
-  {{jurisdictionName}}
-{% endif %}
-{% endfor %}
             </span>
           </p>
         </div>

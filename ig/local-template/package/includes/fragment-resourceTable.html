@@ -9,28 +9,7 @@
     </tr>
 {% endif %}
     <tr>
-{% capture newJurisdictions %}
-{% for jurisdiction in site.data.resources[resource_].jurisdictions %}
-{% assign jurisdictionName = jurisdiction.name %}
-{% if jurisdiction.flag == 'twn' or jurisdiction.code == 'TW' %}{% assign jurisdictionName = 'Taiwan' %}{% endif %}
-{% assign foundRes = false %}
-{% for igjur in site.data.resources[igId].jurisdictions %}
-{% if igjur.name == jurisdiction.name %}
-{% assign foundRes = true %}
-{% break %}
-{% endif %}
-{% endfor %}
-{% if foundRes == false %}
-{% if jurisdiction.flag %}
-  <img alt="{{jurisdictionName}} flag" src="assets/images/{{jurisdiction.flag}}.svg" height="16" title="{{jurisdictionName}}"/>
-{% elsif jurisdiction.code %}
-  <span title="{{jurisdictionName}}">{{jurisdiction.code}}</span>
-{% else %}
-  {{jurisdictionName}}
-{% endif %}
-{% endif %}
-{% endfor %}
-{% endcapture %}
+{% capture newJurisdictions %}{% endcapture %}
 {% assign trimmedJurisdictions = newJurisdictions | strip %}
 
 {% assign colspan = 1 %}
