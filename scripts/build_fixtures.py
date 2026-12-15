@@ -447,7 +447,7 @@ def write_measure_reports(results, period):
             "* language = #zh-TW",
             "* status = #complete",
             "* type = #summary",
-            f'* measure = "{CANON}/Measure/{measure_id}|0.2.0-preview.1"',
+            f'* measure = "{CANON}/Measure/{measure_id}|0.2.0-preview.2"',
             '* date = "2026-12-15"',
             f'* period.start = "{period[0]}"',
             f'* period.end = "{period[1]}"',

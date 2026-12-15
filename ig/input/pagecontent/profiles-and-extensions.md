@@ -8,7 +8,7 @@
 
 ## 使用的 TWCR_LF Profiles
 
-下表是大腸癌指標計算實際讀取的 Profiles。各 Profile 一路繼承自 TW Oncology Core 與 TW Core IG，相依的套件與版本見[相依性與智慧財產權](dependencies.html)。
+下表是大腸癌指標計算實際讀取的 Profiles。各 Profile 一路繼承自臺灣腫瘤基礎實作指引（腫瘤基礎 IG）與 TW Core IG，相依的套件與版本見[相依性與智慧財產權](dependencies.html)。
 
 | Resource | TWCR_LF Profile | 指標讀取的內容 |
 |----------|-----------------|----------------|
@@ -40,7 +40,7 @@
 | [惡性息肉病理報告（crc-malignant-polyp-pathology-report）](StructureDefinition-crc-malignant-polyp-pathology-report.html) | TW Core DiagnosticReport | 指標 1 的 12 週起算日來源。category 另要求 `v2-0074#SP`，報告類型為 LOINC 11529-5 |
 | [病理高風險特徵（crc-pathology-high-risk-feature）](StructureDefinition-crc-pathology-high-risk-feature.html) | TW Core 檢驗結果 Observation | 條件 B、C、D。以 LOINC 問題加答案表達。TW Core DiagnosticReport 的 `result` 只能指向檢驗結果 Observation，所以繼承這個 Profile |
 | [大腸鏡高風險特徵（crc-colonoscopy-high-risk-feature）](StructureDefinition-crc-colonoscopy-high-risk-feature.html) | TW Core Observation Clinical Result | 條件 A，來自大腸鏡檢報告，category 為 procedure |
-| [治癒性切除（crc-curative-resection-procedure）](StructureDefinition-crc-curative-resection-procedure.html) | TW Oncology Core 癌症相關處置（`Procedure-cancer-related-twonco`） | 惡性息肉後續的治癒性切除。哪些術式屬於治癒性切除由醫院判定，本指引不列舉 |
+| [治癒性切除（crc-curative-resection-procedure）](StructureDefinition-crc-curative-resection-procedure.html) | 腫瘤基礎 IG 癌症相關處置（`Procedure-cancer-related-twonco`） | 惡性息肉後續的治癒性切除。哪些術式屬於治癒性切除由醫院判定，本指引不列舉 |
 | [外院資料排除宣告（crc-outside-data-exclusion）](StructureDefinition-crc-outside-data-exclusion.html) | FHIR R4 Observation | 收錄資料說明第五點。醫院的管理性宣告，不是臨床結果，所以不繼承 TW Core 的臨床 Observation Profiles |
 {: .grid .rwd-table}
 
@@ -50,7 +50,7 @@
 
 ### 後續移到上游的項目 {#upstream-candidates}
 
-上表的 Profiles，以及代碼系統 `crc-indicator-concept`、`crc-outside-data`，並不是大腸癌獨有的需求（例如外院資料宣告適用於各癌的指標）。這一版先留在本指引，後續會提案移到 TW Oncology Core 或 TWCR_LF，移轉後本指引改為直接使用上游的定義。
+上表的 Profiles，以及代碼系統 `crc-indicator-concept`、`crc-outside-data`，並不是大腸癌獨有的需求（例如外院資料宣告適用於各癌的指標）。這一版先留在本指引，後續會提案移到腫瘤基礎 IG 或 TWCR_LF，移轉後本指引改為直接使用上游的定義。
 
 ### 前一版移除的 Profiles
 
@@ -59,7 +59,7 @@
 | `ColorectalCancerPatient` | 移除，改用 TWCR_LF 的 lf-Patient-profile |
 | `ColorectalCancerPrimaryCondition` | 移除，改用 TWCR_LF 的 lf-PrimaryCancer-profile |
 | `CRCTCRDataItemObservation`（一個欄位一筆 Observation，以 `valueString` 保存原始值） | 移除，改用 TWCR_LF 各欄位的 Profile，原始值由 `TWCRLFCommon."Field"` 讀回 |
-| Extension `crc-histology-morphology-behavior` | 移除，改用 TW Oncology Core 的組織型態與性態 Extension（由 lf-PrimaryCancer-profile 帶入） |
+| Extension `crc-histology-morphology-behavior` | 移除，改用腫瘤基礎 IG 的組織型態與性態 Extension（由 lf-PrimaryCancer-profile 帶入） |
 {: .grid .rwd-table}
 
 ## 指標本身的資源

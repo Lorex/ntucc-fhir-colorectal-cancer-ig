@@ -43,4 +43,4 @@
 
 本指引不規範資料的寫入方式。各資源使用的查詢參數與 `$evaluate-measure` 的用法見[查詢參數與操作定義](searchparameters-and-operations.html)。
 
-不透過 FHIR 伺服器、直接以 CQL 引擎計算的系統不受這份能力聲明約束，做法見 [CQL](cql.html#other-engines)。
+不透過 FHIR 伺服器、直接以 CQL 引擎計算的系統不受這份能力聲明約束，做法見[臨床規則](cql.html#other-engines)。

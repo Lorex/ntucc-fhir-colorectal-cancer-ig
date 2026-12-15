@@ -1,6 +1,6 @@
 {% include disclaimer.md %}
 
-本頁說明本指引的分層架構、包含與不包含的範圍，以及與 TW Core IG、TW Oncology Core IG、臺灣癌症登記長表實作指引（TWCR_LF）的關係。
+本頁說明本指引的分層架構、包含與不包含的範圍，以及與 TW Core IG、臺灣腫瘤基礎實作指引（腫瘤基礎 IG）、臺灣癌症登記長表實作指引（TWCR_LF）的關係。
 
 ## 分層架構
 
@@ -50,11 +50,11 @@
 
 前一版以另一版 TW Core IG 為基礎，並為了該版本臺灣版 ICD-10-CM 代碼系統收錄不全，在自訂的原發腫瘤 Profile 上改用國際 ICD-10-CM。本版不再自訂原發腫瘤 Profile，這項處理也隨之移除。
 
-### TW Oncology Core IG
+### 腫瘤基礎 IG
 
-[TW Oncology Core IG](https://ig.fhir.tw/oncology-core/) 定義癌症病人、原發腫瘤、期別、癌症相關處置等各癌共用的 Profiles。本指引的治癒性切除繼承它的癌症相關處置 Profile。原發腫瘤的部位與組織型態表示法（`bodySite` 與組織型態性態 Extension）也來自它，由 TWCR_LF 的原發腫瘤 Profile 帶入。
+[腫瘤基礎 IG](https://ig.fhir.tw/oncology-base/) 定義癌症病人、原發腫瘤、期別、癌症相關處置等各癌共用的 Profiles。本指引的治癒性切除繼承它的癌症相關處置 Profile。原發腫瘤的部位與組織型態表示法（`bodySite` 與組織型態性態 Extension）也來自它，由 TWCR_LF 的原發腫瘤 Profile 帶入。
 
-生物標記與多專科團隊會議的判讀規則以 TW Oncology Core 的腫瘤標記 Observation、基因變異 Observation 與多專科團隊討論紀錄表示，判讀邏輯來自它的共用函式庫 `TWOncoCommon`，見[生物標記判讀規則](guidance-biomarkers.html)與[多專科團隊會議](guidance-mdt.html)。
+生物標記與多專科團隊會議的判讀規則以腫瘤基礎 IG 的腫瘤標記 Observation、基因變異 Observation 與多專科團隊討論紀錄表示，判讀邏輯來自它的共用函式庫 `TWOncoCommon`，見[生物標記判讀規則](guidance-biomarkers.html)與[多專科團隊會議](guidance-mdt.html)。
 
 ### 臺灣癌症登記長表實作指引（TWCR_LF） {#twcr-lf}
 
@@ -74,7 +74,7 @@
 
 | 前一版的顧慮 | 現行 TWCR_LF 的情形 |
 |--------------|---------------------|
-| 沒有相依 TW Core，無法在同一條繼承鏈上整合 | 各 Profile 經由 TW Oncology Core 繼承系列共用的 TW Core IG |
+| 沒有相依 TW Core，無法在同一條繼承鏈上整合 | 各 Profile 經由腫瘤基礎 IG 繼承系列共用的 TW Core IG |
 | IG Publisher 無法以套件名稱取得 | 套件 `fhir.twcrlf` 可由 CI Build 取得 |
 | 區域淋巴結檢查數目以代碼申報時無法判斷 12 顆的門檻 | 共用函式庫 `"Field"` 回傳長表原始值，數量與代碼兩種寫法都讀得到 |
 | 手術方式的代碼系統只有區間代碼，無法判斷 30 的門檻 | 同上，`"Field"` 回傳原始代碼 |
@@ -98,10 +98,10 @@ CQL 讀取的是原始代碼，代碼的意義以國民健康署公布的長表�
 | HL7 Quality Measure IG（`hl7.fhir.uv.cqm` 2.0.0） | Measure 宣告 `cqm-proportionmeasure`、`cqm-cqlmeasure`，以 `cqm-populationBasis` 宣告 population basis，group 與 population 帶 linkId。未宣告 `cqm-publishablemeasure`，草稿不具備它要求的正式識別碼與背書資料 |
 | CRMI（`hl7.fhir.uv.crmi` 2.0.0） | Library 宣告 `crmi-shareablelibrary`、`crmi-computablelibrary`、`crmi-publishablelibrary`、`crmi-executablelibrary`（Publisher 由 CQL 產生 ELM、`parameter` 與 `dataRequirement`） |
 | Using CQL（`hl7.fhir.uv.cql` 2.0.0） | Library 宣告 `cql-library` |
-| TW Core IG | 指標 1 的病理報告與高風險特徵 Profiles 直接繼承，其餘經由 TW Oncology Core 與 TWCR_LF 繼承。外院資料排除宣告是管理性宣告，直接繼承 FHIR R4 Observation |
-| TW Oncology Core IG | 治癒性切除繼承癌症相關處置 Profile |
+| TW Core IG | 指標 1 的病理報告與高風險特徵 Profiles 直接繼承，其餘經由腫瘤基礎 IG 與 TWCR_LF 繼承。外院資料排除宣告是管理性宣告，直接繼承 FHIR R4 Observation |
+| 腫瘤基礎 IG | 治癒性切除繼承癌症相關處置 Profile |
 | TWCR_LF | 繼承。個案資料直接使用它的 Profiles，CQL 引用它的共用函式庫 |
-| mCODE | 不直接相依。原發腫瘤的部位與組織型態形狀經由 TW Oncology Core 而來 |
+| mCODE | 不直接相依。原發腫瘤的部位與組織型態形狀經由腫瘤基礎 IG 而來 |
 {: .grid .rwd-table}
 
 ## 本指引定義的 Artifacts

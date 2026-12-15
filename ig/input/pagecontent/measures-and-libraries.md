@@ -1,6 +1,6 @@
 {% include disclaimer.md %}
 
-本頁列出本指引定義的 Measure 與 Library。指標的定義與原文對照見[指標定義與原文對照](guidance-indicators.html)，CQL 的說明見 [CQL](cql.html)。
+本頁列出本指引定義的 Measure 與 Library。指標的定義與原文對照見[指標定義與原文對照](guidance-indicators.html)，CQL 的說明見[臨床規則](cql.html)。
 
 ## Measure
 
@@ -38,7 +38,7 @@
 - 三項指標都包含醫院依收錄資料說明第五點宣告的外院資料排除。
 - 指標 2 另外包含不屬於結腸癌適用範圍的特殊組織型態（GIST、NETs、high grade dysplasia）。
 
-補充資料 `Outside Data Excluded n` 單獨列出第五點排除的個案，供稽核使用。指標 2 特殊組織型態的個案數等於 `Denominator 2 Exclusion` 減 `Outside Data Excluded 2`。群體的解讀見[一般指引](guidance-general.html#results)。
+補充資料 `Outside Data Excluded n` 單獨列出第五點排除的個案，供稽核使用。指標 2 特殊組織型態的個案數等於 `Denominator 2 Exclusion` 減 `Outside Data Excluded 2`。群體的解讀見[一般性說明](guidance-general.html#results)。
 
 ## Library
 
@@ -60,11 +60,11 @@
 
 | Library | Canonical URL | 版本 | 用途 |
 |---------|---------------|------|------|
-| [ColorectalCancerSupplementaryRules](Library-ColorectalCancerSupplementaryRules.html) | `https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerSupplementaryRules` | 0.2.0-preview.1 | MMR、RAS、BRAF、HER2、PD-L1 的判讀與多專科團隊會議討論 |
+| [ColorectalCancerSupplementaryRules](Library-ColorectalCancerSupplementaryRules.html) | `https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerSupplementaryRules` | 0.2.0-preview.2 | MMR、RAS、BRAF、HER2、PD-L1 的判讀與多專科團隊會議討論 |
 {: .grid .rwd-table}
 
-這個函式庫收錄臨床醫師提供的院內品質指標與判讀規則中，國民健康署核心指標以外的部分。它**沒有對應的 Measure**，每個定義是病人層級的判讀結果，可供院內統計使用。判讀邏輯來自 TW Oncology Core 的共用函式庫 `TWOncoCommon`（由 TW Oncology Core 發布，不在本指引內，版本隨相依的 TW Oncology Core Package）。規則內容見[生物標記判讀規則](guidance-biomarkers.html)與[多專科團隊會議](guidance-mdt.html)，函式庫的說明與測試見 [CQL](cql.html#supplementary)。
+這個函式庫收錄臨床醫師提供的院內品質指標與判讀規則中，國民健康署核心指標以外的部分。它**沒有對應的 Measure**，每個定義是病人層級的判讀結果，可供院內統計使用。判讀邏輯來自臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的共用函式庫 `TWOncoCommon`（由腫瘤基礎 IG 發布，不在本指引內，版本隨相依的腫瘤基礎 IG Package）。規則內容見[生物標記判讀規則](guidance-biomarkers.html)與[多專科團隊會議](guidance-mdt.html)，函式庫的說明與測試見[臨床規則](cql.html#supplementary)。
 
 ## 版本
 
-Measure 與 Library 的版本與本指引的版本一致，目前是 0.2.0-preview.1，兩者一律同步。上游函式庫的 include 不寫版本，理由與注意事項見 [CQL](cql.html#upstream-version)。指標定義依據國民健康署 115 年版。
+Measure 與 Library 的版本與本指引的版本一致，目前是 0.2.0-preview.2，兩者一律同步。上游函式庫的 include 不寫版本，理由與注意事項見[臨床規則](cql.html#upstream-version)。指標定義依據國民健康署 115 年版。

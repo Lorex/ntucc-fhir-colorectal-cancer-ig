@@ -9,7 +9,7 @@
 | 套件 | 用途 |
 |------|------|
 | `tw.gov.mohw.twcore` | [臺灣核心實作指引](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/)，整個系列的基礎 |
-| `tw.fhir.oncology.core` | [臺灣腫瘤核心實作指引](https://ig.fhir.tw/oncology-core/)，癌症相關處置、腫瘤標記、基因變異、多專科團隊討論紀錄等共用 Profiles，以及共用 CQL 函式庫 `TWOncoCommon` |
+| `tw.fhir.oncology.base` | [臺灣腫瘤基礎實作指引](https://ig.fhir.tw/oncology-base/)，癌症相關處置、腫瘤標記、基因變異、多專科團隊討論紀錄等共用 Profiles，以及共用 CQL 函式庫 `TWOncoCommon` |
 | `fhir.twcrlf` | [臺灣癌症登記長表實作指引](https://ig.fhir.tw/twcrlf/)，癌症登記欄位的 Profiles 與兩個共用 CQL 函式庫 |
 | `hl7.fhir.uv.cql` | Using CQL with FHIR，Library 的 Profile 與 FHIRHelpers |
 | `hl7.fhir.uv.crmi` | Canonical Resource Management Infrastructure，Library 的 Profiles |

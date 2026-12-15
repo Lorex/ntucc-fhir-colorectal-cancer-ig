@@ -159,13 +159,13 @@ function conditionExtension(profile, extensionId, codeSystemId) {
   };
 }
 
-// 原發腫瘤（lf-PrimaryCancer-profile）沿用 Oncology Core 的表示法：
+// 原發腫瘤（lf-PrimaryCancer-profile）沿用腫瘤基礎 IG 的表示法：
 //   2.6 原發部位        bodySite 的 ICD-O-3 部位碼，C504 寫成 C50.4
 //   2.7 側性            laterality extension 的 SNOMED CT 代碼
 //   2.8、2.9 組織型態與性態  histology-morphology-behavior extension 的 ICD-O-3 形態碼，8500 與 3 寫成 8500/3
 const ICDO3 = 'http://terminology.hl7.org/CodeSystem/icd-o-3';
 const SNOMED = 'http://snomed.info/sct';
-const CORE_EXT = 'https://ig.fhir.tw/oncology-core/StructureDefinition/';
+const CORE_EXT = 'https://ig.fhir.tw/oncology-base/StructureDefinition/';
 const LATERALITY_SNOMED = {
   '0': '385432009', '1': '24028007', '2': '7771000', '3': '66459002', '4': '51440002', '5': '399488007', '9': '261665006'
 };

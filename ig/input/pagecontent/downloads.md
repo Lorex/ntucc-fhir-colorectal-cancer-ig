@@ -23,6 +23,6 @@ CQL 原始檔、Python 參考實作、合成測試個案與測試工具都在公
 - 合成測試個案：`tests/fixtures/synthetic-cases.json`
 - 規則表與對照表：`mappings/`
 
-用法見 [CQL](cql.html#testing)。編譯後的 ELM 包含在 Package 的 [Library 資源](Library-ColorectalCancerCoreIndicators.html)內。
+用法見[臨床規則](cql.html#testing)。編譯後的 ELM 包含在 Package 的 [Library 資源](Library-ColorectalCancerCoreIndicators.html)內。
 
 本頁的檔案全部由合成資料與公開規格產生，不含任何真實病人資料。

@@ -9,66 +9,65 @@
   <rect x="380" y="46" width="340" height="36" rx="6" fill="#005a7a" stroke="#003d54" stroke-width="1.2"/>
   <text x="550" y="69" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">大腸癌診療核心測量指標實作指引</text>
   <line x1="550" y1="82" x2="550" y2="100" stroke="#44566c" stroke-width="1.3"/>
-  <line x1="70" y1="100" x2="1030" y2="100" stroke="#44566c" stroke-width="1.3"/>
-  <line x1="70" y1="100" x2="70" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="15" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="70" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">應用說明</text>
-  <line x1="190" y1="100" x2="190" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="135" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="190" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">視覺化邏輯模型</text>
-  <line x1="310" y1="100" x2="310" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="255" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="310" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">指引</text>
-  <line x1="310" y1="156" x2="310" y2="184" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="220" y="186" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="205" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">一般指引</text>
-  <rect x="220" y="220" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="239" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">架構與範圍</text>
-  <rect x="220" y="254" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="273" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">指標定義與原文對照</text>
-  <rect x="220" y="288" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="307" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">個案組成與收錄規則</text>
-  <rect x="220" y="322" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="341" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">已知歧義與待確認事項</text>
-  <rect x="220" y="356" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="375" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">術語對應與審核</text>
-  <rect x="220" y="390" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="409" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">生物標記判讀規則</text>
-  <rect x="220" y="424" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="443" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">多專科團隊會議</text>
-  <rect x="220" y="458" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="310" y="477" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">規格來源與追溯</text>
-  <line x1="430" y1="100" x2="430" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="375" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="430" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">CQL</text>
-  <line x1="550" y1="100" x2="550" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="495" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="550" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">規範文件</text>
-  <line x1="550" y1="156" x2="550" y2="184" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="460" y="186" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="205" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">能力聲明</text>
-  <rect x="460" y="220" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="239" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">查詢參數與操作定義</text>
-  <rect x="460" y="254" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="273" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">邏輯模型</text>
-  <rect x="460" y="288" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="307" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">Profiles 及 Extensions</text>
-  <rect x="460" y="322" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="341" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">Measure 與 Library</text>
-  <rect x="460" y="356" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="375" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">專門術語</text>
-  <rect x="460" y="390" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
-  <text x="550" y="409" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">相依性與智慧財產權</text>
-  <line x1="670" y1="100" x2="670" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="615" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="670" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">範例</text>
-  <line x1="790" y1="100" x2="790" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="735" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="790" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">下載</text>
-  <line x1="910" y1="100" x2="910" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="855" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="910" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">安全性</text>
-  <line x1="1030" y1="100" x2="1030" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
-  <rect x="975" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="1030" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">版本歷程</text>
+  <line x1="60" y1="100" x2="1040" y2="100" stroke="#44566c" stroke-width="1.3"/>
+  <line x1="60" y1="100" x2="60" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="5" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="60" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">應用說明</text>
+  <line x1="180" y1="100" x2="180" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="125" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="180" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">視覺化邏輯模型</text>
+  <line x1="330" y1="100" x2="330" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="275" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="330" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">規範說明</text>
+  <line x1="330" y1="156" x2="330" y2="184" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="240" y="186" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="205" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">一般性說明</text>
+  <rect x="240" y="220" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="239" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">架構與範圍</text>
+  <rect x="240" y="254" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="273" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">指標定義與原文對照</text>
+  <rect x="240" y="288" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="307" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">個案組成與收錄規則</text>
+  <rect x="240" y="322" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="341" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">已知歧義與待確認事項</text>
+  <rect x="240" y="356" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="375" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">術語對應與審核</text>
+  <rect x="240" y="390" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="409" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">生物標記判讀規則</text>
+  <rect x="240" y="424" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="443" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">多專科團隊會議</text>
+  <rect x="240" y="458" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="330" y="477" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">規格來源與追溯</text>
+  <line x1="530" y1="100" x2="530" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="475" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="530" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">規範文件</text>
+  <line x1="530" y1="156" x2="530" y2="184" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="440" y="186" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="205" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">能力聲明</text>
+  <rect x="440" y="220" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="239" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">查詢參數與操作定義</text>
+  <rect x="440" y="254" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="273" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">邏輯模型</text>
+  <rect x="440" y="288" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="307" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">Profiles 及 Extensions</text>
+  <rect x="440" y="322" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="341" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">Measure 與 Library</text>
+  <rect x="440" y="356" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="375" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">臨床規則</text>
+  <rect x="440" y="390" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="409" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">專門術語</text>
+  <rect x="440" y="424" width="180" height="28" rx="4" fill="#ffffff" stroke="#7a8794" stroke-width="1.2"/>
+  <text x="530" y="443" font-size="12" text-anchor="middle" fill="#1f2d3d" font-weight="normal">相依性與智慧財產權</text>
+  <line x1="680" y1="100" x2="680" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="625" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="680" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">範例</text>
+  <line x1="800" y1="100" x2="800" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="745" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="800" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">下載</text>
+  <line x1="920" y1="100" x2="920" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="865" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="920" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">安全性</text>
+  <line x1="1040" y1="100" x2="1040" y2="118" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="985" y="120" width="110" height="36" rx="6" fill="#eef4f8" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="1040" y="143" font-size="13" text-anchor="middle" fill="#1f2d3d" font-weight="bold">版本歷程</text>
 </svg>

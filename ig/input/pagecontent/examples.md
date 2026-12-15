@@ -53,7 +53,7 @@
 
 ## 生物標記 {#biomarkers}
 
-生物標記的判讀規則見[生物標記判讀規則](guidance-biomarkers.html)，資料以 TW Oncology Core 的腫瘤標記 Observation 與基因變異 Observation 表示。
+生物標記的判讀規則見[生物標記判讀規則](guidance-biomarkers.html)，資料以臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的腫瘤標記 Observation 與基因變異 Observation 表示。
 
 MMR 有兩組範例，各是一位合成病人的四個錯配修復蛋白，每個蛋白一筆 Observation。dMMR 組的病人是個案 E（[crc-patient-polyp](Patient-crc-patient-polyp.html)），pMMR 組的病人是個案 A（[crc-patient-colon](Patient-crc-patient-colon.html)）。
 
@@ -77,7 +77,7 @@ MMR 有兩組範例，各是一位合成病人的四個錯配修復蛋白，每�
 
 | 範例 | 說明 |
 |------|------|
-| [crc-mdt-note](Composition-crc-mdt-note.html) | 個案 E 的病人的大腸直腸癌團隊討論紀錄，以 TW Oncology Core 的多專科團隊討論紀錄表示。判定規則見[多專科團隊會議](guidance-mdt.html) |
+| [crc-mdt-note](Composition-crc-mdt-note.html) | 個案 E 的病人的大腸直腸癌團隊討論紀錄，以腫瘤基礎 IG 的多專科團隊討論紀錄表示。判定規則見[多專科團隊會議](guidance-mdt.html) |
 {: .grid .rwd-table}
 
 ## 指標結果 {#measure-reports}
@@ -103,4 +103,4 @@ MMR 有兩組範例，各是一位合成病人的四個錯配修復蛋白，每�
 - 不存在的日期（20250231）
 - 院內重複個案與治療前已死亡的各種情形
 
-每個個案的預期值都依原文手寫，不從任何一份實作的輸出複製。測試時這些個案會轉成本版的資料形狀（一個個案一份 TWCR_LF Composition），見 [CQL](cql.html#test-coverage)。測試個案只包含指標會讀取的資源，不是完整的 TWCR_LF 文件，所以不放在本頁。
+每個個案的預期值都依原文手寫，不從任何一份實作的輸出複製。測試時這些個案會轉成本版的資料形狀（一個個案一份 TWCR_LF Composition），見[臨床規則](cql.html#test-coverage)。測試個案只包含指標會讀取的資源，不是完整的 TWCR_LF 文件，所以不放在本頁。

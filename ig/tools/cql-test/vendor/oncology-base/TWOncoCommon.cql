@@ -1,14 +1,14 @@
 /*
-TWOncoCommon：臺灣腫瘤核心實作指引（TW Oncology Core）的共用判讀規則。
+TWOncoCommon：臺灣腫瘤基礎實作指引（TW Oncology Base IG）的共用判讀規則。
 
 來源是臨床醫師提供的院內品質指標與判讀規則，供癌症系列各指標實作指引共用。
-本 library 只讀取 TW Oncology Core 的 Profiles（腫瘤標記檢驗、基因變異檢測結果、
+本 library 只讀取 TW Oncology Base IG 的 Profiles（腫瘤標記檢驗、基因變異檢測結果、
 多專科團隊討論紀錄、癌症相關處置），不讀取癌症登記長表欄位。收錄條件與治療日期的規則
 在 TWCR_LF 的 TWCancerQICommon。
 
 用法：下游以套件代號為命名空間 include，不寫版本：
 
-  include tw.fhir.oncology.core.TWOncoCommon called Onco
+  include tw.fhir.oncology.base.TWOncoCommon called Onco
 
 大部分函式的第一個參數是資源清單，由呼叫端決定範圍。常見的寫法是先取
 "Final Observations"，需要限定某一個原發腫瘤時再套 "About Condition"：
@@ -22,7 +22,7 @@ CQL 專章（cql.html）與各指引專章。
 Library 資源的 version 改成 IG 版號，兩者不同時下游 include 會找不到本 library。
 tools/check-cql-version.sh 會檢查。
 */
-library TWOncoCommon version '0.2.2'
+library TWOncoCommon version '0.3.3'
 
 using FHIR version '4.0.1'
 
@@ -37,17 +37,23 @@ context Patient
 define "LOINC System": 'http://loinc.org'
 define "SNOMED CT System": 'http://snomed.info/sct'
 define "HGNC System": 'http://www.genenames.org/geneId'
-define "Biomarker Code System": 'https://ig.fhir.tw/oncology-core/CodeSystem/oncology-biomarker-code'
-define "IHC Score System": 'https://ig.fhir.tw/oncology-core/CodeSystem/ihc-score'
-define "Variant Category System": 'https://ig.fhir.tw/oncology-core/CodeSystem/genomic-variant-category'
-define "Tumor Board Team System": 'https://ig.fhir.tw/oncology-core/CodeSystem/tumor-board-team'
+define "Biomarker Code System": 'https://ig.fhir.tw/oncology-base/CodeSystem/oncology-biomarker-code'
+define "IHC Score System": 'https://ig.fhir.tw/oncology-base/CodeSystem/ihc-score'
+define "Variant Category System": 'https://ig.fhir.tw/oncology-base/CodeSystem/genomic-variant-category'
+define "Tumor Board Team System": 'https://ig.fhir.tw/oncology-base/CodeSystem/tumor-board-team'
 
 // 錯配修復（MMR）四個蛋白的免疫組織化學染色檢驗項目。
-define "MMR Protein Tests":
-  { Tuple { name: 'MLH1', code: '81691-8' },
-    Tuple { name: 'MSH2', code: '81692-6' },
-    Tuple { name: 'MSH6', code: '81693-4' },
-    Tuple { name: 'PMS2', code: '81694-2' } }
+// 名稱清單的順序固定為 MLH1、MSH2、MSH6、PMS2，代碼由 "MMR Protein Code" 取得。
+define "MMR Protein Names": { 'MLH1', 'MSH2', 'MSH6', 'PMS2' }
+
+define function "MMR Protein Code"(ProteinName String) returns String:
+  case ProteinName
+    when 'MLH1' then '81691-8'
+    when 'MSH2' then '81692-6'
+    when 'MSH6' then '81693-4'
+    when 'PMS2' then '81694-2'
+    else null
+  end
 
 // ==========================================================================
 // 取用
@@ -112,14 +118,14 @@ define function "Protein Retained"(O FHIR.Observation) returns Boolean:
 // 傳入的清單中屬於 MMR 四個蛋白而且有結果（Present 或 Absent）的 Observation。
 define function "MMR Results"(Obs List<FHIR.Observation>) returns List<FHIR.Observation>:
   Obs O
-    where exists ("MMR Protein Tests" P where "Concept Has"(O.code, "LOINC System", P.code))
+    where exists ("MMR Protein Names" N where "Concept Has"(O.code, "LOINC System", "MMR Protein Code"(N)))
       and ("Protein Lost"(O) or "Protein Retained"(O))
 
 // 有結果的蛋白名稱，順序固定為 MLH1、MSH2、MSH6、PMS2。
 define function "MMR Proteins Tested"(Obs List<FHIR.Observation>) returns List<String>:
-  "MMR Protein Tests" P
-    where exists ("With Code"("MMR Results"(Obs), "LOINC System", P.code))
-    return P.name
+  "MMR Protein Names" N
+    where exists ("With Code"("MMR Results"(Obs), "LOINC System", "MMR Protein Code"(N)))
+    return N
 
 // 'dMMR'：四個蛋白中任一筆結果為 Absent。
 // 'pMMR'：沒有任何一筆 Absent，而且至少有一筆結果。四個蛋白沒有全部檢測時也回傳 pMMR。

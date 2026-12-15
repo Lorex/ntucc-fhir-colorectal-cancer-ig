@@ -6,13 +6,13 @@
 //   HER2：0、1+ 陰性，3+ 陽性，2+ 看 FISH
 //   PD-L1：取 CPS 數值
 //   多專科團隊：團隊別為大腸癌，而且討論日期在該年度
-// 判讀邏輯在 TW Oncology Core 的 TWOncoCommon（vendor/oncology-core 的副本），這裡驗證的是
+// 判讀邏輯在腫瘤基礎 IG 的 TWOncoCommon（vendor/oncology-base 的副本），這裡驗證的是
 // 本 IG 的取用範圍、團隊別代碼與年度的接法，以及上游規則對大腸癌的資料寫法成立。
 'use strict';
 
 const { buildPatient, buildBundle } = require('../lib/case-builder');
 
-const CORE = 'https://ig.fhir.tw/oncology-core';
+const CORE = 'https://ig.fhir.tw/oncology-base';
 const LOINC = 'http://loinc.org';
 const SNOMED = 'http://snomed.info/sct';
 const HGNC = 'http://www.genenames.org/geneId';

@@ -29,7 +29,7 @@
 | 治癒性切除 | `23968004`（結腸切除）與 `87677003`（直腸切除）都不含「治癒性」語意，標為 `inexact`。是否改為一組術式代碼的值集，再搭配手術意圖？ |
 | 首次顯微鏡檢證實日期（前一版癌登欄位對應，供上游參考） | 候選 LOINC `21919-6` 只涵蓋切片（biopsy），標為 `narrower`。細胞學證實的個案如何表達？ |
 | 臨床與病理期別組合（前一版癌登欄位對應，供上游參考） | LOINC 觀察碼確定，但癌登的期別代碼格式（`1A`、`3B`）轉成 AJCC 答案代碼的規則仍需定義 |
-| 生物標記 | PD-L1 的 CPS 與 HER2 的 IHC 分數沒有合適的國際標準代碼，使用 TW Oncology Core 的代碼系統（`oncology-biomarker-code`、`ihc-score`），見[生物標記判讀規則](guidance-biomarkers.html) |
+| 生物標記 | PD-L1 的 CPS 與 HER2 的 IHC 分數沒有合適的國際標準代碼，使用臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的代碼系統（`oncology-biomarker-code`、`ihc-score`），見[生物標記判讀規則](guidance-biomarkers.html) |
 {: .grid .rwd-table}
 
 ## 候選對應總表

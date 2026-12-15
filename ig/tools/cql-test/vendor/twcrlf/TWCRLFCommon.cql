@@ -14,7 +14,7 @@ Composition.subject 的 Patient 取得）。欄位資源以 meta.profile 辨識�
 
 原始值的判讀規則見 IG 的 CQL 專章（cql.html）。
 */
-library TWCRLFCommon version '0.5.1'
+library TWCRLFCommon version '0.6.0'
 
 using FHIR version '4.0.1'
 
@@ -30,11 +30,11 @@ define "Profile Base": 'https://ig.fhir.tw/twcrlf/StructureDefinition/'
 define "CodeSystem Base": 'https://ig.fhir.tw/twcrlf/CodeSystem/'
 define "Raw Value Extension Url": 'https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RegistryRawValue-extension'
 define "Data Absent Reason Url": 'http://hl7.org/fhir/StructureDefinition/data-absent-reason'
-// Oncology Core 的共同欄位：原發部位、組織型態與性態用 ICD-O-3，側性用 SNOMED CT。
+// 腫瘤基礎 IG 的共同欄位：原發部位、組織型態與性態用 ICD-O-3，側性用 SNOMED CT。
 define "ICD-O-3 System": 'http://terminology.hl7.org/CodeSystem/icd-o-3'
 define "SNOMED CT System": 'http://snomed.info/sct'
-define "Morphology Extension Url": 'https://ig.fhir.tw/oncology-core/StructureDefinition/histology-morphology-behavior'
-define "Laterality Extension Url": 'https://ig.fhir.tw/oncology-core/StructureDefinition/laterality'
+define "Morphology Extension Url": 'https://ig.fhir.tw/oncology-base/StructureDefinition/histology-morphology-behavior'
+define "Laterality Extension Url": 'https://ig.fhir.tw/oncology-base/StructureDefinition/laterality'
 define "Hospital Identifier System": 'https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/organization-identifier-tw'
 
 // "Field" 支援的欄位序號，寫法同 115 年指標文件。
@@ -230,7 +230,7 @@ define function "Primary Site Raw"(C FHIR.Composition) returns String:
       where K.system.value = "ICD-O-3 System"
       return ReplaceMatches(K.code.value, '\\.', '')))
 
-// 組織型態與性態：Oncology Core 的 histology-morphology-behavior extension，ICD-O-3 形態碼（8500/3）。
+// 組織型態與性態：腫瘤基礎 IG 的 histology-morphology-behavior extension，ICD-O-3 形態碼（8500/3）。
 define function "Morphology Code"(C FHIR.Composition) returns String:
   "Sole"(("Case Conditions"(C, 'lf-PrimaryCancer-profile')) R
     return all First((R.extension E where E.url.value = "Morphology Extension Url") X
@@ -249,7 +249,7 @@ define function "Behavior Raw"(C FHIR.Composition) returns String:
   else if Count(Split("Morphology Code"(C), '/')) = 2 then Last(Split("Morphology Code"(C), '/'))
   else null
 
-// 2.7 側性：Oncology Core 的 laterality extension（SNOMED CT），與長表側性代碼一對一對應。
+// 2.7 側性：腫瘤基礎 IG 的 laterality extension（SNOMED CT），與長表側性代碼一對一對應。
 // 不在對照內的代碼回傳 null。
 define function "Laterality Raw"(C FHIR.Composition) returns String:
   "Sole"(("Case Conditions"(C, 'lf-PrimaryCancer-profile')) R

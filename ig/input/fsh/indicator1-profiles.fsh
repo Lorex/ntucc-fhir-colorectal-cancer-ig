@@ -3,7 +3,7 @@
 // 0.2.0 起本 IG 不再自行定義病人、原發腫瘤與癌登欄位的 Profile：癌登個案直接是
 // TWCR_LF Profile 的實例（lf-Composition-profile 與它參照的欄位資源）。這裡只留下
 // 指標 1 另外需要的資料，並且都連到個案的原發腫瘤（TWCR_LF 的 lf-PrimaryCancer-profile）。
-// 這些 Profile 表達的概念（病理發現、後續切除）跨癌別通用，日後應移到 TW Oncology Core。
+// 這些 Profile 表達的概念（病理發現、後續切除）跨癌別通用，日後應移到腫瘤基礎 IG。
 
 // ---------------------------------------------------------------------------
 // 指標 1（惡性息肉，醫院自行申報）所需之臨床來源事實
@@ -121,7 +121,7 @@ Profile: CRCCurativeResectionProcedure
 Parent: $TWOncoCancerRelatedProcedure
 Id: crc-curative-resection-procedure
 Title: "惡性息肉後續治癒性切除"
-Description: "指標 1 分子的治癒性切除，繼承 TW Oncology Core 的癌症相關處置。performed[x] 為手術日期（以臺灣時間 +08:00 取日期，見已知歧義 A-05），reasonReference 指向所治療的惡性息肉。"
+Description: "指標 1 分子的治癒性切除，繼承臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的癌症相關處置。performed[x] 為手術日期（以臺灣時間 +08:00 取日期，見已知歧義 A-05），reasonReference 指向所治療的惡性息肉。"
 * ^status = #draft
 * ^experimental = false
 * ^language = #zh-TW

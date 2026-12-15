@@ -12,7 +12,7 @@ Description: "115 年大腸癌診療核心測量指標 3 項的群體條件。�
 * url = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerCoreIndicators"
 * language = #zh-TW
 * name = "ColorectalCancerCoreIndicators"
-* version = "0.2.0-preview.1"
+* version = "0.2.0-preview.2"
 * date = "2026-12-15"
 * insert HPASourceCitation
 * status = #draft
@@ -29,12 +29,12 @@ Instance: ColorectalCancerSupplementaryRulesLibrary
 InstanceOf: Library
 Usage: #definition
 Title: "大腸癌補充判讀規則 CQL Library"
-Description: "臨床醫師提供的院內品質指標與判讀規則中，國民健康署核心指標以外的部分：MMR、RAS、BRAF、HER2、PD-L1 的判讀，以及多專科團隊會議討論。判讀邏輯在 TW Oncology Core 的共用函式庫 TWOncoCommon，本函式庫決定取用範圍與大腸直腸癌的團隊別。沒有對應的 Measure，結果是病人層級的判讀，不是國民健康署公告的指標。"
+Description: "臨床醫師提供的院內品質指標與判讀規則中，國民健康署核心指標以外的部分：MMR、RAS、BRAF、HER2、PD-L1 的判讀，以及多專科團隊會議討論。判讀邏輯在臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的共用函式庫 TWOncoCommon，本函式庫決定取用範圍與大腸直腸癌的團隊別。沒有對應的 Measure，結果是病人層級的判讀，不是國民健康署公告的指標。"
 * id = "ColorectalCancerSupplementaryRules"
 * url = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerSupplementaryRules"
 * language = #zh-TW
 * name = "ColorectalCancerSupplementaryRules"
-* version = "0.2.0-preview.1"
+* version = "0.2.0-preview.2"
 * date = "2026-12-15"
 * status = #draft
 * experimental = false
@@ -66,7 +66,7 @@ RuleSet: HPASourceCitation
 
 RuleSet: CRCMeasureCommon
 * language = #zh-TW
-* version = "0.2.0-preview.1"
+* version = "0.2.0-preview.2"
 * status = #draft
 * experimental = false
 * date = "2026-12-15"

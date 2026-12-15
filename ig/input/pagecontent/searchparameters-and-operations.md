@@ -9,9 +9,9 @@
 | Resource | 查詢參數 | 型別 | 要求 | 查詢範例 |
 |----------|----------|------|------|----------|
 | `Measure` | `url` | `uri` | SHALL | `GET [base]/Measure?url=https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-02` |
-| `Measure` | `version` | `token` | SHOULD | `GET [base]/Measure?url=[canonical]/Measure/crc-qi-02&version=0.2.0-preview.1` |
+| `Measure` | `version` | `token` | SHOULD | `GET [base]/Measure?url=[canonical]/Measure/crc-qi-02&version=0.2.0-preview.2` |
 | `Library` | `url` | `uri` | SHALL | `GET [base]/Library?url=[canonical]/Library/ColorectalCancerCoreIndicators` |
-| `Library` | `version` | `token` | SHOULD | `GET [base]/Library?url=[canonical]/Library/ColorectalCancerCoreIndicators&version=0.2.0-preview.1` |
+| `Library` | `version` | `token` | SHOULD | `GET [base]/Library?url=[canonical]/Library/ColorectalCancerCoreIndicators&version=0.2.0-preview.2` |
 | `Composition` | `patient` | `reference` | SHALL | `GET [base]/Composition?patient=Patient/[id]` |
 | `Composition` | `type` | `token` | SHOULD | `GET [base]/Composition?type=http://loinc.org\|72134-0` |
 | `Condition` | `patient` | `reference` | SHALL | `GET [base]/Condition?patient=Patient/[id]` |
@@ -63,7 +63,7 @@ GET [base]/Measure/crc-qi-02/$evaluate-measure?periodStart=2025-01-01&periodEnd=
 
 直接以 `Library/$evaluate` 執行時，量測期間放在 `parameters` 中：`{ "name": "Measurement Period", "valuePeriod": { "start": "2025-01-01T00:00:00+08:00", "end": "2025-12-31T23:59:59.999+08:00" } }`。
 
-回傳的 MeasureReport 範例見[範例](examples.html#measure-reports)，各群體的意義見[一般指引](guidance-general.html#results)。
+回傳的 MeasureReport 範例見[範例](examples.html#measure-reports)，各群體的意義見[一般性說明](guidance-general.html#results)。
 
 ### 刻意不做成參數的輸入 {#not-parameters}
 
@@ -74,7 +74,7 @@ GET [base]/Measure/crc-qi-02/$evaluate-measure?periodStart=2025-01-01&periodEnd=
 ### 實作注意事項
 
 - 群體的計數單位是癌症登記個案（Composition），不是病人。伺服器必須依 Measure 的 population basis Extension 計數。
-- 伺服器執行 CQL 時必須能解析 `ColorectalCancerCoreIndicators` 引用的 `TWCRLFCommon` 與 `TWCancerQICommon`（TWCR_LF Package 提供）。include 沒有寫版本，伺服器上請只載入一個版本的 TWCR_LF Package，見 [CQL](cql.html#upstream-version)。
+- 伺服器執行 CQL 時必須能解析 `ColorectalCancerCoreIndicators` 引用的 `TWCRLFCommon` 與 `TWCancerQICommon`（TWCR_LF Package 提供）。include 沒有寫版本，伺服器上請只載入一個版本的 TWCR_LF Package，見[臨床規則](cql.html#upstream-version)。
 - `Measure.library` 沒有帶 `|version`。Measure 與 Library 的版本一律同步，部署時應載入同版的 Library。
 - 指標 1 與第五點宣告用到值集，執行時需要能取得本指引 Package 內的值集定義。這些值集的內容都是列舉的 LOINC、SNOMED CT 與本地代碼，不需要連線到外部術語伺服器展開。原發部位以原始字串比對，不經由值集，見[專門術語](terminologies.html#icd-o-3)。
 - 一次評估只能涵蓋單一醫院的資料。Measure 沒有依醫院分層，伺服器存有多家醫院的資料時結果會被加總，見[已知歧義與待確認事項](guidance-ambiguities.html) A-25。

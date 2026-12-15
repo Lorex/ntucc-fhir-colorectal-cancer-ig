@@ -5,7 +5,7 @@ ColorectalCancerSupplementaryRules：大腸癌的補充判讀規則。
 所以與 ColorectalCancerCoreIndicators 分開，也沒有對應的 Measure。這裡的每個 define 是
 病人層級的判讀結果，可供院內統計或掛到 Measure 的 supplementalData。
 
-判讀邏輯全部在 TW Oncology Core 的共用函式庫 TWOncoCommon，本函式庫只決定取用範圍
+判讀邏輯全部在腫瘤基礎 IG 的共用函式庫 TWOncoCommon，本函式庫只決定取用範圍
 （病人所有已完成的檢驗結果與多專科團隊討論紀錄）與大腸癌的團隊別代碼。各規則的依據、
 資料的表示法與待確認事項見 IG 的「生物標記判讀規則」與「多專科團隊會議」兩頁。
 
@@ -15,19 +15,19 @@ ColorectalCancerSupplementaryRules：大腸癌的補充判讀規則。
 各自做過檢驗時，需要改用 Onco."About Condition" 限定腫瘤，見已知歧義與待確認事項。
 */
 
-library ColorectalCancerSupplementaryRules version '0.2.0-preview.1'
+library ColorectalCancerSupplementaryRules version '0.2.0-preview.2'
 
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
-// include 不寫版本，由本 IG 相依的 TW Oncology Core 套件（tw.fhir.oncology.core）決定。
-include tw.fhir.oncology.core.TWOncoCommon called Onco
+// include 不寫版本，由本 IG 相依的腫瘤基礎 IG 套件（tw.fhir.oncology.base）決定。
+include tw.fhir.oncology.base.TWOncoCommon called Onco
 
 parameter "Measurement Period" Interval<DateTime>
 
 context Patient
 
-// 多專科團隊別代碼系統（TW Oncology Core 的 tumor-board-team）中的大腸直腸癌團隊。
+// 多專科團隊別代碼系統（腫瘤基礎 IG 的 tumor-board-team）中的大腸直腸癌團隊。
 define "Colorectal Team Code": 'CRC'
 
 // ==========================================================================

@@ -6,7 +6,7 @@
 
 本指引選用術語時依下列順序，前一順位有合適的內容就不往下找：
 
-1. TW Oncology Core IG 與 TW Core IG 已定義的術語。
+1. 臺灣腫瘤基礎實作指引（腫瘤基礎 IG）與 TW Core IG 已定義的術語。
 2. HL7 與國際標準的代碼系統（LOINC、SNOMED CT、ICD-O-3）。
 3. 臺灣癌症登記長表實作指引（TWCR_LF）定義的癌症登記官方代碼表。
 4. 以上都沒有合適內容時，才在本指引新定義。
@@ -18,7 +18,7 @@
 | 術語 | 來源 | 在本指引的用途 |
 |------|------|----------------|
 | ICD-O-3（`http://terminology.hl7.org/CodeSystem/icd-o-3`） | 世界衛生組織 | 原發部位、組織型態與性態 |
-| ICD-O-3 部位碼值集、ICD-O-3 形態碼值集 | [TW Oncology Core IG](https://ig.fhir.tw/oncology-core/) | 原發腫瘤的部位與組織型態 |
+| ICD-O-3 部位碼值集、ICD-O-3 形態碼值集 | [腫瘤基礎 IG](https://ig.fhir.tw/oncology-base/) | 原發腫瘤的部位與組織型態 |
 | 個案分類、診斷狀態分類、治療狀態分類的代碼系統與值集 | TWCR_LF | 共通收錄規則、指標 3 僅納入 class 1 |
 | 臨床期別組合、病理期別組合的代碼系統與值集 | TWCR_LF | 指標 2、3 的分母，院內重複個案的期別比較 |
 | 申報醫院原發部位手術方式的代碼系統與值集 | TWCR_LF | 指標 2 的分母 |

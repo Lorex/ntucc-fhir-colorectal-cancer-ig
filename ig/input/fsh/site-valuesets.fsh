@@ -1,5 +1,5 @@
 // 指標所用的原發部位範圍，以 ICD-O-3 部位碼值集發布。
-// 原發部位本身由 TWCR_LF 的 lf-PrimaryCancer-profile（沿用 TW Oncology Core 的表示法）承載，
+// 原發部位本身由 TWCR_LF 的 lf-PrimaryCancer-profile（沿用腫瘤基礎 IG 的表示法）承載，
 // 本 IG 不再自行定義組織型態 Extension。CQL 以長表原始值（例如 C187）比對同一份清單，
 // tests/test_specification.py 會核對值集、CQL 與參考實作三邊一致。
 

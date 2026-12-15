@@ -6,11 +6,11 @@
 
 | 內容 | 用途 | 在哪裡 |
 |------|------|--------|
-| CQL 函式庫 `ColorectalCancerCoreIndicators` | 三項指標的計算邏輯，可以直接交給 CQL 引擎執行 | [Library](Library-ColorectalCancerCoreIndicators.html)、[CQL](cql.html) |
+| CQL 函式庫 `ColorectalCancerCoreIndicators` | 三項指標的計算邏輯，可以直接交給 CQL 引擎執行 | [Library](Library-ColorectalCancerCoreIndicators.html)、[臨床規則](cql.html) |
 | Measure `crc-qi-01`、`crc-qi-02`、`crc-qi-03` | 描述每項指標有哪些群體，各群體對應 CQL 的哪個定義 | [Measure 與 Library](measures-and-libraries.html) |
 | 指標 1 的臨床事實 Profiles | 惡性息肉、病理報告、條件 A 到 D、治癒性切除的表示方式 | [FHIR Profiles 及 Extensions](profiles-and-extensions.html#local-profiles) |
 | 外院資料排除宣告 Profile | 收錄資料說明第五點的宣告方式 | [個案組成與收錄規則](guidance-case-assembly.html#outside-data) |
-| 合成範例與測試個案 | 核對計算程式是否正確 | [範例](examples.html)、[CQL](cql.html#testing) |
+| 合成範例與測試個案 | 核對計算程式是否正確 | [範例](examples.html)、[臨床規則](cql.html#testing) |
 {: .grid .rwd-table}
 
 癌症登記資料沒有本指引自己的 Profile。指標讀取的癌症登記資料就是[臺灣癌症登記長表實作指引（TWCR_LF）](https://ig.fhir.tw/twcrlf/)的資源。
@@ -20,7 +20,7 @@
 - **癌症登記與品質管理人員**：先看[指標定義與原文對照](guidance-indicators.html)確認每個條件的解讀，再看[已知歧義與待確認事項](guidance-ambiguities.html)了解原文沒有寫明的地方本指引怎麼處理。
 - **提供癌症登記資料的系統開發者**：資料只要符合 TWCR_LF 即可，不需要為指標 2、3 另外準備資料。重點是[個案組成與收錄規則](guidance-case-assembly.html)說明的 Composition 結構，以及[視覺化邏輯模型](models.html)列出的欄位必須填寫正確。
 - **提供指標 1 臨床事實的系統開發者**：看[指標定義與原文對照](guidance-indicators.html#qi-01)與[FHIR Profiles 及 Extensions](profiles-and-extensions.html#local-profiles)，每一筆事實都必須連到個案的原發腫瘤。
-- **計算指標的系統開發者**：看 [CQL](cql.html) 與[查詢參數與操作定義](searchparameters-and-operations.html)，並用[範例](examples.html)與測試個案驗證。
+- **計算指標的系統開發者**：看[臨床規則](cql.html) 與[查詢參數與操作定義](searchparameters-and-operations.html)，並用[範例](examples.html)與測試個案驗證。
 - **術語與臨床專家**：看[術語對應與審核](guidance-terminology.html)、[生物標記判讀規則](guidance-biomarkers.html)與[多專科團隊會議](guidance-mdt.html)。
 
 ## 資料流程
@@ -48,7 +48,7 @@ GET [base]/Measure/crc-qi-02/$evaluate-measure?periodStart=2025-01-01&periodEnd=
 
 ### 以 CQL 引擎在本機執行
 
-不經過 FHIR 伺服器也能計算。本指引的原始碼附有以 [cql-execution](https://github.com/cqframework/cql-execution) 執行的工具，做法見 [CQL](cql.html#testing)。
+不經過 FHIR 伺服器也能計算。本指引的原始碼附有以 [cql-execution](https://github.com/cqframework/cql-execution) 執行的工具，做法見[臨床規則](cql.html#testing)。
 
 ### 評估前的資料要求
 
@@ -93,4 +93,4 @@ MeasureReport 的範例見[範例](examples.html#measure-reports)。
 
 ## 版本與相依
 
-本指引的 Library 與 Measure 版本都是 0.2.0-preview.1。`ColorectalCancerCoreIndicators` 引用 TWCR_LF 的 `TWCRLFCommon` 與 `TWCancerQICommon`，include 不寫版本，使用相依的 TWCR_LF Package 所帶的版本，見 [CQL](cql.html#upstream-version)。指標定義依據 115 年版，日後國民健康署修訂指標時，本指引會以新版本對應，年度改版時要檢查的地方列在[架構與範圍](guidance-architecture.html#yearly-checklist)。
+本指引的 Library 與 Measure 版本都是 0.2.0-preview.2。`ColorectalCancerCoreIndicators` 引用 TWCR_LF 的 `TWCRLFCommon` 與 `TWCancerQICommon`，include 不寫版本，使用相依的 TWCR_LF Package 所帶的版本，見[臨床規則](cql.html#upstream-version)。指標定義依據 115 年版，日後國民健康署修訂指標時，本指引會以新版本對應，年度改版時要檢查的地方列在[架構與範圍](guidance-architecture.html#yearly-checklist)。

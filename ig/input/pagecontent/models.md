@@ -22,7 +22,7 @@
 | 第五點外院資料 | 排除的指標與理由 | 本指引的 [外院資料排除宣告](StructureDefinition-crc-outside-data-exclusion.html) | 三項指標的分母排除 |
 {: .grid .rwd-table}
 
-每個資料項目的逐項對應，請看邏輯模型頁面的 Mappings 頁籤。以癌症登記長表欄位序號查詢的對照表在 [CQL](cql.html#fields)。
+每個資料項目的逐項對應，請看邏輯模型頁面的 Mappings 頁籤。以癌症登記長表欄位序號查詢的對照表在[臨床規則](cql.html#fields)。
 
 ## 資源之間的參照
 

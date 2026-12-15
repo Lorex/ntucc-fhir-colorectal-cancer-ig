@@ -5,7 +5,7 @@
 # IG does not use: the site is deployed to GitHub Pages straight from the build.
 %This IG generates a page named 'history.html'%
 
-# The oncology IG series (TW Oncology Core, TWCR_LF and the cancer QI IGs) is
+# The oncology IG series (TW Oncology Base IG, TWCR_LF and the cancer QI IGs) is
 # pinned to TW Core IG 0.3.2 so that all of them build on the same base.
 %The ImplementationGuide uses package tw.gov.mohw.twcore#0.3.2 released on 2024-12-12, but the most recent appropriate version is 1.0.0%
 

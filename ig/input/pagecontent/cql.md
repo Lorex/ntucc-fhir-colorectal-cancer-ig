@@ -8,8 +8,8 @@
 
 | 名稱 | Canonical URL | 版本 | 原始檔 | 說明 |
 |------|---------------|------|--------|------|
-| [ColorectalCancerCoreIndicators](Library-ColorectalCancerCoreIndicators.html) | `https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerCoreIndicators` | 0.2.0-preview.1 | `ig/input/cql/ColorectalCancerCoreIndicators.cql` | 大腸癌指標編號 1、2、3 的群體條件 |
-| [ColorectalCancerSupplementaryRules](Library-ColorectalCancerSupplementaryRules.html) | `https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerSupplementaryRules` | 0.2.0-preview.1 | `ig/input/cql/ColorectalCancerSupplementaryRules.cql` | 生物標記與多專科團隊會議的補充判讀規則，沒有對應的 Measure |
+| [ColorectalCancerCoreIndicators](Library-ColorectalCancerCoreIndicators.html) | `https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerCoreIndicators` | 0.2.0-preview.2 | `ig/input/cql/ColorectalCancerCoreIndicators.cql` | 大腸癌指標編號 1、2、3 的群體條件 |
+| [ColorectalCancerSupplementaryRules](Library-ColorectalCancerSupplementaryRules.html) | `https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerSupplementaryRules` | 0.2.0-preview.2 | `ig/input/cql/ColorectalCancerSupplementaryRules.cql` | 生物標記與多專科團隊會議的補充判讀規則，沒有對應的 Measure |
 {: .grid .rwd-table}
 
 使用 FHIR 4.0.1 資料模型，執行的 context 是 `Patient`。IG Publisher 建置時會把 CQL 原始檔與編譯後的 ELM 放進 Library 資源的 `content`，可以從各 Library 的頁面取得。
@@ -35,7 +35,7 @@ include fhir.twcrlf.TWCancerQICommon called QI
 
 ### 上游函式庫的版本 {#upstream-version}
 
-TWCR_LF 兩個共用函式庫的 include **沒有寫版本**，實際使用的版本由本指引相依的 TWCR_LF Package 決定。`ColorectalCancerSupplementaryRules` 引用 TW Oncology Core 的 `TWOncoCommon` 也是同樣的寫法，版本由相依的 TW Oncology Core Package 決定。相依的套件與版本見[相依性與智慧財產權](dependencies.html)。
+TWCR_LF 兩個共用函式庫的 include **沒有寫版本**，實際使用的版本由本指引相依的 TWCR_LF Package 決定。`ColorectalCancerSupplementaryRules` 引用臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的 `TWOncoCommon` 也是同樣的寫法，版本由相依的腫瘤基礎 IG Package 決定。相依的套件與版本見[相依性與智慧財產權](dependencies.html)。
 
 這樣寫的原因是上游函式庫的版號目前跟著 TWCR_LF 的版號一起變動。include 寫死版號的話，TWCR_LF 每次改版，本指引即使內容不變也會建置失敗。代價是本指引的結果取決於載入的 TWCR_LF 版本，所以：
 
@@ -73,7 +73,7 @@ Measure 引用的定義：
 
 | 參數 | 型別 | 說明 |
 |------|------|------|
-| `Measurement Period` | `Interval<DateTime>` | 量測期間。最初診斷日期落在這個期間內的個案才會收錄，意義見[一般指引](guidance-general.html#measurement-period) |
+| `Measurement Period` | `Interval<DateTime>` | 量測期間。最初診斷日期落在這個期間內的個案才會收錄，意義見[一般性說明](guidance-general.html#measurement-period) |
 {: .grid .rwd-table}
 
 第五點外院資料、收錄起始日與生存狀態的死亡代碼刻意不做成參數，理由見[查詢參數與操作定義](searchparameters-and-operations.html#not-parameters)。
@@ -145,11 +145,11 @@ ig/tools/cql-test/run.sh
 
 第一次執行會安裝 Node 套件並下載 CQL 轉譯器（cql-to-elm）。`run.sh` 的步驟：
 
-1. 把 `ig/input/cql/` 下的兩個函式庫，與 `ig/tools/cql-test/vendor/` 下的上游共用函式庫原始檔（`twcrlf/` 的兩個、`oncology-core/` 的 `TWOncoCommon`）集中到暫存目錄。
+1. 把 `ig/input/cql/` 下的兩個函式庫，與 `ig/tools/cql-test/vendor/` 下的上游共用函式庫原始檔（`twcrlf/` 的兩個、`oncology-base/` 的 `TWOncoCommon`）集中到暫存目錄。
 2. 轉譯成 ELM。轉譯時不載入 IG 的相依套件，不讀寫使用者的 FHIR 套件快取（`~/.fhir/packages`）。
 3. 對 `ig/tools/cql-test/tests/` 下每個測試檔的每個個案執行測試檔指定的函式庫，比對各定義的回傳值。任何一項不符，結束代碼為 1。
 
-`vendor/twcrlf/` 是 TWCR_LF 原始檔的副本，`vendor/oncology-core/` 是 TW Oncology Core 原始檔的副本，內容一字不改，只供測試時轉譯使用，不放進本指引的 Package。上游改版時要重新複製。
+`vendor/twcrlf/` 是 TWCR_LF 原始檔的副本，`vendor/oncology-base/` 是腫瘤基礎 IG 原始檔的副本，內容一字不改，只供測試時轉譯使用，不放進本指引的 Package。上游改版時要重新複製。
 
 ### 驗證的層次
 
@@ -182,7 +182,7 @@ ig/tools/cql-test/run.sh
 
 ### 測試結果 {#test-results}
 
-本版（0.2.0-preview.1）的結果，上游函式庫取自 `vendor/` 下的 TWCR_LF 與 TW Oncology Core 副本：
+本版（0.2.0-preview.2）的結果，上游函式庫取自 `vendor/` 下的 TWCR_LF 與腫瘤基礎 IG 副本：
 
 | 項目 | 結果 |
 |------|------|
@@ -198,7 +198,7 @@ ig/tools/cql-test/run.sh
 
 本版把資料模型由「一個欄位一筆 Observation」改為「一個個案一份 TWCR_LF Composition」，CQL 的收錄規則改由上游共用函式庫計算。為了確認改版沒有改變指標的結果，以同一批合成個案在改版前後各執行一次，逐個案比對 13 個群體。
 
-| 項目 | 前一版（0.1.0-preview.2） | 本版（0.2.0-preview.1） |
+| 項目 | 前一版（0.1.0-preview.2） | 本版（0.2.0-preview.2） |
 |------|---------------------------|-------------------------|
 | 癌登欄位的表示 | 自訂的欄位 Observation，`valueString` 保存原始值 | TWCR_LF 各欄位的 Profile，`TWCRLFCommon."Field"` 讀回原始值 |
 | 計數單位（population basis） | Condition（原發腫瘤） | Composition（癌症登記個案） |
@@ -214,7 +214,7 @@ ig/tools/cql-test/run.sh
 
 比對結果：
 
-| 項目 | 前一版（0.1.0-preview.2） | 本版（0.2.0-preview.1） |
+| 項目 | 前一版（0.1.0-preview.2） | 本版（0.2.0-preview.2） |
 |------|---------------------------|-------------------------|
 | 執行的合成個案 | 120 個 | 119 個 |
 | 比對項目（每個個案 13 個群體） | 1560 項，0 項失敗 | 1547 項，0 項失敗 |
@@ -271,10 +271,10 @@ ig/tools/cql-test/run.sh
 
 ```
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
-include tw.fhir.oncology.core.TWOncoCommon called Onco
+include tw.fhir.oncology.base.TWOncoCommon called Onco
 ```
 
-判讀邏輯全部在 TW Oncology Core 的共用函式庫 `TWOncoCommon`，本函式庫只決定取用範圍（病人所有已完成的檢驗結果與多專科團隊討論紀錄）與大腸直腸癌的團隊別代碼。include 不寫版本，見[上游函式庫的版本](#upstream-version)。
+判讀邏輯全部在腫瘤基礎 IG 的共用函式庫 `TWOncoCommon`，本函式庫只決定取用範圍（病人所有已完成的檢驗結果與多專科團隊討論紀錄）與大腸直腸癌的團隊別代碼。include 不寫版本，見[上游函式庫的版本](#upstream-version)。
 
 | 定義 | 回傳 | 說明頁 |
 |------|------|--------|

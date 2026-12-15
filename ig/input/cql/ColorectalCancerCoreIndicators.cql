@@ -21,7 +21,7 @@ population basis 是 Composition。癌登長表欄位一律經由 TWCR_LF 的共
 Condition.evidence.detail、治癒性切除以 Procedure.reasonReference。
 */
 
-library ColorectalCancerCoreIndicators version '0.2.0-preview.1'
+library ColorectalCancerCoreIndicators version '0.2.0-preview.2'
 
 using FHIR version '4.0.1'
 

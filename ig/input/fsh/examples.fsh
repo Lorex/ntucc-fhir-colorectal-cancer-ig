@@ -70,7 +70,7 @@ Description: "完全合成範例，落在 12 週內，計入指標 1 分子。"
 * performedDateTime = "2025-05-24T09:00:00+08:00"
 
 // ---------------------------------------------------------------------------
-// 錯配修復（MMR）蛋白免疫組織化學染色：TW Oncology Core 腫瘤標記檢驗的實例，每個蛋白一筆。
+// 錯配修復（MMR）蛋白免疫組織化學染色：腫瘤基礎 IG 腫瘤標記檢驗的實例，每個蛋白一筆。
 // 判讀規則（任一蛋白缺失即 dMMR）見「生物標記判讀規則」頁。
 // dMMR 組：個案 E 的病人，MLH1 與 PMS2 缺失，MSH2 與 MSH6 保留。
 // pMMR 組：個案 A 的病人，四個蛋白都保留。
@@ -157,7 +157,7 @@ Description: "完全合成範例：MSH6 免疫組織化學染色結果為保留�
 * insert CRCMMRProteinExample(MSH6, 81693-4, MSH-6 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-colon)
 
 // ---------------------------------------------------------------------------
-// RAS、BRAF、HER2、PD-L1 與多專科團隊討論紀錄：TW Oncology Core Profiles 的實例。
+// RAS、BRAF、HER2、PD-L1 與多專科團隊討論紀錄：腫瘤基礎 IG Profiles 的實例。
 // 都是個案 E 的病人。依判讀規則：RAS 為 mutated（KRAS 偵測到變異）、BRAF 為 wild-type、
 // HER2 為 negative（IHC 2+ 而 FISH 陰性）、PD-L1 CPS 為 15，2025 年有大腸直腸癌團隊的討論紀錄。
 // ---------------------------------------------------------------------------

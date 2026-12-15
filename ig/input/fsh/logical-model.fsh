@@ -25,9 +25,9 @@ Description: "計算大腸癌診療核心測量指標所需的資料項目，一
   * diagnosisDate 1..1 dateTime "最初診斷日期" "個案最初被診斷為癌症的日期（長表 2.5），用來判定是否在收錄期間內。"
   * microscopicConfirmationDate 0..1 dateTime "首次顯微鏡檢證實日期" "首次以顯微鏡檢證實癌症的日期（長表 2.12），是指標 3 的計時起點。"
   * primarySite 1..1 CodeableConcept "原發部位" "原發腫瘤的部位（長表 2.6），以 ICD-O-3 部位碼表示。指標 2 收結腸（不含闌尾），指標 3 收直腸乙狀結腸交界與直腸。"
-  * primarySite from https://ig.fhir.tw/oncology-core/ValueSet/icd-o-3-topography (required)
+  * primarySite from https://ig.fhir.tw/oncology-base/ValueSet/icd-o-3-topography (required)
   * histologyAndBehavior 1..1 CodeableConcept "組織型態與性態" "原發腫瘤的組織型態與性態（長表 2.8、2.9），以 ICD-O-3 形態碼表示，用來判定指標 2 的特殊組織型態排除。"
-  * histologyAndBehavior from https://ig.fhir.tw/oncology-core/ValueSet/icd-o-3-morphology (required)
+  * histologyAndBehavior from https://ig.fhir.tw/oncology-base/ValueSet/icd-o-3-morphology (required)
 * stageAndPathology 1..1 BackboneElement "期別與病理" "原發腫瘤的 AJCC 期別組合與淋巴結檢查。"
   * clinicalStageGroup 1..1 CodeableConcept "臨床期別組合" "治療前依臨床檢查判定的期別組合（長表 3.7），指標 3 以它選取分母。"
   * clinicalStageGroup from https://ig.fhir.tw/twcrlf/ValueSet/lf-CliStageGroup-valueset (required)

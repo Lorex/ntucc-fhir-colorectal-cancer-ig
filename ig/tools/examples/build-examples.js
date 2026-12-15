@@ -45,7 +45,6 @@ function packageDir() {
   const candidates = [
     process.env.TWCRLF_PACKAGE,
     path.join(os.homedir(), '.fhir/packages/fhir.twcrlf#current/package'),
-    path.join(os.homedir(), '.fhir/packages/fhir.twcrlf#current$oncology-core/package'),
     path.join(os.homedir(), '.fhir/packages/fhir.twcrlf#dev/package')
   ].filter(Boolean);
   const found = candidates.find(dir => fs.existsSync(dir));

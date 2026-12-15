@@ -2,9 +2,9 @@
 Alias: $TWCoreDiagnosticReport = https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/DiagnosticReport-twcore
 Alias: $TWCoreLabResult = https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/Observation-laboratoryResult-twcore
 Alias: $TWCoreClinicalResult = https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/Observation-clinical-result-twcore
-// TW Oncology Core
-Alias: $TWOncoCancerRelatedProcedure = https://ig.fhir.tw/oncology-core/StructureDefinition/Procedure-cancer-related-twonco
-Alias: $TWOncoTumorMarkerTest = https://ig.fhir.tw/oncology-core/StructureDefinition/Observation-tumor-marker-twonco
+// 腫瘤基礎 IG
+Alias: $TWOncoCancerRelatedProcedure = https://ig.fhir.tw/oncology-base/StructureDefinition/Procedure-cancer-related-twonco
+Alias: $TWOncoTumorMarkerTest = https://ig.fhir.tw/oncology-base/StructureDefinition/Observation-tumor-marker-twonco
 // TWCR_LF（癌症登記長表）
 Alias: $LFPatient = https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Patient-profile
 Alias: $LFPrimaryCancer = https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PrimaryCancer-profile
@@ -34,10 +34,10 @@ Alias: $LFRegLymNodesExa = https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RegL
 Alias: $LFFirCouOfTreatment = https://ig.fhir.tw/twcrlf/StructureDefinition/lf-FirCouOfTreatment-profile
 Alias: $LFSurProcOfPriSite = https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurProcOfPriSite-profile
 Alias: $Expectation = http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation
-Alias: $TWOncoGenomicVariant = https://ig.fhir.tw/oncology-core/StructureDefinition/Observation-genomic-variant-twonco
-Alias: $TWOncoTumorBoardNote = https://ig.fhir.tw/oncology-core/StructureDefinition/Composition-tumor-board-twonco
-Alias: $TWOncoIHCScore = https://ig.fhir.tw/oncology-core/CodeSystem/ihc-score
-Alias: $TWOncoBiomarkerCode = https://ig.fhir.tw/oncology-core/CodeSystem/oncology-biomarker-code
-Alias: $TWOncoVariantCategory = https://ig.fhir.tw/oncology-core/CodeSystem/genomic-variant-category
-Alias: $TWOncoTumorBoardTeam = https://ig.fhir.tw/oncology-core/CodeSystem/tumor-board-team
+Alias: $TWOncoGenomicVariant = https://ig.fhir.tw/oncology-base/StructureDefinition/Observation-genomic-variant-twonco
+Alias: $TWOncoTumorBoardNote = https://ig.fhir.tw/oncology-base/StructureDefinition/Composition-tumor-board-twonco
+Alias: $TWOncoIHCScore = https://ig.fhir.tw/oncology-base/CodeSystem/ihc-score
+Alias: $TWOncoBiomarkerCode = https://ig.fhir.tw/oncology-base/CodeSystem/oncology-biomarker-code
+Alias: $TWOncoVariantCategory = https://ig.fhir.tw/oncology-base/CodeSystem/genomic-variant-category
+Alias: $TWOncoTumorBoardTeam = https://ig.fhir.tw/oncology-base/CodeSystem/tumor-board-team
 Alias: $HGNC = http://www.genenames.org/geneId

@@ -24,7 +24,7 @@
 |------|------|
 | 癌症登記長表摘錄手冊（民國 114 年版） | 生存狀態的代碼（0 為死亡、1 為存活）、身分證統一編號的特殊值、治療狀態分類各代碼的意義 |
 | [臺灣癌症登記長表實作指引（TWCR_LF）](https://ig.fhir.tw/twcrlf/) | 癌症登記欄位的 FHIR 表示、共用 CQL 函式庫 |
-| [臺灣腫瘤核心實作指引（TW Oncology Core IG）](https://ig.fhir.tw/oncology-core/) | 癌症共用的 Profiles |
+| [臺灣腫瘤基礎實作指引（TW Oncology Base IG）](https://ig.fhir.tw/oncology-base/) | 癌症共用的 Profiles |
 | [臺灣核心實作指引（TW Core IG）](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/) | 基礎 Profiles |
 | 臨床醫師提供的院內品質指標與判讀規則 | 指標 1 的補充操作型定義、生物標記與多專科團隊會議的判讀規則。這份來源是院內文件，原始檔不放進原始碼儲存庫，本指引只收錄整理後的規則 |
 {: .grid .rwd-table}
@@ -42,4 +42,4 @@ PDF 原文（頁碼）
 
 共通收錄規則（IP 開頭的 criterion_id）的 CQL 實作在上游 TWCR_LF 的 `TWCancerQICommon`，本指引的 CQL 以註解標示對應的 criterion_id，參考實作 `reference/cohort.py` 仍保留，用同一批合成個案驗證兩者一致。
 
-每一條 criterion 與原文的對照見[指標定義與原文對照](guidance-indicators.html)，驗證方法見 [CQL](cql.html#testing)。
+每一條 criterion 與原文的對照見[指標定義與原文對照](guidance-indicators.html)，驗證方法見[臨床規則](cql.html#testing)。

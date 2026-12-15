@@ -9,7 +9,7 @@
   },
   "extension": [
     {
-      "url": "https://ig.fhir.tw/oncology-core/StructureDefinition/histology-morphology-behavior",
+      "url": "https://ig.fhir.tw/oncology-base/StructureDefinition/histology-morphology-behavior",
       "valueCodeableConcept": {
         "coding": [
           {
@@ -21,7 +21,7 @@
       }
     },
     {
-      "url": "https://ig.fhir.tw/oncology-core/StructureDefinition/laterality",
+      "url": "https://ig.fhir.tw/oncology-base/StructureDefinition/laterality",
       "valueCodeableConcept": {
         "coding": [
           {
