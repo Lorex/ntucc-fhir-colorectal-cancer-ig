@@ -8,7 +8,7 @@
 
 | 套件 | 版本 | 用途 |
 |------|------|------|
-| `tw.gov.mohw.twcore` | 0.3.2 | [臺灣核心實作指引](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/)，整個系列的基礎 |
+| `tw.gov.mohw.twcore` | 見下方相依清單 | [臺灣核心實作指引](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/)，整個系列的基礎 |
 | `tw.fhir.oncology.core` | current（CI Build） | [臺灣腫瘤核心實作指引](https://ig.fhir.tw/oncology-core/)，癌症相關處置、腫瘤標記、基因變異、多專科團隊討論紀錄等共用 Profiles，以及共用 CQL 函式庫 `TWOncoCommon` |
 | `fhir.twcrlf` | current（CI Build） | [臺灣癌症登記長表實作指引](https://ig.fhir.tw/twcrlf/)，癌症登記欄位的 Profiles 與兩個共用 CQL 函式庫 |
 | `hl7.fhir.uv.cql` | 2.0.0 | Using CQL with FHIR，Library 的 Profile 與 FHIRHelpers |
@@ -16,7 +16,7 @@
 | `hl7.fhir.uv.cqm` | 2.0.0 | Quality Measure，Measure 的 Profiles 與 population basis Extension |
 {: .grid .rwd-table}
 
-上游兩個臺灣實作指引目前只有 CI Build，本指引相依它們的最新建置。上游發布正式版本後，本指引會改為相依固定版本。前一版相依的 TW Core IG 1.0.0 已改為系列共用的 0.3.2。
+上游兩個臺灣實作指引目前只有 CI Build，本指引相依它們的最新建置。上游發布正式版本後，本指引會改為相依固定版本。TW Core IG 已由前一版相依的版本改為系列共用的版本。各套件實際解析到的版本以下方清單為準。
 
 IG Publisher 解析出的完整相依清單：
 

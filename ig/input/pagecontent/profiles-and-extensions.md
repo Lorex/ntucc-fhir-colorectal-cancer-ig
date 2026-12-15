@@ -8,7 +8,7 @@
 
 ## 使用的 TWCR_LF Profiles
 
-下表是大腸癌指標計算實際讀取的 Profiles。各 Profile 一路繼承自 TW Oncology Core 與 TW Core IG 0.3.2。
+下表是大腸癌指標計算實際讀取的 Profiles。各 Profile 一路繼承自 TW Oncology Core 與 TW Core IG，相依的套件與版本見[相依性與智慧財產權](dependencies.html)。
 
 | Resource | TWCR_LF Profile | 指標讀取的內容 |
 |----------|-----------------|----------------|

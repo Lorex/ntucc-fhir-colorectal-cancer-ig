@@ -6,7 +6,7 @@
 
 本指引選用術語時依下列順序，前一順位有合適的內容就不往下找：
 
-1. TW Oncology Core IG 與 TW Core IG 0.3.2 已定義的術語。
+1. TW Oncology Core IG 與 TW Core IG 已定義的術語。
 2. HL7 與國際標準的代碼系統（LOINC、SNOMED CT、ICD-O-3）。
 3. 臺灣癌症登記長表實作指引（TWCR_LF）定義的癌症登記官方代碼表。
 4. 以上都沒有合適內容時，才在本指引新定義。

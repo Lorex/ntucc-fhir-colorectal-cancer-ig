@@ -46,7 +46,7 @@
                └─► Python 參考實作與 CQL（cql-execution）的結果必須一致
 ```
 
-- **與癌症系列 IG 一致（0.2.0 起）**：相依 TW Core IG 0.3.2、TW Oncology Core 與 TWCR_LF。一個癌登個案是一份 TWCR_LF 的 Composition，CQL 引用 TWCR_LF 的共用函式庫 `TWCRLFCommon`（取欄位原始值）與 `TWCancerQICommon`（共通收錄規則），不再自行定義癌登欄位的資源形狀。
+- **與癌症系列 IG 一致（0.2.0 起）**：相依 TW Core IG、TW Oncology Core 與 TWCR_LF。一個癌登個案是一份 TWCR_LF 的 Composition，CQL 引用 TWCR_LF 的共用函式庫 `TWCRLFCommon`（取欄位原始值）與 `TWCancerQICommon`（共通收錄規則），不再自行定義癌登欄位的資源形狀。
 - **直接讀癌登欄位**：官方定義寫的就是長表欄位（例如「4.1.4＝30~90」），指標 2、3 以長表原始值比對，算出來的結果才會和官方核算一致。
 - **互相驗證**：CQL 與 Python 各自實作同一張規則表，兩者對每個合成個案的結果必須相同（見 IG 的「CQL」專章）。在 Java 參考引擎上的交叉驗證自 0.2.0 起暫停，待測試工具移植到新資料模型後恢復。
 - **不替官方做決定**：原文沒寫清楚之處列入「[已知歧義與待確認事項](ig/input/pagecontent/guidance-ambiguities.md)」，不自行補規則。
@@ -139,7 +139,7 @@ A FHIR R4 implementation guide that turns the three **colorectal cancer core qua
 
 Each rule in the official text has a `criterion_id` in `mappings/crc-core-indicator-criteria.csv`. The rules are implemented twice, independently, in **CQL** and in a **Python reference implementation**, and both must agree on the same hand-specified synthetic cases. Ambiguities in the source text are listed rather than silently resolved.
 
-Since 0.2.0 the guide is aligned with the Taiwan oncology IG series: it depends on **TW Core IG 0.3.2**, **TW Oncology Core** and the **Taiwan Cancer Registry Long Form IG (TWCR_LF)**. A registry case is a TWCR_LF Composition, and the CQL reads registry fields and applies the common inclusion rules through TWCR_LF's shared libraries (`TWCRLFCommon`, `TWCancerQICommon`). This guide only defines the hospital-reported clinical facts indicator 1 needs and the outside-data exclusion declaration. A second library, `ColorectalCancerSupplementaryRules`, carries clinician-provided interpretation rules (MMR, RAS, BRAF, HER2, PD-L1, tumour board discussion) that are not HPA indicators. The cross-check on the Java reference engine is paused until its harness is ported to the new data model. See *Quick start* above for build commands; the IG pages are in Traditional Chinese.
+Since 0.2.0 the guide is aligned with the Taiwan oncology IG series: it depends on **TW Core IG**, **TW Oncology Core** and the **Taiwan Cancer Registry Long Form IG (TWCR_LF)**. A registry case is a TWCR_LF Composition, and the CQL reads registry fields and applies the common inclusion rules through TWCR_LF's shared libraries (`TWCRLFCommon`, `TWCancerQICommon`). This guide only defines the hospital-reported clinical facts indicator 1 needs and the outside-data exclusion declaration. A second library, `ColorectalCancerSupplementaryRules`, carries clinician-provided interpretation rules (MMR, RAS, BRAF, HER2, PD-L1, tumour board discussion) that are not HPA indicators. The cross-check on the Java reference engine is paused until its harness is ported to the new data model. See *Quick start* above for build commands; the IG pages are in Traditional Chinese.
 
 ---
 
