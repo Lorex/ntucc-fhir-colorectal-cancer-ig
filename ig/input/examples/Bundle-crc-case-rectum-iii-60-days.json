@@ -1,0 +1,4207 @@
+{
+  "resourceType": "Bundle",
+  "id": "crc-case-rectum-iii-60-days",
+  "meta": {
+    "profile": [
+      "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile"
+    ]
+  },
+  "identifier": {
+    "system": "https://example.org/fhir/sid/registry-document",
+    "value": "crc-case-rectum-iii-60-days"
+  },
+  "type": "document",
+  "timestamp": "2026-03-20T10:00:00+08:00",
+  "entry": [
+    {
+      "fullUrl": "https://example.org/fhir/Composition/crc-case-rectum-iii-60-days",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "crc-case-rectum-iii-60-days",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Composition-profile"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72134-0",
+              "display": "Cancer event report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "date": "2026-03-20T10:00:00+08:00",
+        "author": [
+          {
+            "reference": "Organization/crc-case-rectum-iii-60-days-Organization"
+          },
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "title": "癌症登記長表（合成個案 D，直腸腺癌，臨床 IIIB 期，確診後第 60 天開始治療）",
+        "section": [
+          {
+            "title": "癌症確認section",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "395099008",
+                  "display": "Cancer confirmed (situation)"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+              },
+              {
+                "reference": "Condition/crc-case-rectum-iii-60-days-Condition"
+              },
+              {
+                "reference": "Condition/crc-case-rectum-iii-60-days-DateOfDiaCondition"
+              },
+              {
+                "reference": "Condition/crc-case-rectum-iii-60-days-DateOfFirMicroConfirm"
+              },
+              {
+                "reference": "Condition/crc-case-rectum-iii-60-days-PrimaryCancer"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-GradeCli"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-GradePath"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-TumorSize"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PerInv"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-LymVasInv"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-RegLymNodesExa"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-RegLymNodesPos"
+              }
+            ]
+          },
+          {
+            "title": "癌症最初診斷期別section",
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-LogicalModel-codesystem",
+                  "code": "StageOfInitialDiagnosisOfCancer",
+                  "display": "癌症最初診斷期別"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SurDiaAndStagingProc"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SurDiaAndStagingProcAtOthFac"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-CliT"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-CliN"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-CliM"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-CliOthStaging"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-CliStage"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-CliStageDes"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PathT"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PathN"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PathM"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PathOthStaging"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PathStage"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-PathStageDes"
+              }
+            ]
+          },
+          {
+            "title": "首次療程section",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "708255002",
+                  "display": "First line treatment (procedure)"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-FirCouOfTreatment"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-FirSurProc"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SurProcOfPriSite"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SurProcOfPriSiteAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-MiniInvSur"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SurMarOfPriSite"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SurMarDisOfPriSite"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-ScoOfRegLymNodeSurAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-ScoOfRegLymNodeSur"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SurProcOthSiteAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SurProcOthSite"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-ReaForNoSurOfPriSite"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-RT"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SeqOfRadAndSur"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SeqOfLocTherAndSysTher"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-EBRTTech"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-OthRT"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-SysTherapy"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-Chem"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-ChemAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-HorSteTherapyAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-HorSteTherapy"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-Immu"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-ImmuAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-HemTransEndProcedure"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-TarTherapy"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-TarTherapyAtOthFac"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-PalCare"
+              },
+              {
+                "reference": "Procedure/crc-case-rectum-iii-60-days-OthTreatment"
+              }
+            ]
+          },
+          {
+            "title": "其他因子section",
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-LogicalModel-codesystem",
+                  "code": "OtherFactors",
+                  "display": "其他因子"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-Height"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-Weight"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SmokBeh"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-BetNutChewBeh"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-DriBeh"
+              },
+              {
+                "reference": "Condition/crc-case-rectum-iii-60-days-AssOfPerStaBeforeTreatment"
+              }
+            ]
+          },
+          {
+            "title": "結果section",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "21976-6",
+                  "display": "Cancer outcome status"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-FirRecur"
+              }
+            ]
+          },
+          {
+            "title": "癌症部位特定因子section",
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-LogicalModel-codesystem",
+                  "code": "SSF",
+                  "display": "癌症部位特定因子"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF1"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF2"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF3"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF4"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF5"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF6"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF7"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF8"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF9"
+              },
+              {
+                "reference": "Observation/crc-case-rectum-iii-60-days-SSF10"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Patient/crc-case-rectum-iii-60-days-Patient",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "crc-case-rectum-iii-60-days-Patient",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Patient-profile"
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-LastContactOrDeath-extension",
+            "valueDateTime": "2026-08-20"
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "NNxxx",
+                  "_code": {
+                    "extension": [
+                      {
+                        "extension": [
+                          {
+                            "url": "suffix",
+                            "valueString": "TWN"
+                          },
+                          {
+                            "url": "valueSet",
+                            "valueCanonical": "http://hl7.org/fhir/ValueSet/iso3166-1-3"
+                          }
+                        ],
+                        "url": "https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/identifier-suffix"
+                      }
+                    ]
+                  },
+                  "display": "National Person Identifier where the xxx is the ISO table 3166 3-character (alphabetic) country code"
+                }
+              ]
+            },
+            "system": "http://www.moi.gov.tw",
+            "value": "A200000040"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://example.org/fhir/sid/medical-record-number",
+            "value": "SYN-CRC-D"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "合成病人丁"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1949-06-08",
+        "address": [
+          {
+            "postalCode": "112"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/crc-case-rectum-iii-60-days-Organization"
+        },
+        "deceasedBoolean": false
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/crc-case-rectum-iii-60-days-Organization",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "crc-case-rectum-iii-60-days-Organization",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Organization-profile"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "PRN",
+                  "display": "Provider number"
+                }
+              ]
+            },
+            "system": "https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/organization-identifier-tw",
+            "value": "0601160016"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ]
+          }
+        ],
+        "name": "合成範例醫院"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Practitioner/crc-case-rectum-iii-60-days-Practitioner",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "crc-case-rectum-iii-60-days-Practitioner",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Practitioner-profile"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://example.org/fhir/sid/registrar-number",
+            "value": "SYN-REG-001"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/crc-case-rectum-iii-60-days-Encounter",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "crc-case-rectum-iii-60-days-Encounter",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Encounter-profile"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "period": {
+          "start": "2025-02-10"
+        },
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/crc-case-rectum-iii-60-days-Condition"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/crc-case-rectum-iii-60-days-Organization"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/crc-case-rectum-iii-60-days-Condition",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "crc-case-rectum-iii-60-days-Condition",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Condition-profile"
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ClassOfCase-extension",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ClassOfCase-codesystem",
+                  "code": "1",
+                  "display": "申報醫院診斷，並於申報醫院接受全部或部份的首次療程"
+                }
+              ]
+            }
+          },
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ClassOfDiaSta-extension",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ClassOfDiaSta-codesystem",
+                  "code": "1",
+                  "display": "於申報醫院診斷"
+                }
+              ]
+            }
+          },
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ClassOfTreatSta-extension",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ClassOfTreatSta-codesystem",
+                  "code": "1",
+                  "display": "(1)僅於申報醫院接受首次療程(首次療程定義詳見總論及指引)，未於他院接受任何首次療程 (2)首次療程接受其他治療(other treatment)"
+                }
+              ]
+            }
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SeqNum-codesystem",
+              "code": "01",
+              "display": "個案一生中第 1 個惡性腫瘤或原位癌"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "recorder": {
+          "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+        },
+        "evidence": [
+          {
+            "code": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-DiaConfirm-codesystem",
+                    "code": "1",
+                    "display": "組織病理學確診(Positive histology)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/crc-case-rectum-iii-60-days-DateOfDiaCondition",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "crc-case-rectum-iii-60-days-DateOfDiaCondition",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-DateOfDiaCondition-profile"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "recorder": {
+          "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+        },
+        "onsetPeriod": {
+          "start": "2025-02-10"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/crc-case-rectum-iii-60-days-DateOfFirMicroConfirm",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "crc-case-rectum-iii-60-days-DateOfFirMicroConfirm",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-DateOfFirMicroConfirm-profile"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "recorder": {
+          "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+        },
+        "onsetDateTime": "2025-02-10"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/crc-case-rectum-iii-60-days-PrimaryCancer",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "crc-case-rectum-iii-60-days-PrimaryCancer",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PrimaryCancer-profile"
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://ig.fhir.tw/oncology-core/StructureDefinition/histology-morphology-behavior",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+                  "code": "8140/3",
+                  "display": "Adenocarcinoma, NOS"
+                }
+              ]
+            }
+          },
+          {
+            "url": "https://ig.fhir.tw/oncology-core/StructureDefinition/laterality",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "385432009",
+                  "display": "Not applicable"
+                }
+              ]
+            }
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+                "code": "C20.9",
+                "display": "Rectum, NOS"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-GradeCli",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-GradeCli",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-GradeCli-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21858-6",
+              "display": "Grade Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-GradeCli-codesystem",
+              "code": "1",
+              "display": "Site-specific grade system category-1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-GradePath",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-GradePath",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-GradePath-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59542-1",
+              "display": "Grade pathology value Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-GradePath-codesystem",
+              "code": "1",
+              "display": "Site-specific grade system category-1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-TumorSize",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-TumorSize",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-TumorSize-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33728-7",
+              "display": "Size.maximum dimension in Tumor"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueQuantity": {
+          "unit": "millimeter",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm",
+          "value": 50
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PerInv",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PerInv",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PerInv-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "92837-4",
+              "display": "Perineural invasion [Presence] in Cancer specimen"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PerInv-codesystem",
+              "code": "0",
+              "display": "無神經侵襲"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-LymVasInv",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-LymVasInv",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-LymVasInv-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59544-7",
+              "display": "Lymph-vascular invasion Cancer specimen"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-LymVasInv-codesystem",
+              "code": "0",
+              "display": "無淋巴管或血管侵犯"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-RegLymNodesExa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-RegLymNodesExa",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RegLymNodesExa-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21894-1",
+              "display": "Regional lymph nodes examined [#] Specimen"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-RegLymNodesExa-codesystem",
+              "code": "00",
+              "display": "未檢查區域淋巴結"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-RegLymNodesPos",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-RegLymNodesPos",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RegLymNodesPos-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21893-3",
+              "display": "Regional lymph nodes positive [#] Specimen"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-RegLymNodesPos-codesystem",
+              "code": "98",
+              "display": "未檢查區域淋巴結"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SurDiaAndStagingProc",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SurDiaAndStagingProc",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurDiaAndStagingProc-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "SurgicalDiagnosticAndStagingProcedure",
+              "display": "申報醫院診斷性及分期性手術處置"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SurDiaAndStagingProc-codesystem",
+              "code": "00",
+              "display": "未進行診斷性或分期性的手術處置"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedDateTime": "2020-03-06"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SurDiaAndStagingProcAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SurDiaAndStagingProcAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurDiaAndStagingProcAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherFacilitySurgicalDiagnosticAndStagingProcedure",
+              "display": "外院診斷性及分期性手術處置"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthSurDiaAndStaging-codesystem",
+              "code": "00",
+              "display": "未進行診斷性或分期性的手術處置"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedDateTime": "2020-03-06"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-CliT",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-CliT",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CliT-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21905-5",
+              "display": "Primary tumor.clinical [Class] Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-CliT-codesystem",
+              "code": "3",
+              "display": "T3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-CliN",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-CliN",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CliN-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21906-3",
+              "display": "Regional lymph nodes.clinical [Class] Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-CliN-codesystem",
+              "code": "1B",
+              "display": "N1b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-CliM",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-CliM",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CliM-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21907-1",
+              "display": "Distant metastases.clinical [Class] Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-CliM-codesystem",
+              "code": "0",
+              "display": "M0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-CliOthStaging",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-CliOthStaging",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CliOthStaging-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21908-9",
+              "display": "Stage group.clinical Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "0000"
+        },
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthStagingSys-codesystem",
+              "code": "00",
+              "display": "無其他分期系統"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-CliStage",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-CliStage",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CliStage-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21908-9",
+              "display": "Stage group.clinical Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "hasMember": [
+          {
+            "reference": "Observation/crc-case-rectum-iii-60-days-CliT"
+          },
+          {
+            "reference": "Observation/crc-case-rectum-iii-60-days-CliN"
+          },
+          {
+            "reference": "Observation/crc-case-rectum-iii-60-days-CliM"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-CliStageGroup-codesystem",
+              "code": "3B",
+              "display": "Stage IIIB"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-CliStageDes",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-CliStageDes",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CliStageDes-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21909-7",
+              "display": "Descriptor.clinical Cancer Narrative"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-CliStageDes-codesystem",
+              "code": "0",
+              "display": "無"
+            }
+          ]
+        },
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PathT",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PathT",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PathT-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21899-0",
+              "display": "Primary tumor.pathology Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PathT-codesystem",
+              "code": "9999",
+              "display": "醫師未記錄"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PathN",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PathN",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PathN-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21900-6",
+              "display": "Regional lymph nodes.pathology [Class] Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PathN-codesystem",
+              "code": "999",
+              "display": "醫師未記錄"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PathM",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PathM",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PathM-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21901-4",
+              "display": "Distant metastases.pathology [Class] Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PathM-codesystem",
+              "code": "999",
+              "display": "醫師未記錄"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PathOthStaging",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PathOthStaging",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PathOthStaging-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21902-2",
+              "display": "Stage group.pathology Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "0"
+        },
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthStagingSys-codesystem",
+              "code": "01",
+              "display": "FIGO"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PathStage",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PathStage",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PathStage-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21902-2",
+              "display": "Stage group.pathology Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        },
+        "hasMember": [
+          {
+            "reference": "Observation/crc-case-rectum-iii-60-days-PathT"
+          },
+          {
+            "reference": "Observation/crc-case-rectum-iii-60-days-PathN"
+          },
+          {
+            "reference": "Observation/crc-case-rectum-iii-60-days-PathM"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PathStageGroup-codesystem",
+              "code": "999",
+              "display": "不清楚或醫師未記錄"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-PathStageDes",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-PathStageDes",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PathStageDes-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21903-0",
+              "display": "Descriptor.pathology Cancer Narrative"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PathStageDes-codesystem",
+              "code": "0",
+              "display": "無"
+            }
+          ]
+        },
+        "method": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EditAndChapOfAJCC-codesystem",
+              "code": "08020",
+              "display": "第八版第 20 章"
+            }
+          ],
+          "text": "第八版第 20 章"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-FirCouOfTreatment",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-FirCouOfTreatment",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-FirCouOfTreatment-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "FirstCourceOfTreatment",
+              "display": "首次療程"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2025-04-11"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-FirSurProc",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-FirSurProc",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-FirSurProc-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "FirstSurgicalProcedure",
+              "display": "首次手術"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "_performedDateTime": {
+          "extension": [
+            {
+              "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RegistryRawValue-extension",
+              "valueString": "00000000"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+              "valueCode": "not-applicable"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SurProcOfPriSite",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SurProcOfPriSite",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurProcOfPriSite-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "SurgicalProcedureOfPrimarySite",
+              "display": "申報醫院原發部位手術方式"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SurProcOfPriSite-codesystem",
+              "code": "00",
+              "display": "未進行原發部位切除手術"
+            }
+          ],
+          "text": "未進行原發部位切除手術"
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "_performedDateTime": {
+          "extension": [
+            {
+              "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RegistryRawValue-extension",
+              "valueString": "00000000"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+              "valueCode": "not-applicable"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SurProcOfPriSiteAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SurProcOfPriSiteAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurProcOfPriSiteAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherSurgicalProcedureOfPrimarySite",
+              "display": "外院原發部位手術方式"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthSurProcOfPriSite-codesystem",
+              "code": "00",
+              "display": "未進行原發部位切除手術"
+            }
+          ],
+          "text": "未進行原發部位切除手術"
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedDateTime": "2020-05-21"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-MiniInvSur",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-MiniInvSur",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-MiniInvSur-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-MiniInvSur-codesystem",
+              "code": "1",
+              "display": "有接受內視鏡手術"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SurMarOfPriSite",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SurMarOfPriSite",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurMarOfPriSite-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21939-4",
+              "display": "Surgical margins cancer involvement"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SurMarOfPriSite-codesystem",
+              "code": "1",
+              "display": "有殘存的侵襲性癌細胞，其他更詳細的情形則不清楚"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SurMarDisOfPriSite",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SurMarDisOfPriSite",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurMarDisOfPriSite-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "81184-4",
+              "display": "Distance of tumor from circumferential resection margin [Length] by Microscopy"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueQuantity": {
+          "value": 12.5,
+          "unit": "millimeter",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-ScoOfRegLymNodeSurAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-ScoOfRegLymNodeSurAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ScoOfRegLymNodeSurAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthScoOfRegLymNodeSur-codesystem",
+              "code": "0",
+              "display": "未進行區域淋巴結處置"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-ScoOfRegLymNodeSur",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-ScoOfRegLymNodeSur",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ScoOfRegLymNodeSur-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ScoOfRegLymNodeSur-codesystem",
+              "code": "0",
+              "display": "未進行區域淋巴結處置"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SurProcOthSiteAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SurProcOthSiteAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurProcOthSiteAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthSurProcOthSite-codesystem",
+              "code": "0",
+              "display": "未切除原發腫瘤外的部位"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SurProcOthSite",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SurProcOthSite",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SurProcOthSite-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SurProcOthSite-codesystem",
+              "code": "0",
+              "display": "未切除原發腫瘤外的部位"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-ReaForNoSurOfPriSite",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-ReaForNoSurOfPriSite",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ReaForNoSurOfPriSite-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ReaForNoSurOfPriSite-codesystem",
+                "code": "0",
+                "display": "個案在首次療程中接受手術治療"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-RT",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-RT",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RT-profile"
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RTTarSum-extension",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-RTTarSum-codesystem",
+                  "code": "1",
+                  "display": "T 原發腫瘤"
+                }
+              ]
+            }
+          },
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-RTSta-extension",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-RTStatus-codesystem",
+                  "code": "00",
+                  "display": "個案僅於申報醫院接受首次療程的放射治療"
+                }
+              ]
+            }
+          }
+        ],
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "RT",
+              "display": "申報醫院放射治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-RTModality-codesystem",
+              "code": "0",
+              "display": "No radiation therapy 無放射治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06",
+          "end": "2021-01-08"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SeqOfRadAndSur",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SeqOfRadAndSur",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SeqOfRadAndSur-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SeqOfRadAndSur-codesystem",
+              "code": "-8",
+              "display": "No surgery 未手術"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SeqOfLocTherAndSysTher",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SeqOfLocTherAndSysTher",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SeqOfLocTherAndSysTher-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SeqOfLocTherAndSysTher-codesystem",
+              "code": "-8",
+              "display": "No regional therapy 無區域治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-EBRTTech",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-EBRTTech",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-EBRTTech-profile"
+          ]
+        },
+        "extension": [
+          {
+            "extension": [
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-TarOfCTVH-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-TarOfCTVH-codesystem",
+                      "code": "0",
+                      "display": "No EBRT 無體外放射治療"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-DoseToCTVH-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-DoseToCTVH-codesystem",
+                      "code": "00000",
+                      "display": "沒有體外放射治療"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-NumOfFracToCTVH-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-NumOfFracToCTVH-codesystem",
+                      "code": "00",
+                      "display": "沒有體外放射治療"
+                    }
+                  ]
+                }
+              }
+            ],
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CTVH-extension"
+          },
+          {
+            "extension": [
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-TarOfCTVL-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-TarOfCTVL-codesystem",
+                      "code": "0",
+                      "display": "No EBRT 無體外放射治療"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-DoseToCTVL-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-DoseToCTVL-codesystem",
+                      "code": "00000",
+                      "display": "沒有體外放射治療，或是有體外放射治療但沒有 CTV_L"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-NumOfFracToCTVL-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-NumOfFracToCTVL-codesystem",
+                      "code": "00",
+                      "display": "沒有體外放射治療，或是有體外放射治療但沒有 CTV_L"
+                    }
+                  ]
+                }
+              }
+            ],
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-CTVL-extension"
+          }
+        ],
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "EBRTTechnique",
+              "display": "體外放射治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-EBRTTech-codesystem",
+              "code": "0",
+              "display": "No EBRT 無體外放射治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-OthRT",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-OthRT",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-OthRT-profile"
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-OthRTTech-extension",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthRTTech1-codesystem",
+                  "code": "0",
+                  "display": "No Other RT 無其他特殊放射治療"
+                }
+              ]
+            }
+          },
+          {
+            "extension": [
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-TarOfOthRT-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-TarOfOthRT-codesystem",
+                      "code": "0",
+                      "display": "No Other RT 無其他特殊放射治療"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-DoseToOthRT-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-DoseToOthRT-codesystem",
+                      "code": "00000",
+                      "display": "沒有其他特殊放射治療"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-NumOfFracToOthRT-extension",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-NumOfFracToOthRT-codesystem",
+                      "code": "00",
+                      "display": "沒有其他特殊放射治療"
+                    }
+                  ]
+                }
+              }
+            ],
+            "url": "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-OtherRT-extension"
+          }
+        ],
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherRT",
+              "display": "其他放射治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthRTModality-codesystem",
+              "code": "0",
+              "display": "No Other RT 無其他特殊放射治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-SysTherapy",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-SysTherapy",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SysTherapy-profile"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "SystemicTherapy",
+              "display": "全身性治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-05-21"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-Chem",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-Chem",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Chem-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "Chemotherapy",
+              "display": "申報醫院化學治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-Chem-codesystem",
+              "code": "01",
+              "display": "接受全身性化學治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-ChemAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-ChemAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ChemAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherFacilityChemotherapy",
+              "display": "外院化學治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthChem-codesystem",
+              "code": "01",
+              "display": "接受全身性化學治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-HorSteTherapyAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-HorSteTherapyAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-HorSteTherapyAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherFacilityHormoneSteroid",
+              "display": "外院荷爾蒙/類固醇治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthHorSteTherapy-codesystem",
+              "code": "20",
+              "display": "僅接受臨床試驗荷爾蒙/類固醇治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-HorSteTherapy",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-HorSteTherapy",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-HorSteTherapy-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "HormoneSteroid",
+              "display": "申報醫院荷爾蒙/類固醇治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-HorSteTherapy-codesystem",
+              "code": "20",
+              "display": "僅接受臨床試驗荷爾蒙/類固醇治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-Immu",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-Immu",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Immu-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "Immunotherapy",
+              "display": "申報醫院免疫治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-Immu-codesystem",
+              "code": "01",
+              "display": "接受全身性免疫藥物治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-ImmuAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-ImmuAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-ImmuAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherFacilityImmunotherapy",
+              "display": "外院免疫治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthImmu-codesystem",
+              "code": "01",
+              "display": "接受全身性免疫藥物治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-HemTransEndProcedure",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-HemTransEndProcedure",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-HemTransEndProcedure-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "HematologicTransplantAndEndocrineProcedure",
+              "display": "骨髓/幹細胞移植或內分泌處置"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-HemTransEndProcedure-codesystem",
+              "code": "10",
+              "display": "有骨髓移植，但病歷上未註明是自體骨髓移植或是異體骨髓移植"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-TarTherapy",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-TarTherapy",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-TarTherapy-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "TargetedTherapy",
+              "display": "申報醫院標靶治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-TarTherapy-codesystem",
+              "code": "20",
+              "display": "有接受臨床試驗標靶治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-TarTherapyAtOthFac",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-TarTherapyAtOthFac",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-TarTherapyAtOthFac-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherFacilityTargetedTherapy",
+              "display": "外院標靶治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthTarTherapy-codesystem",
+              "code": "20",
+              "display": "僅接受臨床試驗標靶治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-PalCare",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-PalCare",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PalCare-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "PalliativeCare",
+              "display": "申報醫院緩和照護"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-PalCare-codesystem",
+              "code": "0",
+              "display": "(1)個案未接受緩和照護 (2)屍體解剖時才診斷為癌症"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Procedure/crc-case-rectum-iii-60-days-OthTreatment",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "crc-case-rectum-iii-60-days-OthTreatment",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-OthTreatment-profile"
+          ]
+        },
+        "status": "completed",
+        "category": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ProcedureCode-codesystem",
+              "code": "OtherTreatment",
+              "display": "其他治療"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-OthTreatment-codesystem",
+              "code": "01",
+              "display": "在申報醫院的首次療程中接受其他治療"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "performedPeriod": {
+          "start": "2020-03-06"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-Height",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-Height",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Height-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8302-2",
+              "display": "Body height"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueQuantity": {
+          "value": 160,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-Weight",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-Weight",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Weight-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body Weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueQuantity": {
+          "value": 50,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SmokBeh",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SmokBeh",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SmokBeh-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ObserBeh-codesystem",
+              "code": "Smoking",
+              "display": "吸菸行為"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SmokBeh-codesystem",
+                  "code": "amount",
+                  "display": "每日吸菸量，以”支”計算"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SmokAmount-codesystem",
+                  "code": "00",
+                  "display": "無吸菸"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SmokBeh-codesystem",
+                  "code": "year",
+                  "display": "吸菸年"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SmokYear-codesystem",
+                  "code": "00",
+                  "display": "無吸菸"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SmokBeh-codesystem",
+                  "code": "quit",
+                  "display": "戒菸年"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-SmokQuit-codesystem",
+                  "code": "88",
+                  "display": "無吸菸"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-BetNutChewBeh",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-BetNutChewBeh",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-BetNutChewBeh-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ObserBeh-codesystem",
+              "code": "BetelNutChewing",
+              "display": "嚼檳榔行為"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-BetNutChewBeh-codesystem",
+                  "code": "amount",
+                  "display": "每日嚼檳榔量，以 ”顆” 計算"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-BetNutChewAmount-codesystem",
+                  "code": "00",
+                  "display": "無嚼檳榔"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-BetNutChewBeh-codesystem",
+                  "code": "year",
+                  "display": "嚼檳榔年"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-BetNutChewYear-codesystem",
+                  "code": "00",
+                  "display": "無嚼檳榔"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-BetNutChewBeh-codesystem",
+                  "code": "quit",
+                  "display": "戒嚼檳榔年"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-BetNutChewQuit-codesystem",
+                  "code": "88",
+                  "display": "無嚼檳榔"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-DriBeh",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-DriBeh",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-DriBeh-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-ObserBeh-codesystem",
+              "code": "Drinking",
+              "display": "喝酒行為"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-DriBeh-codesystem",
+              "code": "000",
+              "display": "從未喝酒"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/crc-case-rectum-iii-60-days-AssOfPerStaBeforeTreatment",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "crc-case-rectum-iii-60-days-AssOfPerStaBeforeTreatment",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-AssOfPerStaBeforeTreatment-profile"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-AssOfPerStaBeforeTreatment-codesystem",
+              "code": "100",
+              "display": "KPS=100，ECOG PS=0或ECOG未評估（正常，沒有任何抱怨，確定沒有疾病 / 活動性與生病之前無異，不受疾病影響）"
+            }
+          ],
+          "text": "100"
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "recorder": {
+          "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-FirRecur",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-FirRecur",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-FirRecur-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "246455001",
+              "display": "Recurrence"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://ig.fhir.tw/twcrlf/CodeSystem/lf-TypeOfFirRecur-codesystem",
+              "code": "00",
+              "display": "個案治療後 disease-free 且沒有復發"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF1",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF1-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "42086-9",
+              "display": "Collaborative staging site-Specific factor 1 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF2",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF2-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "42087-7",
+              "display": "Collaborative staging site-Specific factor 2 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF3",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF3-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "42088-5",
+              "display": "Collaborative staging site-Specific factor 3 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF4",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF4-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "42089-3",
+              "display": "Collaborative staging site-Specific factor 4 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF5",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF5-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "42090-1",
+              "display": "Collaborative staging site-Specific factor 5 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF6",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF6",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF6-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "42091-9",
+              "display": "Collaborative staging site-Specific factor 6 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF7",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF7-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59489-5",
+              "display": "Collaborative staging site-specific factor 7 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF8",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF8",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF8-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59490-3",
+              "display": "Collaborative staging site-specific factor 8 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF9",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF9",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF9-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59491-1",
+              "display": "Collaborative staging site-specific factor 9 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/crc-case-rectum-iii-60-days-SSF10",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "crc-case-rectum-iii-60-days-SSF10",
+        "meta": {
+          "profile": [
+            "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-SSF10-profile"
+          ]
+        },
+        "status": "registered",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59492-9",
+              "display": "Collaborative staging site-specific factor 10 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/crc-case-rectum-iii-60-days-Patient"
+        },
+        "encounter": {
+          "reference": "Encounter/crc-case-rectum-iii-60-days-Encounter"
+        },
+        "effectiveDateTime": "2025-02-10",
+        "performer": [
+          {
+            "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "000"
+        }
+      }
+    }
+  ]
+}

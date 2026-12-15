@@ -18,7 +18,7 @@ mkdir -p "$WORK" "$(dirname "$JAR")"
 if [ ! -s "$JAR" ]; then
   curl -fsSL -o "$JAR" https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar
 fi
-rsync -a --delete --exclude node_modules --exclude .venv --exclude .cql-work \
+rsync -a --delete --exclude node_modules --exclude .venv --exclude .cql-work --exclude ig/tools/cql-test/.work \
   --exclude ig/input-cache --exclude ig/temp --exclude ig/output --exclude ig/template \
   "$ROOT/" "$WORK/"
 rm -rf "$WORK/ig/output"  # never let the QA gate read a previous run's report

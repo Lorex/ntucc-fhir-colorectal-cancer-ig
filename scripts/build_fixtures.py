@@ -2,8 +2,15 @@
 
 Writes:
   tests/fixtures/synthetic-cases.json     flat registry records + hand-written expectations
-  tests/fixtures/cql/cases.json           the same cases as FHIR R4 Bundles (runner input)
+  tests/fixtures/cql/expected.json        per case, the populations the Python reference returns
+  ig/input/fsh/measure-reports.fsh        example summary MeasureReports over the same cases
   tests/fixtures/cql/value-sets.json      ValueSet expansions read from SUSHI output
+
+The FHIR shape of each case is no longer written here. Since 0.2.0 a registry
+case is a TWCR_LF Composition, and ig/tools/cql-test/tests/crc-qi.test.js builds
+the Bundles from synthetic-cases.json with the TWCR_LF case builder. A few cases
+exercise shapes only the previous one-Observation-per-field model had; they are
+listed by hand in tests/fixtures/cql/model-notes.json.
 
 Every value is synthetic. Expectations are written by hand from the official
 text, never copied from either implementation's output.
@@ -15,21 +22,14 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from reference import icdo3  # noqa: E402  (shared, tested registry -> ICD-O-3 rule)
 
 ROOT = Path(__file__).resolve().parents[1]
 CANON = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig"
-FIELD_CS = f"{CANON}/CodeSystem/crc-tcr-field"
-CONCEPT_CS = f"{CANON}/CodeSystem/crc-indicator-concept"
-TCR_PROFILE = f"{CANON}/StructureDefinition/crc-tcr-data-item-observation"
-CLINICAL_ACTIVE = {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active"}]}
-PROBLEM_LIST = [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "problem-list-item"}]}]
 # TW Core Patient requires an identifier; synthetic national-ID-shaped values only.
-ID_CARD_TYPE = {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "NNxxx"}]}
 
 COLON = {"1.1": "0401180014", "2.3": "1", "2.5": "20250305", "2.6": "C187", "2.8": "8140", "2.9": "3", "2.12": "20250305",
          "2.14": "15", "3.7": "3B", "3.13": "3B", "4.1": "20250320", "4.1.4": "30"}
@@ -421,179 +421,6 @@ CASES += [
           {"Denominator 1": [_t("qi01-resection-of-other-tumour", "a")], "Numerator 1": []}),
 ]
 
-LOINC = "http://loinc.org"
-SNOMED = "http://snomed.info/sct"
-# Criterion A: local code + valueBoolean. B-D: LOINC question + (met, not met) answer.
-PATHOLOGY_FINDINGS = {
-    "B": ((LOINC, "85290-5"), (LOINC, "LA27251-0"), (LOINC, "LA27250-2")),
-    "C": ((LOINC, "59544-7"), (LOINC, "LA13328-2"), (LOINC, "LA13327-4")),
-    "D": ((LOINC, "33732-9"), (SNOMED, "1155704001"), (SNOMED, "1155703007")),
-}
-# Equivalent codings from outside the question's answer list (translations).
-PATHOLOGY_TRANSLATIONS = {
-    "B": (SNOMED, "370109009"),   # Surgical margin involved by tumor
-    "C": (SNOMED, "395717001"),   # Lymphatic (small vessel) invasion by tumor present
-    "D": (SNOMED, "369718005"),   # G3: Poorly differentiated (5-49 percent gland forming)
-}
-
-
-ICDO3 = "http://terminology.hl7.org/CodeSystem/icd-o-3"
-MORPHOLOGY_EXT = f"{CANON}/StructureDefinition/crc-histology-morphology-behavior"
-
-
-# Synthetic ICD-10-CM diagnosis code consistent with the registry primary site.
-def icd10cm_for_site(icdo3_site):
-    if icdo3_site.startswith("C18."):
-        return icdo3_site
-    return {"C19.9": "C19", "C20.9": "C20"}.get(icdo3_site, "C18.9")
-
-
-def obs_category(code):
-    return [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": code}]}]
-
-
-def ref(kind, rid):
-    return {"reference": f"{kind}/{rid}"}
-
-
-def version_rank(v):
-    """Latest issued instant wins (compared as instants, not strings); a version
-    without issued ranks below every dated one; ties fall back to the id."""
-    issued = datetime.fromisoformat(v["issued"].replace("Z", "+00:00")).timestamp() if v["issued"] else float("-inf")
-    return (issued, v["id"])
-
-
-def tumour_resources(pid, subject, t, report_ids):
-    tid, fields, polyp = t["id"], t["fields"], t["polyp"]
-    current = {num: max((v for v in vs if v["status"] in ("final", "amended", "corrected")),
-                        key=version_rank, default=None)
-               for num, vs in fields.items()}
-    try:
-        site = icdo3.topography(current["2.6"]["value"])
-    except (ValueError, TypeError, KeyError):  # deliberately malformed registry site
-        site = "C18.9"
-    coding = [{"system": "http://hl7.org/fhir/sid/icd-10-cm", "code": icd10cm_for_site(site)}]
-    condition = {
-        "resourceType": "Condition", "id": tid, "subject": subject,
-        "clinicalStatus": CLINICAL_ACTIVE, "category": PROBLEM_LIST,
-        "code": {"coding": coding},
-        "bodySite": [{"coding": [{"system": ICDO3, "code": site}]}],
-    }
-    try:
-        condition["extension"] = [{"url": MORPHOLOGY_EXT, "valueCodeableConcept": {
-            "coding": [{"system": ICDO3, "code": icdo3.morphology(current["2.8"]["value"], current["2.9"]["value"])}]}}]
-    except (ValueError, TypeError, KeyError):
-        pass
-    out = [condition]
-    style = t.get("reference", "relative")
-    tumour_ref = {"relative": ref("Condition", tid),
-                  "versioned": {"reference": f"Condition/{tid}/_history/1"},
-                  "absolute": {"reference": f"https://hospital.example.org/fhir/Condition/{tid}"}}[style]
-    if t.get("verification"):
-        condition["verificationStatus"] = {"coding": [{
-            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": t["verification"]}]}
-    if t.get("extra_focus"):
-        out.append({"resourceType": "Condition", "id": t["extra_focus"], "subject": subject,
-                    "clinicalStatus": CLINICAL_ACTIVE, "category": PROBLEM_LIST,
-                    "code": {"coding": [{"system": "http://hl7.org/fhir/sid/icd-10-cm", "code": "E11.9"}]}})
-    for number, versions in fields.items():
-        for v in versions:
-            item_coding = [{"system": FIELD_CS, "code": number}]
-            if number in t.get("foreign_coding", {}):
-                item_coding.append({"system": "urn:example:other-field-codes", "code": t["foreign_coding"][number]})
-            item = {
-                "resourceType": "Observation", "id": v["id"], "meta": {"profile": [TCR_PROFILE]},
-                "status": v["status"], "code": {"coding": item_coding},
-                "subject": ref("Patient", "someone-else") if t.get("foreign_subject") else subject,
-                "focus": [tumour_ref], "valueString": v["value"],
-            }
-            if v["issued"] is not None:
-                item["issued"] = v["issued"]
-            if t.get("extra_focus"):
-                item["focus"].append(ref("Condition", t["extra_focus"]))
-            out.append(item)
-    if not polyp:
-        return out
-    if polyp.get("malignant_polyp"):
-        coding.insert(0, {"system": CONCEPT_CS, "code": "malignant-polyp-t1"})
-        condition["verificationStatus"] = {"coding": [{
-            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": polyp["malignant_polyp"]}]}
-    if polyp.get("report_issued"):
-        report_id = f"{tid}-report"
-        out.append({
-            "resourceType": "DiagnosticReport", "id": report_id, "status": "final", "subject": subject,
-            "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v2-0074", "code": "SP"}]}],
-            "code": {"coding": [{"system": LOINC, "code": "11529-5"}]},
-            "issued": polyp.get("report_issued_at") or f"{polyp['report_issued']}T10:00:00+08:00",
-        })
-        if polyp.get("report_linked", True):
-            condition["evidence"] = [{"detail": [ref("DiagnosticReport", report_id)]}]
-        colonoscopy_date = (date.fromisoformat(polyp["report_issued"]) - timedelta(days=4)).isoformat()
-    for letter, present in polyp.get("features", {}).items():
-        finding = {
-            "resourceType": "Observation", "id": f"{tid}-feature-{letter.lower()}", "status": "final",
-            "subject": subject, "focus": [ref("Condition", tid)],
-        }
-        if letter == "A":  # colonoscopy report: a procedure result, local code + boolean
-            finding.update(category=obs_category("procedure"), effectiveDateTime=colonoscopy_date,
-                           code={"coding": [{"system": CONCEPT_CS, "code": "criterion-a-polyp-incompletely-excised"}]},
-                           valueBoolean=present)
-        else:  # pathology report: a lab result, LOINC question + coded answer
-            question, met, not_met = PATHOLOGY_FINDINGS[letter]
-            # True / False: one answer coding. "met-with-translation": the met
-            # answer plus an equivalent coding from another system (allowed).
-            # "contradictory": met and not-met answers together (not met).
-            answers = {True: [met], False: [not_met], "contradictory": [met, not_met],
-                       "met-with-translation": [met, PATHOLOGY_TRANSLATIONS[letter]]}[present]
-            finding.update(category=obs_category("laboratory"), effectiveDateTime=polyp["report_issued"],
-                           code={"coding": [{"system": question[0], "code": question[1]}]},
-                           valueCodeableConcept={"coding": [{"system": a[0], "code": a[1]} for a in answers]})
-        out.append(finding)
-    for index, resection in enumerate(polyp.get("resections", [])):
-        out.append({
-            "resourceType": "Procedure", "id": f"{tid}-resection-{index}", "status": resection["status"],
-            "code": {"coding": [{"system": CONCEPT_CS, "code": "curative-resection"}]},
-            "subject": subject, "reasonReference": [ref("Condition", tid)],
-            "performedDateTime": resection.get("at") or f"{resection['date']}T09:00:00+08:00",
-        })
-    return out
-
-
-def to_bundle(item, index):
-    pid = item["id"]
-    subject = ref("Patient", pid)
-    patient = {"resourceType": "Patient", "id": pid, "gender": "male", "birthDate": "1960-01-01"}
-    if item.get("national_id") is not None:
-        value = f"Z{index:09d}" if item["national_id"] == item["id"] else item["national_id"]
-        patient["identifier"] = [{"type": ID_CARD_TYPE, "system": "http://www.moi.gov.tw", "value": value}]
-    else:
-        # Not a valid TW Core Patient: deliberately tests the missing duplicate key.
-        patient["identifier"] = [{"system": "urn:example:local-mrn", "value": f"MRN{index:06d}"}]
-    entries = [patient]
-    for t in item["tumours"]:
-        entries += tumour_resources(pid, subject, t, None)
-    # 第五點: one CRCOutsideDataExclusion Observation per tumour and indicator.
-    declarations = [(m, tid, "final") for m, ids in item.get("outside_excluded", {}).items() for tid in ids]
-    for k, (m, tid, status, *override) in enumerate(declarations + list(item.get("outside_ignored", []))):
-        declaration = {
-            "resourceType": "Observation", "id": f"{pid}-outside-{k}", "status": status,
-            "code": {"coding": [{"system": f"{CANON}/CodeSystem/crc-outside-data", "code": f"excluded-qi0{m}"}]},
-            "subject": subject, "focus": [ref("Condition", tid)],
-            "valueCodeableConcept": {"coding": [{"system": f"{CANON}/CodeSystem/crc-outside-data",
-                                                 "code": "numerator-outside-not-obtained"}]},
-            "issued": "2026-01-15T10:00:00+08:00",
-        }
-        for key, value in (override[0] if override else {}).items():  # None removes the element
-            if value is None:
-                declaration.pop(key, None)
-            else:
-                declaration[key] = value
-        entries.append(declaration)
-    return {"resourceType": "Bundle", "type": "collection",
-            "meta": {"tag": [{"system": f"{CANON}/CodeSystem/fixture-tag", "code": "synthetic"}]},
-            "entry": [{"resource": r} for r in entries]}
-
-
 MEASURES = {1: "crc-qi-01", 2: "crc-qi-02", 3: "crc-qi-03"}
 
 
@@ -615,13 +442,13 @@ def write_measure_reports(results, period):
             "InstanceOf: MeasureReport",
             "Usage: #example",
             f'Title: "合成摘要報告－大腸癌指標 {number}"',
-            f'Description: "以本 IG {len(results)} 個合成個案（量測期間 {period[0]}～{period[1]}；另有 {len(CASES) - len(results)} 個自帶量測期間的個案不計入）計算的 {measure_id} 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"',
+            f'Description: "以本 IG {len(results)} 個合成個案（量測期間 {period[0]}～{period[1]}；另有 {len(CASES) - len(results)} 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 {measure_id} 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"'.replace("；", "，"),
             f'* id = "synthetic-summary-{measure_id}"',
             "* language = #zh-TW",
             "* status = #complete",
             "* type = #summary",
-            f'* measure = "{CANON}/Measure/{measure_id}|0.1.0-preview.2"',
-            f'* date = "2026-11-25"',
+            f'* measure = "{CANON}/Measure/{measure_id}|0.2.0-preview.1"',
+            '* date = "2026-12-15"',
             f'* period.start = "{period[0]}"',
             f'* period.end = "{period[1]}"',
         ]
@@ -655,19 +482,24 @@ def main():
     from datetime import date as _date
     from reference.crc_indicators import evaluate_case
     period = tuple(_date.fromisoformat(d) for d in flat["measurement_period"])
-    runner = []
-    for i, c in enumerate(CASES):
+    notes = json.loads((fixtures / "cql/model-notes.json").read_text(encoding="utf-8"))
+    not_counted = set(notes["skipped"]) | set(notes["differs"])
+    unknown = (set(notes["adapted"]) | not_counted) - {c["id"] for c in CASES}
+    if unknown:
+        raise SystemExit(f"model-notes.json lists unknown cases: {sorted(unknown)}")
+    expected = {}
+    counted = []
+    for c in CASES:
         case_period = tuple(_date.fromisoformat(d) for d in c["measurement_period"]) if "measurement_period" in c else period
         reference = evaluate_case(c, case_period)
         wrong = {k: (v, reference[k]) for k, v in c["expected"].items() if reference[k] != v}
         if wrong:
             raise SystemExit(f"{c['id']}: reference disagrees with the hand-written expectation: {wrong}")
-        entry = {"id": c["id"], "expected": reference, "bundle": to_bundle(c, i + 1)}
-        if "measurement_period" in c:
-            entry["measurementPeriod"] = c["measurement_period"]
-        runner.append(entry)
-    (fixtures / "cql/cases.json").write_text(json.dumps(runner, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    write_measure_reports([r["expected"] for r in runner if "measurementPeriod" not in r], flat["measurement_period"])
+        expected[c["id"]] = reference
+        if "measurement_period" not in c and c["id"] not in not_counted:
+            counted.append(reference)
+    (fixtures / "cql/expected.json").write_text(json.dumps(expected, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_measure_reports(counted, flat["measurement_period"])
     vs = value_sets()
     if not vs:
         raise SystemExit("no ValueSets found; run SUSHI first")

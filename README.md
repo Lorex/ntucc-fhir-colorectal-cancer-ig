@@ -22,7 +22,7 @@
 
 - **FHIR Measure** 定義每項指標的分子、分母與排除條件
 - **CQL** 把官方文字逐條寫成可執行的邏輯
-- **Profiles** 描述計算所需的資料長什麼樣子
+- **資料模型**直接重用[臺灣癌症登記長表實作指引（TWCR_LF）](https://ig.fhir.tw/twcrlf/)的 Profiles，本專案只定義指標 1 另外需要的臨床事實
 - **合成測試個案**涵蓋每條規則的邊界值
 
 目標是讓醫院資訊系統能**用同一份規格自動計算指標**，計算結果可以逐條追溯回國健署原文。
@@ -43,13 +43,14 @@
          ├─► ig/input/cql/*.cql                     CQL 實作（註解標 criterion_id）
          ├─► reference/crc_indicators.py            獨立 Python 參考實作
          └─► tests/fixtures/synthetic-cases.json    手寫預期值的合成個案
-               └─► Python 參考實作、JavaScript 與 Java 兩個 CQL 引擎的結果必須一致
+               └─► Python 參考實作與 CQL（cql-execution）的結果必須一致
 ```
 
-- **直接讀癌登欄位**：官方定義寫的就是長表欄位（例如「4.1.4＝30~90」），指標 2、3 直接讀這些欄位，算出來的結果才會和官方核算一致。
-- **原值保存**：癌登值以原始字串保存，`00000000`、`99999999` 等特殊值不會被誤判成日期。
-- **三方互相驗證**：CQL 與 Python 各自實作同一張規則表，CQL 再分別在 JavaScript 與 Java 兩個引擎上執行，三者對每個個案的結果必須相同。這個機制抓到了多個只在單一實作或單一引擎出現的問題（見「驗證方法」頁）。
-- **不替官方做決定**：原文沒寫清楚之處列入「[已知歧義](ig/input/pagecontent/known-ambiguities.md)」，不自行補規則。
+- **與癌症系列 IG 一致（0.2.0 起）**：相依 TW Core IG 0.3.2、TW Oncology Core 與 TWCR_LF。一個癌登個案是一份 TWCR_LF 的 Composition，CQL 引用 TWCR_LF 的共用函式庫 `TWCRLFCommon`（取欄位原始值）與 `TWCancerQICommon`（共通收錄規則），不再自行定義癌登欄位的資源形狀。
+- **直接讀癌登欄位**：官方定義寫的就是長表欄位（例如「4.1.4＝30~90」），指標 2、3 以長表原始值比對，算出來的結果才會和官方核算一致。
+- **互相驗證**：CQL 與 Python 各自實作同一張規則表，兩者對每個合成個案的結果必須相同（見 IG 的「CQL」專章）。在 Java 參考引擎上的交叉驗證自 0.2.0 起暫停，待測試工具移植到新資料模型後恢復。
+- **不替官方做決定**：原文沒寫清楚之處列入「[已知歧義與待確認事項](ig/input/pagecontent/guidance-ambiguities.md)」，不自行補規則。
+- **臨床醫師提供的院內品質指標與判讀規則**：MMR、RAS、BRAF、HER2、PD-L1 的判讀與多專科團隊會議，放在另一個函式庫 `ColorectalCancerSupplementaryRules`，不屬於國健署指標。
 
 ### 快速開始
 
@@ -65,13 +66,15 @@ python3 scripts/build_fixtures.py
 # 3. Python 參考實作與規格一致性測試
 python3 -m venv .venv && .venv/bin/pip install -e ".[test]" && .venv/bin/python -m pytest -q
 
-# 4. CQL 翻譯並執行全部合成個案
+# 4. CQL 翻譯並執行全部合成個案（ig/tools/cql-test/run.sh 的包裝）
 scripts/run_cql.sh
 
 # 5. 產出 HTML IG（輸出在 ig/output/index.html）
 scripts/build_ig.sh
 ```
 
+> 合成範例個案（`ig/input/examples/`）由 `node ig/tools/examples/build-examples.js` 產生，需要本機套件快取裡有 TWCR_LF 套件，產生結果已納入版本控制。
+>
 > HL7 IG Publisher 不接受路徑中含空格。`scripts/build_ig.sh` 會自動把專案複製到 `/tmp/tw-crc-ig-build` 建置，再把網頁複製回來。
 
 ### 驗證狀態
@@ -81,8 +84,8 @@ scripts/build_ig.sh
 | SUSHI | 0 errors、0 warnings |
 | HL7 IG Publisher 3.0.5 | QA 0 errors、0 broken links（CI 遇到 QA error 或 broken link 即失敗） |
 | CQL 翻譯 | 成功 |
-| CQL 執行 | 120 個合成個案，JavaScript 與 Java 兩個引擎都與 Python 參考實作一致；重現 3 份摘要 MeasureReport |
-| pytest | 374 passed |
+| CQL 執行 | 187 個測試個案、1828 項比對全部通過：119 個合成個案與 Python 參考實作一致並重現 3 份摘要 MeasureReport，另有 20 個範例與輔助函式個案、48 個補充判讀規則個案 |
+| pytest | 323 passed |
 
 每次 push 都由 GitHub Actions 重跑；推送到 `main` 後會自動建置並發布到 GitHub Pages。
 
@@ -93,10 +96,11 @@ scripts/build_ig.sh
 ├── ig/                          IG 原始檔
 │   ├── sushi-config.yaml        IG 設定（canonical、相依套件、選單）
 │   ├── input/fsh/               Profiles、CodeSystems、ValueSets、Measures、Examples
+│   ├── input/examples/          合成癌登個案（TWCR_LF 文件 Bundle，由 tools/examples 產生）
 │   ├── input/cql/               CQL Library
 │   ├── input/pagecontent/       IG 頁面（Markdown）
 │   ├── local-template/          繼承 fhir2.base.template，只修正一個上游 layout 錯誤
-│   └── tools/                   SUSHI 與 CQL 執行環境
+│   └── tools/                   SUSHI、CQL 測試工具（cql-test）與範例產生器（examples）
 ├── mappings/                    規則表、術語候選對應表（單一來源）
 ├── reference/                   Python 參考實作
 ├── scripts/                     測試資料產生、CQL 執行、IG 建置
@@ -108,7 +112,7 @@ scripts/build_ig.sh
 
 ### 尚待確認
 
-正式使用前，請先閱讀「[已知歧義與待確認事項](ig/input/pagecontent/known-ambiguities.md)」。表中為 A 系列共 26 項（A-01～A-26，其中 A-01 已解決）；個案組裝的決定與待確認問題另列於個案組裝頁（C 系列）。主要包括：
+正式使用前，請先閱讀「[已知歧義與待確認事項](ig/input/pagecontent/guidance-ambiguities.md)」。主要包括：
 
 - 同一病人多原發大腸癌如何保留個案（A-15，第一優先確認）
 - 特殊組織型態排除是否也適用於直腸癌（A-12）
@@ -117,7 +121,7 @@ scripts/build_ig.sh
 
 ### 擴充到其他癌別
 
-國健署指標共 13 癌、60 項，本專案先做大腸癌。新增癌別時沿用同一模式：規則表加上 criterion → 補上引用的癌登欄位 → CQL 與 Python 各自實作 → 補上邊界值合成個案。
+國健署指標共 13 癌、60 項，本專案先做大腸癌。乳癌、肺癌、胃癌已由癌症系列的其他 IG 實作，共用 TW Oncology Core 與 TWCR_LF。新增癌別時沿用同一模式：規則表加上 criterion → 以 TWCR_LF 共用函式庫讀取癌登欄位 → CQL 與 Python 各自實作 → 補上邊界值合成個案。
 
 ---
 
@@ -133,9 +137,9 @@ A FHIR R4 implementation guide that turns the three **colorectal cancer core qua
 | `crc-qi-02` | Stage I–III colon cancer resection: ≥12 lymph nodes examined | Taiwan Cancer Registry long form |
 | `crc-qi-03` | Clinical stage II–III rectal cancer (class 1): treatment started within 42 days of microscopic confirmation | Taiwan Cancer Registry long form |
 
-Each rule in the official text has a `criterion_id` in `mappings/crc-core-indicator-criteria.csv`. The rules are implemented twice, independently, in **CQL** and in a **Python reference implementation**, and both must agree on the same hand-specified synthetic cases (120 at present), checked on two CQL engines (JavaScript and Java). Registry values are kept as raw strings so that special codes such as `99999999` (unknown) are never mistaken for dates.
+Each rule in the official text has a `criterion_id` in `mappings/crc-core-indicator-criteria.csv`. The rules are implemented twice, independently, in **CQL** and in a **Python reference implementation**, and both must agree on the same hand-specified synthetic cases. Ambiguities in the source text are listed rather than silently resolved.
 
-All clinical profiles derive from **TW Core IG 1.0.0**; only the registry data-item Observation and the outside-data exclusion Observation derive from base R4 Observation, because neither is a clinical result and no TW Core Observation category fits them. See *Quick start* above for build commands; the published site is at <https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/>.
+Since 0.2.0 the guide is aligned with the Taiwan oncology IG series: it depends on **TW Core IG 0.3.2**, **TW Oncology Core** and the **Taiwan Cancer Registry Long Form IG (TWCR_LF)**. A registry case is a TWCR_LF Composition, and the CQL reads registry fields and applies the common inclusion rules through TWCR_LF's shared libraries (`TWCRLFCommon`, `TWCancerQICommon`). This guide only defines the hospital-reported clinical facts indicator 1 needs and the outside-data exclusion declaration. A second library, `ColorectalCancerSupplementaryRules`, carries clinician-provided interpretation rules (MMR, RAS, BRAF, HER2, PD-L1, tumour board discussion) that are not HPA indicators. The cross-check on the Java reference engine is paused until its harness is ported to the new data model. See *Quick start* above for build commands; the IG pages are in Traditional Chinese.
 
 ---
 

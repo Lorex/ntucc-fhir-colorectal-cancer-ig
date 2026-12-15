@@ -12,7 +12,13 @@ CRITERIA = list(csv.DictReader((ROOT / "mappings/crc-core-indicator-criteria.csv
 CQL = (ROOT / "ig/input/cql/ColorectalCancerCoreIndicators.cql").read_text(encoding="utf-8")
 REFERENCE = (ROOT / "reference/crc_indicators.py").read_text(encoding="utf-8")
 GENERATED = ROOT / "ig/fsh-generated/resources"
-DEFINES = set(re.findall(r'^define (?:function )?"([^"]+)"', CQL, flags=re.M))
+# Registry field access and the common inclusion rules live in TWCR_LF's shared
+# libraries since 0.2.0. The copies the CQL tests run against are vendored here.
+VENDOR = ROOT / "ig/tools/cql-test/vendor/twcrlf"
+SHARED_CQL = "\n".join((VENDOR / name).read_text(encoding="utf-8") for name in ("TWCRLFCommon.cql", "TWCancerQICommon.cql"))
+DEFINE_PATTERN = r'^define (?:function )?"([^"]+)"'
+OWN_DEFINES = set(re.findall(DEFINE_PATTERN, CQL, flags=re.M))
+DEFINES = OWN_DEFINES | set(re.findall(DEFINE_PATTERN, SHARED_CQL, flags=re.M))
 
 
 def test_criterion_ids_are_unique():
@@ -45,11 +51,11 @@ def test_measure_populations_resolve_to_defines():
     for path in measures:
         measure = json.loads(path.read_text(encoding="utf-8"))
         for population in measure["group"][0]["population"]:
-            assert population["criteria"]["expression"] in DEFINES
+            assert population["criteria"]["expression"] in OWN_DEFINES
         supplemental = [s["criteria"]["expression"] for s in measure.get("supplementalData", [])]
         assert supplemental, f"{path.name}: no supplemental data"
         for expression in supplemental:
-            assert expression in DEFINES, f"{path.name}: unknown supplemental data define {expression!r}"
+            assert expression in OWN_DEFINES, f"{path.name}: unknown supplemental data define {expression!r}"
 
 
 def test_source_hashes_match():
@@ -78,12 +84,13 @@ def test_site_value_sets_match_the_reference_implementation():
 def test_named_lists_in_cql_match_the_reference_implementation():
     from reference import cohort, crc_indicators
 
-    def cql_list(name):
-        block = re.search(r'define "' + re.escape(name) + r'":\s*\{([^}]*)\}', CQL).group(1)
+    def cql_list(name, source=CQL):
+        block = re.search(r'define "' + re.escape(name) + r'":\s*\{([^}]*)\}', source).group(1)
         return re.findall(r"'([^']*)'", block)
 
     assert set(cql_list("Special Histology")) == crc_indicators.SPECIAL_HISTOLOGY
-    assert tuple(cql_list("Stage Severity Order")) == cohort.STAGE_SEVERITY_ORDER
+    # The duplicate-case stage ordering is applied by TWCancerQICommon.
+    assert tuple(cql_list("Stage Severity Order", SHARED_CQL)) == cohort.STAGE_SEVERITY_ORDER
 
 
 def test_measure_and_library_versions_agree():

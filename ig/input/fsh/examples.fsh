@@ -1,411 +1,42 @@
 // 完全合成範例：不代表任何真實病人，不可用於臨床或申報。
+//
+// 癌登個案的範例是 TWCR_LF 的文件 Bundle（ig/input/examples/Bundle-crc-case-*.json），由
+// ig/tools/examples/build-examples.js 產生，不寫在 FSH。這裡是指標 1 另外需要的臨床事實，
+// 它們參照的病人與原發腫瘤（Patient/crc-patient-polyp、Condition/crc-malignant-polyp）
+// 也由同一支腳本產生，內容與 Bundle crc-case-polyp-t1 的個案相同。
 
 RuleSet: SyntheticTag
 * meta.tag = https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/CodeSystem/fixture-tag#synthetic
-
-Instance: CRCPatientRectumExample
-InstanceOf: ColorectalCancerPatient
-Usage: #example
-Title: "合成病人－直腸癌"
-Description: "完全合成範例。"
-* id = "crc-patient-rectum"
-* language = #zh-TW
-* identifier[idCardNumber].type.coding.system = "http://terminology.hl7.org/CodeSystem/v2-0203"
-* identifier[idCardNumber].type.coding.code = #NNxxx
-* identifier[idCardNumber].system = "http://www.moi.gov.tw"
-* identifier[idCardNumber].value = "Z000000001"
-* gender = #male
-* birthDate = "1962-05-01"
-
-Instance: CRCConditionRectumExample
-InstanceOf: ColorectalCancerPrimaryCondition
-Usage: #example
-Title: "合成原發直腸癌"
-Description: "完全合成範例。"
-* id = "crc-condition-rectum"
-* language = #zh-TW
-* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active
-* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed
-* category = $ConditionCategory#problem-list-item
-* code = http://hl7.org/fhir/sid/icd-10-cm#C20 "Malignant neoplasm of rectum"
-* bodySite.coding[icdo3Topography] = http://terminology.hl7.org/CodeSystem/icd-o-3#C20.9
-* bodySite.coding[1] = http://snomed.info/sct#34402009 "Rectum structure"
-* extension[histologyMorphologyBehavior].valueCodeableConcept.coding[icdo3] = http://terminology.hl7.org/CodeSystem/icd-o-3#8140/3
-* subject = Reference(CRCPatientRectumExample)
-* recordedDate = "2025-01-10"
-
-Instance: CRCPatientColonExample
-InstanceOf: ColorectalCancerPatient
-Usage: #example
-Title: "合成病人－結腸癌"
-Description: "完全合成範例。"
-* id = "crc-patient-colon"
-* language = #zh-TW
-* identifier[idCardNumber].type.coding.system = "http://terminology.hl7.org/CodeSystem/v2-0203"
-* identifier[idCardNumber].type.coding.code = #NNxxx
-* identifier[idCardNumber].system = "http://www.moi.gov.tw"
-* identifier[idCardNumber].value = "Z000000002"
-* gender = #female
-* birthDate = "1958-09-15"
-
-Instance: CRCConditionColonExample
-InstanceOf: ColorectalCancerPrimaryCondition
-Usage: #example
-Title: "合成原發乙狀結腸癌"
-Description: "完全合成範例。"
-* id = "crc-condition-colon"
-* language = #zh-TW
-* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active
-* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed
-* category = $ConditionCategory#problem-list-item
-* code = http://hl7.org/fhir/sid/icd-10-cm#C18.7 "Malignant neoplasm of sigmoid colon"
-* bodySite.coding[icdo3Topography] = http://terminology.hl7.org/CodeSystem/icd-o-3#C18.7
-* bodySite.coding[1] = http://snomed.info/sct#60184004 "Sigmoid colon structure"
-* extension[histologyMorphologyBehavior].valueCodeableConcept.coding[icdo3] = http://terminology.hl7.org/CodeSystem/icd-o-3#8140/3
-* subject = Reference(CRCPatientColonExample)
-* recordedDate = "2025-03-05"
-
-Instance: CRCTCRRectumField2_3
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 2.3 個案分類"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-2-3"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.3 "個案分類"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "1"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField2_5
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 2.5 最初診斷日期"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-2-5"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.5 "最初診斷日期"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "20250110"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField2_6
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 2.6 原發部位"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-2-6"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.6 "原發部位"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "C209"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField2_8
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 2.8 組織型態"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-2-8"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.8 "組織型態"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "8140"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField2_9
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 2.9 性態碼"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-2-9"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.9 "性態碼"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "3"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField2_12
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 2.12 首次顯微鏡檢證實日期"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-2-12"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.12 "首次顯微鏡檢證實日期"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "20250110"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField3_7
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 3.7 臨床期別組合"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-3-7"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#3.7 "臨床期別組合"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "2A"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField4_1
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 4.1 首次療程開始日期"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-4-1"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#4.1 "首次療程開始日期"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "20250221"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRRectumField4_1_4
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成直腸癌癌登欄位 4.1.4 申報醫院原發部位手術方式"
-Description: "完全合成範例。"
-* id = "crc-tcr-rectum-4-1-4"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#4.1.4 "申報醫院原發部位手術方式"
-* subject = Reference(CRCPatientRectumExample)
-* focus = Reference(CRCConditionRectumExample)
-* valueString = "40"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_3
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.3 個案分類"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-3"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.3 "個案分類"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "1"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_5
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.5 最初診斷日期"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-5"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.5 "最初診斷日期"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "20250305"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_6
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.6 原發部位"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-6"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.6 "原發部位"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "C187"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_8
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.8 組織型態"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-8"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.8 "組織型態"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "8140"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_9
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.9 性態碼"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-9"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.9 "性態碼"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "3"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_12
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.12 首次顯微鏡檢證實日期"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-12"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.12 "首次顯微鏡檢證實日期"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "20250305"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField2_14
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 2.14 區域淋巴結檢查數目"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-2-14"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#2.14 "區域淋巴結檢查數目"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "15"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField3_13
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 3.13 病理期別組合"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-3-13"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#3.13 "病理期別組合"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "3B"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField4_1
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 4.1 首次療程開始日期"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-4-1"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#4.1 "首次療程開始日期"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "20250320"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCTCRColonField4_1_4
-InstanceOf: CRCTCRDataItemObservation
-Usage: #example
-Title: "合成結腸癌癌登欄位 4.1.4 申報醫院原發部位手術方式"
-Description: "完全合成範例。"
-* id = "crc-tcr-colon-4-1-4"
-* language = #zh-TW
-* insert SyntheticTag
-* status = #final
-* code = CRCTCRFieldCodeSystem#4.1.4 "申報醫院原發部位手術方式"
-* subject = Reference(CRCPatientColonExample)
-* focus = Reference(CRCConditionColonExample)
-* valueString = "30"
-* issued = "2025-04-30T17:00:00+08:00"
-
-Instance: CRCPatientPolypExample
-InstanceOf: ColorectalCancerPatient
-Usage: #example
-Title: "合成病人－惡性息肉"
-Description: "完全合成範例。"
-* id = "crc-patient-polyp"
-* language = #zh-TW
-* identifier[idCardNumber].type.coding.system = "http://terminology.hl7.org/CodeSystem/v2-0203"
-* identifier[idCardNumber].type.coding.code = #NNxxx
-* identifier[idCardNumber].system = "http://www.moi.gov.tw"
-* identifier[idCardNumber].value = "Z000000003"
-* gender = #male
-* birthDate = "1970-02-20"
-
-Instance: CRCMalignantPolypExample
-InstanceOf: CRCMalignantPolypCondition
-Usage: #example
-Title: "合成惡性息肉（T1）"
-Description: "完全合成範例：已登記的原發乙狀結腸癌，同時標示為惡性息肉，evidence 連到確立診斷的病理報告。"
-* id = "crc-malignant-polyp"
-* language = #zh-TW
-* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active
-* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed
-* category = $ConditionCategory#problem-list-item
-* code.coding[malignantPolyp] = CRCIndicatorConceptCodeSystem#malignant-polyp-t1
-* code.coding[1] = http://hl7.org/fhir/sid/icd-10-cm#C18.7 "Malignant neoplasm of sigmoid colon"
-* evidence[0].detail = Reference(CRCPolypPathologyReportExample)
-* subject = Reference(CRCPatientPolypExample)
 
 Instance: CRCPolypFeatureMarginExample
 InstanceOf: CRCPathologyHighRiskFeature
 Usage: #example
 Title: "合成條件 B：切緣陽性"
-Description: "完全合成範例。"
+Description: "完全合成範例：病理報告記載切緣有癌細胞，條件 B 成立。"
 * id = "crc-polyp-feature-b"
 * language = #zh-TW
+* insert SyntheticTag
 * status = #final
 * category[twcore] = $ObservationCategory#laboratory
-* code = http://loinc.org#85290-5 "Surgical margin tumor involvement [Presence] in Colorectal cancer specimen by Light microscopy"
-* subject = Reference(CRCPatientPolypExample)
-* focus = Reference(CRCMalignantPolypExample)
+* code = $LOINC#85290-5 "Surgical margin tumor involvement [Presence] in Colorectal cancer specimen by Light microscopy"
+* subject = Reference(Patient/crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
 * effectiveDateTime = "2025-02-25"
-* valueCodeableConcept = http://loinc.org#LA27251-0 "Surgical margin involved by tumor"
+* valueCodeableConcept = $LOINC#LA27251-0 "Surgical margin involved by tumor"
 
 Instance: CRCPolypFeatureIncompleteExample
 InstanceOf: CRCColonoscopyHighRiskFeature
 Usage: #example
 Title: "合成條件 A：大腸鏡檢報告指出息肉未完全切除"
-Description: "完全合成範例。"
+Description: "完全合成範例：大腸鏡檢報告記載息肉未完全被切除，條件 A 成立。"
 * id = "crc-polyp-feature-a"
 * language = #zh-TW
+* insert SyntheticTag
 * status = #final
 * category[twcore] = $ObservationCategory#procedure
 * code = CRCIndicatorConceptCodeSystem#criterion-a-polyp-incompletely-excised
-* subject = Reference(CRCPatientPolypExample)
-* focus = Reference(CRCMalignantPolypExample)
+* subject = Reference(Patient/crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
 * effectiveDateTime = "2025-02-25"
 * valueBoolean = true
 
@@ -413,13 +44,14 @@ Instance: CRCPolypPathologyReportExample
 InstanceOf: CRCMalignantPolypPathologyReport
 Usage: #example
 Title: "合成惡性息肉病理報告"
-Description: "完全合成範例；issued 為指標 1 計時起點。"
+Description: "完全合成範例，issued 是指標 1 的計時起點。"
 * id = "crc-polyp-pathology-report"
 * language = #zh-TW
+* insert SyntheticTag
 * status = #final
 * category[pathology] = http://terminology.hl7.org/CodeSystem/v2-0074#SP "Surgical Pathology"
-* code = http://loinc.org#11529-5 "Surgical pathology study"
-* subject = Reference(CRCPatientPolypExample)
+* code = $LOINC#11529-5 "Surgical pathology study"
+* subject = Reference(Patient/crc-patient-polyp)
 * issued = "2025-03-01T10:00:00+08:00"
 * result = Reference(CRCPolypFeatureMarginExample)
 
@@ -427,21 +59,223 @@ Instance: CRCCurativeResectionExample
 InstanceOf: CRCCurativeResectionProcedure
 Usage: #example
 Title: "合成治癒性切除（病理報告後第 84 天）"
-Description: "完全合成範例；落在 12 週內，計入指標 1 分子。"
+Description: "完全合成範例，落在 12 週內，計入指標 1 分子。"
 * id = "crc-curative-resection"
 * language = #zh-TW
+* insert SyntheticTag
 * status = #completed
 * code = CRCIndicatorConceptCodeSystem#curative-resection
-* subject = Reference(CRCPatientPolypExample)
-* reasonReference = Reference(CRCMalignantPolypExample)
+* subject = Reference(Patient/crc-patient-polyp)
+* reasonReference = Reference(Condition/crc-malignant-polyp)
 * performedDateTime = "2025-05-24T09:00:00+08:00"
+
+// ---------------------------------------------------------------------------
+// 錯配修復（MMR）蛋白免疫組織化學染色：TW Oncology Core 腫瘤標記檢驗的實例，每個蛋白一筆。
+// 判讀規則（任一蛋白缺失即 dMMR）見「生物標記判讀規則」頁。
+// dMMR 組：個案 E 的病人，MLH1 與 PMS2 缺失，MSH2 與 MSH6 保留。
+// pMMR 組：個案 A 的病人，四個蛋白都保留。
+// ---------------------------------------------------------------------------
+
+RuleSet: CRCMMRProteinExample(protein, loinc, loincDisplay, sct, sctDisplay, result, patient)
+* language = #zh-TW
+* insert SyntheticTag
+* status = #final
+* category[twcore] = $ObservationCategory#laboratory
+* code = $LOINC#{loinc} "{loincDisplay}"
+* code.text = "{protein} 免疫組織化學染色"
+* subject = Reference(Patient/{patient})
+* effectiveDateTime = "2025-03-10"
+* valueCodeableConcept = $SCT#{sct} "{sctDisplay}"
+* valueCodeableConcept.text = "{result}"
+
+Instance: CRCMMRDMMRMLH1Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（dMMR 組）：MLH1 缺失"
+Description: "完全合成範例：MLH1 免疫組織化學染色結果為缺失（Loss），記為 Absent。同組四筆合起來判讀為 dMMR。"
+* id = "crc-mmr-dmmr-mlh1"
+* insert CRCMMRProteinExample(MLH1, 81691-8, MLH-1 Ag [Presence] in Cancer specimen by Immune stain, 2667000, Absent, Loss, crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
+
+Instance: CRCMMRDMMRPMS2Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（dMMR 組）：PMS2 缺失"
+Description: "完全合成範例：PMS2 免疫組織化學染色結果為缺失（Loss），記為 Absent。同組四筆合起來判讀為 dMMR。"
+* id = "crc-mmr-dmmr-pms2"
+* insert CRCMMRProteinExample(PMS2, 81694-2, PMS2 Ag [Presence] in Cancer specimen by Immune stain, 2667000, Absent, Loss, crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
+
+Instance: CRCMMRDMMRMSH2Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（dMMR 組）：MSH2 保留"
+Description: "完全合成範例：MSH2 免疫組織化學染色結果為保留（Intact），記為 Present。同組四筆合起來判讀為 dMMR。"
+* id = "crc-mmr-dmmr-msh2"
+* insert CRCMMRProteinExample(MSH2, 81692-6, MSH-2 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
+
+Instance: CRCMMRDMMRMSH6Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（dMMR 組）：MSH6 保留"
+Description: "完全合成範例：MSH6 免疫組織化學染色結果為保留（Intact），記為 Present。同組四筆合起來判讀為 dMMR。"
+* id = "crc-mmr-dmmr-msh6"
+* insert CRCMMRProteinExample(MSH6, 81693-4, MSH-6 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
+
+Instance: CRCMMRPMMRMLH1Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（pMMR 組）：MLH1 保留"
+Description: "完全合成範例：MLH1 免疫組織化學染色結果為保留（Intact），記為 Present。同組四筆合起來判讀為 pMMR。"
+* id = "crc-mmr-pmmr-mlh1"
+* insert CRCMMRProteinExample(MLH1, 81691-8, MLH-1 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-colon)
+
+Instance: CRCMMRPMMRPMS2Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（pMMR 組）：PMS2 保留"
+Description: "完全合成範例：PMS2 免疫組織化學染色結果為保留（Intact），記為 Present。同組四筆合起來判讀為 pMMR。"
+* id = "crc-mmr-pmmr-pms2"
+* insert CRCMMRProteinExample(PMS2, 81694-2, PMS2 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-colon)
+
+Instance: CRCMMRPMMRMSH2Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（pMMR 組）：MSH2 保留"
+Description: "完全合成範例：MSH2 免疫組織化學染色結果為保留（Intact），記為 Present。同組四筆合起來判讀為 pMMR。"
+* id = "crc-mmr-pmmr-msh2"
+* insert CRCMMRProteinExample(MSH2, 81692-6, MSH-2 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-colon)
+
+Instance: CRCMMRPMMRMSH6Example
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 MMR 蛋白檢驗（pMMR 組）：MSH6 保留"
+Description: "完全合成範例：MSH6 免疫組織化學染色結果為保留（Intact），記為 Present。同組四筆合起來判讀為 pMMR。"
+* id = "crc-mmr-pmmr-msh6"
+* insert CRCMMRProteinExample(MSH6, 81693-4, MSH-6 Ag [Presence] in Cancer specimen by Immune stain, 52101004, Present, Intact, crc-patient-colon)
+
+// ---------------------------------------------------------------------------
+// RAS、BRAF、HER2、PD-L1 與多專科團隊討論紀錄：TW Oncology Core Profiles 的實例。
+// 都是個案 E 的病人。依判讀規則：RAS 為 mutated（KRAS 偵測到變異）、BRAF 為 wild-type、
+// HER2 為 negative（IHC 2+ 而 FISH 陰性）、PD-L1 CPS 為 15，2025 年有大腸直腸癌團隊的討論紀錄。
+// ---------------------------------------------------------------------------
+
+RuleSet: CRCBiomarkerCommon(date)
+* language = #zh-TW
+* insert SyntheticTag
+* status = #final
+* category[twcore] = $ObservationCategory#laboratory
+* subject = Reference(Patient/crc-patient-polyp)
+* focus = Reference(Condition/crc-malignant-polyp)
+* effectiveDateTime = "{date}"
+
+RuleSet: CRCVariantCommon(gene, hgnc)
+* insert CRCBiomarkerCommon(2025-03-12)
+* code = $LOINC#69548-6 "Genetic variant assessment"
+* component[gene].code = $LOINC#48018-6 "Gene studied [ID]"
+* component[gene].valueCodeableConcept = $HGNC#{hgnc} "{gene}"
+
+Instance: CRCKRASMutatedExample
+InstanceOf: $TWOncoGenomicVariant
+Usage: #example
+Title: "合成基因檢測：KRAS 偵測到變異"
+Description: "完全合成範例：KRAS 偵測到變異（p.Gly12Asp）。依判讀規則，KRAS 或 NRAS 任一偵測到變異，RAS 即為 mutated。"
+* id = "crc-kras-mutated"
+* insert CRCVariantCommon(KRAS, HGNC:6407)
+* valueCodeableConcept = $LOINC#LA9633-4 "Present"
+* component[aminoAcidChange].code = $LOINC#48005-3 "Amino acid change (pHGVS)"
+* component[aminoAcidChange].valueString = "p.Gly12Asp"
+* component[dnaChange].code = $LOINC#48004-6 "DNA change (c.HGVS)"
+* component[dnaChange].valueString = "c.35G>A"
+* component[variantCategory].code = $LOINC#83005-9 "Variant category"
+* component[variantCategory].valueCodeableConcept = $TWOncoVariantCategory#SNV "點突變"
+
+Instance: CRCNRASWildTypeExample
+InstanceOf: $TWOncoGenomicVariant
+Usage: #example
+Title: "合成基因檢測：NRAS 未偵測到變異"
+Description: "完全合成範例：NRAS 有檢測而且沒有偵測到變異。"
+* id = "crc-nras-wild-type"
+* insert CRCVariantCommon(NRAS, HGNC:7989)
+* valueCodeableConcept = $LOINC#LA9634-2 "Absent"
+
+Instance: CRCBRAFWildTypeExample
+InstanceOf: $TWOncoGenomicVariant
+Usage: #example
+Title: "合成基因檢測：BRAF 未偵測到變異"
+Description: "完全合成範例：BRAF 有檢測而且沒有偵測到變異，判讀為 wild-type。"
+* id = "crc-braf-wild-type"
+* insert CRCVariantCommon(BRAF, HGNC:1097)
+* valueCodeableConcept = $LOINC#LA9634-2 "Absent"
+
+Instance: CRCHER2IHCExample
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 HER2 免疫組織化學染色：2+"
+Description: "完全合成範例：HER2 免疫組織化學染色分數 2+，依判讀規則要再看 FISH 結果。"
+* id = "crc-her2-ihc-2plus"
+* insert CRCBiomarkerCommon(2025-03-10)
+* code = $LOINC#18474-7 "HER2 Ag [Presence] in Tissue by Immune stain"
+* valueCodeableConcept = $TWOncoIHCScore#2+ "2+"
+
+Instance: CRCHER2FISHExample
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 HER2 FISH：陰性"
+Description: "完全合成範例：HER2 螢光原位雜交（FISH）結果為陰性。與 IHC 2+ 合起來判讀為 HER2 negative。"
+* id = "crc-her2-fish-negative"
+* insert CRCBiomarkerCommon(2025-03-17)
+* code = $LOINC#31150-6 "ERBB2 gene duplication [Presence] in Tissue by FISH"
+* valueCodeableConcept = $SCT#260385009 "Negative"
+
+Instance: CRCPDL1CPSExample
+InstanceOf: $TWOncoTumorMarkerTest
+Usage: #example
+Title: "合成 PD-L1 綜合陽性分數：CPS 15"
+Description: "完全合成範例：PD-L1 綜合陽性分數（CPS）為 15。判讀規則只取數值。"
+* id = "crc-pdl1-cps-15"
+* insert CRCBiomarkerCommon(2025-03-10)
+* code = $TWOncoBiomarkerCode#PDL1-CPS "PD-L1 Combined Positive Score"
+* valueQuantity.value = 15
+
+Instance: CRCMDTNoteExample
+InstanceOf: $TWOncoTumorBoardNote
+Usage: #example
+Title: "合成多專科團隊討論紀錄：大腸直腸癌團隊"
+Description: "完全合成範例：大腸直腸癌多專科團隊於 2025-03-20 討論個案 E 的紀錄，含分期、治療計畫與討論內容三段。"
+* id = "crc-mdt-note"
+* language = #zh-TW
+* insert SyntheticTag
+* status = #final
+* type = $LOINC#85231-9 "Tumor Board Note"
+* subject = Reference(Patient/crc-patient-polyp)
+* date = "2025-03-20T17:30:00+08:00"
+* author = Reference(Organization/crc-organization-synthetic)
+* title = "大腸直腸癌多專科團隊討論紀錄（合成）"
+* event.code = $TWOncoTumorBoardTeam#CRC "大腸直腸癌"
+* event.period.start = "2025-03-20"
+* section[stage].title = "分期"
+* section[stage].code = $LOINC#21908-9 "Stage group.clinical Cancer"
+* section[stage].text.status = #generated
+* section[stage].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">乙狀結腸惡性息肉，病理分期 pT1。（合成內容）</div>"
+* section[stage].entry = Reference(Condition/crc-malignant-polyp)
+* section[plan].title = "治療計畫"
+* section[plan].code = $LOINC#18776-5 "Plan of care note"
+* section[plan].text.status = #generated
+* section[plan].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">息肉切除切緣有殘存癌細胞，建議於 12 週內接受治癒性切除。（合成內容）</div>"
+* section[discussion].title = "討論內容"
+* section[discussion].code = $LOINC#51848-0 "Evaluation note"
+* section[discussion].text.status = #generated
+* section[discussion].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">團隊確認高風險條件與後續手術安排。（合成內容）</div>"
 
 CodeSystem: CRCFixtureTagCodeSystem
 Id: fixture-tag
 Title: "合成資料標記"
 Description: "標記完全合成、不得用於臨床或申報的範例與測試資料。"
 * ^status = #draft
-* ^experimental = true
+* ^experimental = false
 * ^language = #zh-TW
 * ^caseSensitive = true
 * #synthetic "完全合成資料"

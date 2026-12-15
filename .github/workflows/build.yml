@@ -43,14 +43,5 @@ jobs:
       - name: Translate and execute CQL
         run: scripts/run_cql.sh
 
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/coursier
-            .cql-work/java
-          key: cql-java-${{ hashFiles('scripts/run_cql_java.sh') }}
-
-      # Independent cross-check on the HL7/CQF Java reference engine: every case
-      # must give the same result as on the JavaScript engine.
-      - name: Cross-check CQL on the Java reference engine
-        run: scripts/run_cql_java.sh
+      # The cross-check on the HL7/CQF Java reference engine (scripts/run_cql_java.sh)
+      # is disabled in 0.2.0 until its harness is ported to the TWCR_LF data model.

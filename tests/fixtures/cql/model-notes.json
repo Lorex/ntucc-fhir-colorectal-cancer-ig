@@ -1,0 +1,38 @@
+{
+  "_comment": "0.2.0 改用 TWCR_LF 資料形狀後，tests/fixtures/synthetic-cases.json 內少數個案（原本測一欄一筆 Observation 的模型）需要另外處理。adapted：轉換時改用新模型的對等寫法，預期結果不變。skipped：新模型無法表示，不執行。differs：新舊模型結果不同，expected 是新模型的預期值。skipped 與 differs 的個案不計入 MeasureReport 範例。手寫維護，ig/tools/cql-test/tests/crc-qi.test.js 與 scripts/build_fixtures.py 都讀這個檔。",
+  "adapted": {
+    "issued-missing-only": "欄位版本（issued）。新模型一個個案只有一份現行 Composition，轉換時取舊規則選出的現行值",
+    "issued-missing-loses": "欄位版本（issued）。同上",
+    "amended-raises-nodes": "欄位版本（final 之後 amended）。同上，修正後的申報值是現行 Composition 的內容",
+    "amended-lowers-nodes": "欄位版本（final 之後 corrected）。同上",
+    "entered-in-error-ignored": "欄位版本（entered-in-error）。同上",
+    "same-issued-tie-break": "欄位版本（issued 相同）。同上",
+    "tumour-entered-in-error": "舊模型是 Condition.verificationStatus = entered-in-error，新模型改為 Composition.status = entered-in-error",
+    "registry-items-other-subject": "舊模型是欄位 Observation 的 subject 為他人，新模型改為 Composition 與欄位資源的 subject 為他人",
+    "reference-versioned": "舊模型是欄位 Observation.focus 帶版本，新模型改為 Composition.section.entry 帶版本",
+    "reference-absolute": "舊模型是欄位 Observation.focus 為絕對網址，新模型改為 Composition.section.entry 為絕對網址",
+    "foreign-coding": "舊模型測欄位 Observation.code 另帶其他系統代碼。新模型的欄位身分由 profile 與 Composition.section 決定，沒有欄位代碼，照一般個案轉換",
+    "vital-trailing-blank": "5.4 改由 Patient.deceasedBoolean 承載，沒有前後空白可言，轉換為 true（死亡）",
+    "ws-vital-internal": "5.4 改由 Patient.deceasedBoolean 承載，無法表示「0 0」，轉換為不填",
+    "vital-boolean-true": "5.4 改由 Patient.deceasedBoolean 承載，長表以外的字串「true」無法表示，轉換為不填"
+  },
+  "skipped": {
+    "registry-item-two-focus": "舊模型測一筆欄位 Observation 同時 focus 兩個 Condition。新模型的欄位資源由 Composition.section.entry 歸屬個案，沒有對等的資料形狀"
+  },
+  "differs": {
+    "ws-site-malformed": {
+      "reason": "2.6 原始值「C1.87」。舊模型保留原始字串並判為格式錯誤。新模型的原發部位是 ICD-O-3 代碼，TWCRLFCommon 取值時去掉小數點得到 C187，視為乙狀結腸。符合 profile 的資料不會出現這種代碼",
+      "expected": {
+        "Initial Population": [
+          "ws-site-malformed-tumour"
+        ],
+        "Denominator 2": [
+          "ws-site-malformed-tumour"
+        ],
+        "Numerator 2": [
+          "ws-site-malformed-tumour"
+        ]
+      }
+    }
+  }
+}

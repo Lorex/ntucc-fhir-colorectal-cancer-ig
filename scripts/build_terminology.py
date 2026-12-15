@@ -1,7 +1,7 @@
 """Generate the draft ConceptMaps and the review table from the candidate list.
 
 mappings/terminology-candidates.csv is the single source. This script writes:
-  ig/input/fsh/conceptmaps.fsh                       two ConceptMap instances
+  ig/input/fsh/conceptmaps.fsh                       the ConceptMap instance
   ig/input/includes/terminology-candidates-table.md   review table for the IG page
 
 Every candidate code in the CSV was looked up on tx.fhir.org (see the
@@ -30,20 +30,14 @@ EQUIVALENCES = {"equivalent", "wider", "narrower", "relatedto", "inexact", "unma
 REVIEW_STATES = {"unreviewed", "accepted", "rejected"}
 
 MAPS = {
-    "tcr-field-to-loinc": {
-        "instance": "CRCTCRFieldToLOINC",
-        "title": "癌登欄位 → LOINC（候選，待審核）",
-        "description": "大腸癌核心指標引用之癌登長表欄位與 LOINC 觀察碼的候選對應。代碼存在性已以 tx.fhir.org 查證；對應是否正確尚待術語與臨床審核，未審核前不得用於正式交換。",
-        "source": f"{CANON}/CodeSystem/crc-tcr-field",
-    },
     "indicator-concept-to-standard": {
         "instance": "CRCIndicatorConceptToStandard",
         "title": "指標 1 本地概念 → SNOMED CT／LOINC（候選，待審核）",
-        "description": "指標 1 本地暫用概念代碼與 SNOMED CT、LOINC 的候選對應。代碼存在性已以 tx.fhir.org 查證；對應是否正確尚待術語與臨床審核，未審核前不得用於正式交換。",
+        "description": "指標 1 本地暫用概念代碼與 SNOMED CT、LOINC 的候選對應。代碼存在性已以 tx.fhir.org 查證，對應是否正確尚待術語與臨床審核，未審核前不得用於正式交換。",
         "source": f"{CANON}/CodeSystem/crc-indicator-concept",
     },
 }
-UNMATCHED_TARGET = {"tcr-field-to-loinc": "http://loinc.org", "indicator-concept-to-standard": "http://snomed.info/sct"}
+UNMATCHED_TARGET = {"indicator-concept-to-standard": "http://snomed.info/sct"}
 
 
 def load_rows() -> list[dict[str, str]]:
@@ -103,9 +97,9 @@ def build_fsh(rows: list[dict[str, str]]) -> str:
             f'* url = "{CANON}/ConceptMap/{map_id}"',
             f'* name = "{meta["instance"]}"',
             "* language = #zh-TW",
-            '* version = "0.1.0-preview.2"',
+            '* version = "0.2.0-preview.1"',
             "* status = #draft",
-            "* experimental = true",
+            "* experimental = false",
         ]
         for g, (target, elements) in enumerate(groups.items()):
             out += [f'* group[{g}].source = "{meta["source"]}"', f'* group[{g}].target = "{target}"']

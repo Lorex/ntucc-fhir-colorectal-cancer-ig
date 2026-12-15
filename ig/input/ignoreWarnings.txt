@@ -1,36 +1,43 @@
 == Suppressed Messages ==
 
-# The Ministry of the Interior identifier system is represented by its source
-# URI, as in TW Core examples and the breast cancer reference IG.
-No definition could be found for URL value 'http://www.moi.gov.tw'
+# This IG ships its own history.html (version history page, required by the MOHW
+# IG content rules). The name is reserved by HL7's go-publish process, which this
+# IG does not use: the site is deployed to GitHub Pages straight from the build.
+%This IG generates a page named 'history.html'%
 
-# Registry data item Observations record an abstracted value, not a
-# measurement: there is no meaningful performer or effective time for "the
-# registry value of field 4.1.4". Provenance belongs in derivedFrom. (The
-# polyp high-risk feature Observations do carry effective[x]; they still have
-# no performer in the synthetic examples.)
-Best Practice Recommendation: In general, all observations should have a performer
-Best Practice Recommendation: In general, all observations should have an effective[x] ()
+# The oncology IG series (TW Oncology Core, TWCR_LF and the cancer QI IGs) is
+# pinned to TW Core IG 0.3.2 so that all of them build on the same base.
+%The ImplementationGuide uses package tw.gov.mohw.twcore#0.3.2 released on 2024-12-12, but the most recent appropriate version is 1.0.0%
+
+# The Ministry of the Interior identifier system is represented by its source
+# URI. TWCR_LF and TW Core fix Patient.identifier.system to this value; it is a
+# namespace, not a resolvable FHIR resource.
+%No definition could be found for URL value 'http://www.moi.gov.tw'%
 
 # relatedArtifact cites the HPA announcement web page. It is a citation, not a
 # FHIR definition, so the validator cannot (and need not) resolve it.
-No definition could be found for URL value 'https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=129&pid=20013'
+%No definition could be found for URL value 'https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=129&pid=20013'%
 
-# ICD-O-3 topography. tx.fhir.org hosts ICD-O-3 only as a morphology fragment
-# (version 2000): $lookup finds 8140/3 but no topography code at all, not even
-# C50.9. C18.7 and C20.9 are standard ICD-O-3 topography codes taken from the
-# registry primary-site field; the warning reflects server coverage, not data.
-Unknown Code 'C18.7' in the CodeSystem 'http://terminology.hl7.org/CodeSystem/icd-o-3' version '2000' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
-Unknown Code 'C20.9' in the CodeSystem 'http://terminology.hl7.org/CodeSystem/icd-o-3' version '2000' - note that the code system is labeled as a fragment, so the code may be valid in some other fragment
+# ICD-O-3. tx.fhir.org hosts ICD-O-3 only as a morphology fragment: it has no
+# topography codes at all. C18.2, C18.7 and C20.9 are standard ICD-O-3
+# topography codes; the warning reflects server coverage, not data.
+%Unknown Code 'C18.2' in the CodeSystem 'http://terminology.hl7.org/CodeSystem/icd-o-3'%
+%Unknown Code 'C18.7' in the CodeSystem 'http://terminology.hl7.org/CodeSystem/icd-o-3'%
+%Unknown Code 'C20.9' in the CodeSystem 'http://terminology.hl7.org/CodeSystem/icd-o-3'%
+
+# The registry case examples are instances of TWCR_LF profiles. Regional lymph
+# nodes examined / positive are coded fields in the registry long form (with
+# special codes such as 95-99), so TWCR_LF represents them as CodeableConcept.
+# This IG cannot change the data type of an upstream profile.
+%The LOINC code 21893-3 ('Regional lymph nodes positive [#] Specimen') is for a quantitative result%
+%The LOINC code 21894-1 ('Regional lymph nodes examined [#] Specimen') is for a quantitative result%
 
 # LOINC publishes no Traditional Chinese (zh-TW) display names, so codes in
 # zh-TW resources carry the English display. This is a property of LOINC, not
-# a data error; only this message for LOINC codes is suppressed.
-There are no valid display names found for the code http://loinc.org#11529-5 for language(s) 'zh-TW'. The display is 'Surgical pathology study' which is a valid display for the default language
-There are no valid display names found for the code http://loinc.org#33732-9 for language(s) 'zh-TW'. The display is 'Histology grade [Identifier] in Cancer specimen' which is a valid display for the default language
-There are no valid display names found for the code http://loinc.org#59544-7 for language(s) 'zh-TW'. The display is 'Lymph-vascular invasion Cancer specimen' which is a valid display for the default language
-There are no valid display names found for the code http://loinc.org#85290-5 for language(s) 'zh-TW'. The display is 'Surgical margin tumor involvement [Presence] in Colorectal cancer specimen by Light microscopy' which is a valid display for the default language
-There are no valid display names found for the code http://loinc.org#11529-5 for language(s) 'zh-TW'. The display is 'Surgical pathology study' which is a valid display for the default language (for 'http://loinc.org#11529-5')
-There are no valid display names found for the code http://loinc.org#33732-9 for language(s) 'zh-TW'. The display is 'Histology grade [Identifier] in Cancer specimen' which is a valid display for the default language (for 'http://loinc.org#33732-9')
-There are no valid display names found for the code http://loinc.org#59544-7 for language(s) 'zh-TW'. The display is 'Lymph-vascular invasion Cancer specimen' which is a valid display for the default language (for 'http://loinc.org#59544-7')
-There are no valid display names found for the code http://loinc.org#85290-5 for language(s) 'zh-TW'. The display is 'Surgical margin tumor involvement [Presence] in Colorectal cancer specimen by Light microscopy' which is a valid display for the default language (for 'http://loinc.org#85290-5')
+# a data error.
+%There are no valid display names found for the code http://loinc.org#%
+
+# ig/tools/cql-test/run.sh is the entry point of the CQL test tool (shared with
+# the other cancer QI IGs). It is run by hand and in CI; the IG Publisher never
+# executes it.
+%The IG's repository has a script or program in sub-folders: tools/cql-test/run.sh%

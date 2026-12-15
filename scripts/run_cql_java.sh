@@ -5,6 +5,14 @@
 # Measures. Set CQL_JAVA_RESULTS=<file> to also dump every evaluated value.
 # See tools/cql-java/README.md.
 set -euo pipefail
+
+# DISABLED in 0.2.0. The harness in tools/cql-java reads the previous fixture
+# shape (tests/fixtures/cql/cases.json, one Observation per registry field) and
+# resolves only this IG's own library. The data model now reuses TWCR_LF, and the
+# CQL includes TWCRLFCommon and TWCancerQICommon, so the harness has to be ported
+# before it can run again. Tracked as a follow-up; the code below is kept for that.
+echo "scripts/run_cql_java.sh is disabled in 0.2.0: the Java cross-check has not been ported to the TWCR_LF data model yet. Use scripts/run_cql.sh." >&2
+exit 1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="${CQL_JAVA_WORK_DIR:-$ROOT/.cql-work/java}"
 JAVA="${JAVA:-java}"

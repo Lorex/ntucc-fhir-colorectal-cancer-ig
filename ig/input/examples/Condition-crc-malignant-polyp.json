@@ -1,0 +1,98 @@
+{
+  "resourceType": "Condition",
+  "id": "crc-malignant-polyp",
+  "meta": {
+    "profile": [
+      "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PrimaryCancer-profile",
+      "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/StructureDefinition/crc-malignant-polyp-condition"
+    ]
+  },
+  "extension": [
+    {
+      "url": "https://ig.fhir.tw/oncology-core/StructureDefinition/histology-morphology-behavior",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+            "code": "8140/3",
+            "display": "Adenocarcinoma, NOS"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://ig.fhir.tw/oncology-core/StructureDefinition/laterality",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "385432009",
+            "display": "Not applicable"
+          }
+        ]
+      }
+    }
+  ],
+  "clinicalStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active",
+        "display": "Active"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "bodySite": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+          "code": "C18.7",
+          "display": "Sigmoid colon"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/crc-patient-polyp"
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed",
+        "display": "Confirmed"
+      }
+    ]
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/CodeSystem/crc-indicator-concept",
+        "code": "malignant-polyp-t1",
+        "display": "Malignant polyp（含 T1 腺癌之息肉）"
+      }
+    ],
+    "text": "惡性息肉（T1）"
+  },
+  "evidence": [
+    {
+      "detail": [
+        {
+          "reference": "DiagnosticReport/crc-polyp-pathology-report"
+        }
+      ]
+    }
+  ]
+}

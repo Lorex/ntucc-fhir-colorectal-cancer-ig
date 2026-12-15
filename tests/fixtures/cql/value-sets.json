@@ -47,6 +47,14 @@
    }
   ]
  },
+ "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/ValueSet/crc-colonoscopy": {
+  "0.1.0-preview.2": [
+   {
+    "system": "http://snomed.info/sct",
+    "code": "73761001"
+   }
+  ]
+ },
  "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/ValueSet/crc-colorectal-category": {
   "0.1.0-preview.2": [
    {
@@ -292,22 +300,6 @@
    {
     "system": "http://loinc.org",
     "code": "LA27144-7"
-   }
-  ]
- },
- "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/ValueSet/crc-tcr-observation-status": {
-  "0.1.0-preview.2": [
-   {
-    "system": "http://hl7.org/fhir/observation-status",
-    "code": "final"
-   },
-   {
-    "system": "http://hl7.org/fhir/observation-status",
-    "code": "amended"
-   },
-   {
-    "system": "http://hl7.org/fhir/observation-status",
-    "code": "corrected"
    }
   ]
  }

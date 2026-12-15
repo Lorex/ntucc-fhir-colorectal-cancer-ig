@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 ROWS = list(csv.DictReader((ROOT / "mappings/terminology-candidates.csv").open(encoding="utf-8")))
 GENERATED = ROOT / "ig/fsh-generated/resources"
 LOCAL_SYSTEMS = {
-    "tcr-field-to-loinc": "ig/input/fsh/tcr-terminology.fsh",
     "indicator-concept-to-standard": "ig/input/fsh/indicator-terminology.fsh",
 }
 CODE_FORMAT = {
@@ -76,7 +75,7 @@ def test_every_candidate_reaches_a_conceptmap():
     found = set()
     for map_id in LOCAL_SYSTEMS:
         cmap = json.loads((GENERATED / f"ConceptMap-{map_id}.json").read_text(encoding="utf-8"))
-        assert cmap["status"] == "draft" and cmap["experimental"] is True
+        assert cmap["status"] == "draft" and cmap["experimental"] is False
         for group in cmap["group"]:
             for element in group["element"]:
                 for target in element["target"]:
@@ -85,16 +84,15 @@ def test_every_candidate_reaches_a_conceptmap():
     assert found == expected
 
 
-@pytest.mark.skipif(not GENERATED.exists(), reason="run SUSHI first")
-@pytest.mark.parametrize("example", ["crc-condition-colon", "crc-condition-rectum"])
-def test_primary_condition_examples_keep_icdo3_and_snomed_separate(example):
-    # A slice assignment after an indexed assignment once collapsed both codings
-    # into one, leaving an ICD-O-3 code with a SNOMED display.
-    condition = json.loads((GENERATED / f"Condition-{example}.json").read_text(encoding="utf-8"))
-    codings = condition["bodySite"][0]["coding"]
-    by_system = {coding["system"]: coding for coding in codings}
-    assert len(codings) == 2 and set(by_system) == {"http://terminology.hl7.org/CodeSystem/icd-o-3", "http://snomed.info/sct"}
-    assert re.match(r"^C\d{2}\.\d$", by_system["http://terminology.hl7.org/CodeSystem/icd-o-3"]["code"])
-    assert "display" not in by_system["http://terminology.hl7.org/CodeSystem/icd-o-3"]
-    morphology = condition["extension"][0]["valueCodeableConcept"]["coding"][0]["code"]
-    assert re.match(r"^\d{4}/\d$", morphology)
+EXAMPLES = ROOT / "ig/input/examples"
+
+
+def test_malignant_polyp_example_is_also_the_registry_primary_cancer():
+    # The indicator 1 facts point at the case's primary tumour, so the example must
+    # declare both the TWCR_LF profile (the shared CQL finds it by this) and ours.
+    condition = json.loads((EXAMPLES / "Condition-crc-malignant-polyp.json").read_text(encoding="utf-8"))
+    profiles = condition["meta"]["profile"]
+    assert "https://ig.fhir.tw/twcrlf/StructureDefinition/lf-PrimaryCancer-profile" in profiles
+    assert "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/StructureDefinition/crc-malignant-polyp-condition" in profiles
+    site = [c for b in condition["bodySite"] for c in b["coding"] if c["system"] == "http://terminology.hl7.org/CodeSystem/icd-o-3"]
+    assert [c["code"] for c in site] == ["C18.7"]

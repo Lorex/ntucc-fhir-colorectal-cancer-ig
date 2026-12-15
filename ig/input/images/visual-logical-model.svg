@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1130" width="1100" height="1130" role="img" aria-label="大腸癌指標計算資料項目邏輯模型與 Profiles 對照圖" font-family="Arial, Helvetica, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+  <title>大腸癌指標計算資料項目邏輯模型與 Profiles 對照圖</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44566c"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1100" height="1130" fill="#ffffff"/>
+  <text x="550" y="30" font-size="16" text-anchor="middle" fill="#1f2d3d" font-weight="bold">大腸癌指標計算資料項目邏輯模型與 Profiles 對照</text>
+  <text x="220" y="62" font-size="14" text-anchor="middle" fill="#005a7a" font-weight="bold">邏輯模型 CRCIndicatorDataModel</text>
+  <text x="815" y="62" font-size="14" text-anchor="middle" fill="#005a7a" font-weight="bold">TWCR_LF 與本指引的 Profiles</text>
+  <rect x="30" y="84" width="380" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="84" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="104" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">癌症登記個案</text>
+  <rect x="530" y="84" width="540" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="84" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="104" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">lf-Composition-profile、lf-Organization-profile</text>
+  <text x="44" y="135" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">個案文件狀態</text>
+  <text x="544" y="135" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Composition.status</text>
+  <line x1="414" y1="131" x2="526" y2="131" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="161" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">申報醫院代碼（1.1）</text>
+  <text x="544" y="161" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Organization.identifier（由 Composition.author 參照）</text>
+  <line x1="414" y1="157" x2="526" y2="157" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="194" width="380" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="194" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="214" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">病人</text>
+  <rect x="530" y="194" width="540" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="194" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="214" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">lf-Patient-profile</text>
+  <text x="44" y="245" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">生存狀態（5.4）</text>
+  <text x="544" y="245" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Patient.deceasedBoolean</text>
+  <line x1="414" y1="241" x2="526" y2="241" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="271" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">最後聯絡或死亡日期（5.3）</text>
+  <text x="544" y="271" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Patient.extension:LastContactOrDeath</text>
+  <line x1="414" y1="267" x2="526" y2="267" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="304" width="380" height="120" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="304" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="324" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">個案分類</text>
+  <rect x="530" y="304" width="540" height="120" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="304" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="324" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">lf-Condition-profile</text>
+  <text x="44" y="355" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">個案分類（2.3）</text>
+  <text x="544" y="355" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Condition.extension:ClassOfCase</text>
+  <line x1="414" y1="351" x2="526" y2="351" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="381" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">診斷狀態分類（2.3.1）</text>
+  <text x="544" y="381" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Condition.extension:ClassOfDiagnosisStatus</text>
+  <line x1="414" y1="377" x2="526" y2="377" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="407" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">治療狀態分類（2.3.2）</text>
+  <text x="544" y="407" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">Condition.extension:ClassOfTreatmentStatus</text>
+  <line x1="414" y1="403" x2="526" y2="403" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="440" width="380" height="146" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="440" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="460" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">診斷</text>
+  <rect x="530" y="440" width="540" height="146" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="440" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="460" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">lf-DateOfDiaCondition、lf-DateOfFirMicroConfirm、lf-PrimaryCancer</text>
+  <text x="44" y="491" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">最初診斷日期（2.5）</text>
+  <text x="544" y="491" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">DateOfDiaCondition：Condition.onsetPeriod.start</text>
+  <line x1="414" y1="487" x2="526" y2="487" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="517" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">首次顯微鏡檢證實日期（2.12）</text>
+  <text x="544" y="517" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">DateOfFirMicroConfirm：Condition.onsetDateTime</text>
+  <line x1="414" y1="513" x2="526" y2="513" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="543" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">原發部位（2.6）</text>
+  <text x="544" y="543" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">PrimaryCancer：Condition.bodySite:primarySite</text>
+  <line x1="414" y1="539" x2="526" y2="539" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="569" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">組織型態與性態（2.8、2.9）</text>
+  <text x="544" y="569" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">PrimaryCancer：extension:histologyMorphologyBehavior</text>
+  <line x1="414" y1="565" x2="526" y2="565" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="602" width="380" height="120" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="602" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="622" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">期別與病理</text>
+  <rect x="530" y="602" width="540" height="120" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="602" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="622" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">lf-CliStage、lf-PathStage、lf-RegLymNodesExa</text>
+  <text x="44" y="653" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">臨床期別組合（3.7）</text>
+  <text x="544" y="653" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">CliStage：Observation.valueCodeableConcept</text>
+  <line x1="414" y1="649" x2="526" y2="649" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="679" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">病理期別組合（3.13）</text>
+  <text x="544" y="679" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">PathStage：Observation.valueCodeableConcept</text>
+  <line x1="414" y1="675" x2="526" y2="675" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="705" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">區域淋巴結檢查數目（2.14）</text>
+  <text x="544" y="705" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">RegLymNodesExa：Observation.value[x]</text>
+  <line x1="414" y1="701" x2="526" y2="701" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="738" width="380" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="738" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="758" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">首次療程</text>
+  <rect x="530" y="738" width="540" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="738" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="758" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">lf-FirCouOfTreatment-profile、lf-SurProcOfPriSite-profile</text>
+  <text x="44" y="789" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">首次療程開始日期（4.1）</text>
+  <text x="544" y="789" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">FirCouOfTreatment：Procedure.performedPeriod.start</text>
+  <line x1="414" y1="785" x2="526" y2="785" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="815" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">申報醫院原發部位手術方式（4.1.4）</text>
+  <text x="544" y="815" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">SurProcOfPriSite：Procedure.code</text>
+  <line x1="414" y1="811" x2="526" y2="811" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="848" width="380" height="172" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="848" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="868" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">指標 1 臨床事實（醫院自行申報）</text>
+  <rect x="530" y="848" width="540" height="172" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="848" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="868" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">本指引的 Profiles</text>
+  <text x="44" y="899" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">惡性息肉（T1）</text>
+  <text x="544" y="899" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">crc-malignant-polyp-condition：Condition.code</text>
+  <line x1="414" y1="895" x2="526" y2="895" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="925" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">病理報告日期</text>
+  <text x="544" y="925" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">crc-malignant-polyp-pathology-report：DiagnosticReport.issued</text>
+  <line x1="414" y1="921" x2="526" y2="921" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="951" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">條件 A 息肉未完全切除</text>
+  <text x="544" y="951" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">crc-colonoscopy-high-risk-feature：Observation.valueBoolean</text>
+  <line x1="414" y1="947" x2="526" y2="947" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="977" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">條件 B、C、D 病理高風險特徵</text>
+  <text x="544" y="977" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">crc-pathology-high-risk-feature：valueCodeableConcept</text>
+  <line x1="414" y1="973" x2="526" y2="973" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="44" y="1003" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">治癒性切除日期</text>
+  <text x="544" y="1003" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">crc-curative-resection-procedure：Procedure.performed[x]</text>
+  <line x1="414" y1="999" x2="526" y2="999" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="30" y="1036" width="380" height="68" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="30" y="1036" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="42" y="1056" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">第五點外院資料</text>
+  <rect x="530" y="1036" width="540" height="68" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
+  <rect x="530" y="1036" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
+  <text x="542" y="1056" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">本指引的 Profile</text>
+  <text x="44" y="1087" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">排除的指標與理由</text>
+  <text x="544" y="1087" font-size="12.5" text-anchor="start" fill="#1f2d3d" font-weight="normal">crc-outside-data-exclusion：code、valueCodeableConcept</text>
+  <line x1="414" y1="1083" x2="526" y2="1083" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
+</svg>
