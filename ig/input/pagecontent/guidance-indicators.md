@@ -88,6 +88,8 @@
 | N2-LN12 | 區域淋巴結檢查數目(2.14)＝12~90 | `Numerator 2` |
 {: .grid .rwd-table}
 
+**提醒：三碼的手術方式代碼。** 台灣癌症登記長表摘錄手冊民國 114 年版把原發部位手術方式改為三碼，指標文件的條件仍是兩碼的 30~90。本指引目前只認兩碼，以三碼登錄的個案不符合 D2-SURG，不會進入指標 2 的分母。對照方式尚待確認，見[待確認事項](guidance-ambiguities.html#surgery-three-digit) A-27。
+
 MeasureReport 的分母個案數包含分母排除，與國民健康署「分母」比較時請用分母減分母排除（`measureScore` 已依此計算）。特殊組織型態的個案數等於 `Denominator 2 Exclusion` 減 `Outside Data Excluded 2`，見[待確認事項](guidance-ambiguities.html) A-11。
 
 ## 指標 3：第 II、III 期直腸癌 6 週內開始治療 {#qi-03}

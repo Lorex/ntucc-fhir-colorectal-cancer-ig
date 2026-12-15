@@ -1,0 +1,14 @@
+{
+  "resourceType": "Parameters",
+  "id": "exp-params",
+  "parameter": [
+    {
+      "name": "includeDesignations",
+      "valueBoolean": true
+    },
+    {
+      "name": "system-version",
+      "valueUri": "http://terminology.hl7.org/CodeSystem/icd-o-3|2000-tw"
+    }
+  ]
+}
