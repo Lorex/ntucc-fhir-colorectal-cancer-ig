@@ -35,7 +35,7 @@ include fhir.twcrlf.TWCancerQICommon called QI
 
 ### 上游函式庫的版本 {#upstream-version}
 
-TWCR_LF 兩個共用函式庫的 include **沒有寫版本**，實際使用的版本由本指引相依的 TWCR_LF Package 決定。本版測試時使用的是 TWCR_LF 0.5.0 的函式庫。`ColorectalCancerSupplementaryRules` 引用 TW Oncology Core 的 `TWOncoCommon` 也是同樣的寫法，版本由相依的 TW Oncology Core Package 決定，本版測試時使用的是 TW Oncology Core 0.2.0 的函式庫。
+TWCR_LF 兩個共用函式庫的 include **沒有寫版本**，實際使用的版本由本指引相依的 TWCR_LF Package 決定。本版測試時使用的是 TWCR_LF 0.5.1 的函式庫。`ColorectalCancerSupplementaryRules` 引用 TW Oncology Core 的 `TWOncoCommon` 也是同樣的寫法，版本由相依的 TW Oncology Core Package 決定，本版測試時使用的是 TW Oncology Core 0.2.0 的函式庫。
 
 這樣寫的原因是上游函式庫的版號目前跟著 TWCR_LF 的版號一起變動。include 寫死版號的話，TWCR_LF 每次改版，本指引即使內容不變也會建置失敗。代價是本指引的結果取決於載入的 TWCR_LF 版本，所以：
 
@@ -149,7 +149,7 @@ ig/tools/cql-test/run.sh
 2. 轉譯成 ELM。轉譯時不載入 IG 的相依套件，不讀寫使用者的 FHIR 套件快取（`~/.fhir/packages`）。
 3. 對 `ig/tools/cql-test/tests/` 下每個測試檔的每個個案執行測試檔指定的函式庫，比對各定義的回傳值。任何一項不符，結束代碼為 1。
 
-`vendor/twcrlf/` 是 TWCR_LF 0.5.0 原始檔的副本，`vendor/oncology-core/` 是 TW Oncology Core 0.2.2 原始檔的副本，內容一字不改，只供測試時轉譯使用，不放進本指引的 Package。上游改版時要重新複製。
+`vendor/twcrlf/` 是 TWCR_LF 0.5.1 原始檔的副本，`vendor/oncology-core/` 是 TW Oncology Core 0.2.2 原始檔的副本，內容一字不改，只供測試時轉譯使用，不放進本指引的 Package。上游改版時要重新複製。
 
 ### 驗證的層次
 
@@ -182,7 +182,7 @@ ig/tools/cql-test/run.sh
 
 ### 測試結果 {#test-results}
 
-本版（0.2.0-preview.1）的結果，上游函式庫為 TWCR_LF 0.5.0 與 TW Oncology Core 0.2.2：
+本版（0.2.0-preview.1）的結果，上游函式庫為 TWCR_LF 0.5.1 與 TW Oncology Core 0.2.2：
 
 | 項目 | 結果 |
 |------|------|
