@@ -137,6 +137,7 @@ scripts/build_ig.sh
 | 參考實作 | pytest | Python 參考實作（`reference/crc_indicators.py`、`reference/cohort.py`）通過手寫預期值。產生 CQL 測試資料時，參考實作的結果若與手寫預期值不符，建置即失敗 |
 | IG Publisher | HL7 IG Publisher 3.0.5（鎖定版本） | QA 0 errors、0 broken links。Publisher 即使有 QA 錯誤仍會回傳成功，因此 `scripts/check_qa.py` 讀取 `qa.json`，只要有任何 error、broken link，或報告格式缺少預期欄位，就讓建置失敗 |
 | 值集展開 | `scripts/check_expansions.py` | 每個值集在網頁上展開的碼數等於定義的碼數，而且 `ig/input/resources/CodeSystem-icd-o-3.json`（腫瘤基礎 IG 的 ICD-O-3 清單副本）與相依套件裡的清單內容相同。不同時要重新複製（拿掉 `text`），並刪掉 `ig/input-cache/txcache/icd-o-3.cache*` 再重建 |
+| 識別網址轉址 | `scripts/add_canonical_redirects.py` | 建置後替本指引定義的每個資源產生一個轉址頁，讓資源的識別網址（`…/CodeSystem/<id>` 這種形式）打開時會轉到資源的說明頁，不需要更動網站主機的設定 |
 | 術語候選 | pytest、`scripts/verify_terminology.py` | CSV 格式、ConceptMap 與審核表由 CSV 產生且一致。`verify_terminology.py` 連線公開術語伺服器確認每個候選代碼存在、為 active、名稱未變（需要網路，不在 CI 中執行） |
 | OID | pytest、CI | OID 根節點由 canonical URL 推導，`ig/oids.ini` 涵蓋所有 canonical 資源、無重複、都在根節點之下。CI 建置若分配了未提交的 OID 即失敗 |
 | 規格一致性 | pytest | criterion_id 唯一，CSV 指向的定義存在，已實作的 criterion 同時出現在 CQL 與 Python 中，Measure 的群體都對應到定義，來源 PDF 的 SHA-256 吻合 |

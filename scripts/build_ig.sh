@@ -30,4 +30,6 @@ rm -rf "$ROOT/ig/output" && cp -R "$WORK/ig/output" "$ROOT/ig/output"
 # ig/oids.ini. Bring the register back so new assignments can be committed.
 cp "$WORK/ig/oids.ini" "$ROOT/ig/oids.ini"
 python3 "$ROOT/scripts/check_qa.py" "$ROOT/ig/output/qa.json"
+# Canonical URLs (<canonical>/<ResourceType>/<id>) get a redirect page each.
+python3 "$ROOT/scripts/add_canonical_redirects.py" "$ROOT/ig/output"
 echo "IG built: $ROOT/ig/output/index.html"

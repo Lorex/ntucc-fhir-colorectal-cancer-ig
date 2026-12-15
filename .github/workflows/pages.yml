@@ -59,6 +59,12 @@ jobs:
       - name: Check value set expansions and the ICD-O-3 copy
         run: python3 scripts/check_expansions.py
 
+      # GitHub Pages is a static host, so the canonical URL of a resource
+      # (<canonical>/<ResourceType>/<id>) would answer 404. Each one gets a
+      # small redirect page that opens the resource page.
+      - name: Add redirect pages for canonical URLs
+        run: python3 scripts/add_canonical_redirects.py ig/output
+
       # The Publisher appends an OID to ig/oids.ini for every new canonical
       # resource. An OID that is not committed would be assigned again, possibly
       # differently, on the next build, so an uncommitted assignment fails CI.
