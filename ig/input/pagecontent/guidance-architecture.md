@@ -4,28 +4,15 @@
 
 ## 分層架構
 
-```text
-原始臨床資料（病理報告、大腸鏡檢報告、手術紀錄、放化療紀錄）
-        │
-        ├──► 癌症登記個案：一份 TWCR_LF 的 Composition（lf-Composition-profile），
-        │         各長表欄位是它參照的 TWCR_LF Condition、Observation、Procedure
-        │         │
-        │         ├──► 共通收錄規則（TWCancerQICommon）：癌別、診斷日期、院內重複個案、
-        │         │         個案分類、跨院治療、治療前已死亡
-        │         │
-        │         └──► 指標 2、3（癌登資料庫）
-        │
-        ├──► 指標 1 臨床事實：惡性息肉（原發腫瘤）、惡性息肉病理報告、
-        │         大腸鏡高風險特徵（A）、病理高風險特徵（B、C、D）、治癒性切除
-        │         每一筆都連到個案的原發腫瘤
-        │         │
-        │         └──► 指標 1（醫院自行申報）
-        │
-        └──► 第五點外院資料：外院資料排除宣告（逐個案、逐指標）──► 各指標的分母排除
+<p><img src="data-flow.svg" alt="資料流程圖：原始臨床資料分成癌症登記個案、指標 1 臨床事實與第五點外院資料三條路徑，分別供共通收錄規則與指標 2、3、指標 1、各指標的分母排除使用，再由 Library 與 Measure 計算出 MeasureReport" style="display: block; float: none; margin-left: auto; margin-right: auto; width: 100%; max-width: 1000px;"/></p>
 
-Library ColorectalCancerCoreIndicators（CQL，population basis 為 Composition）
-        ──► Measure crc-qi-01、crc-qi-02、crc-qi-03（CQM proportion measure）──► MeasureReport
-```
+原始臨床資料（病理報告、大腸鏡檢報告、手術紀錄、放化療紀錄）經由三條路徑進入指標計算：
+
+- **癌症登記個案**：一份 TWCR_LF 的 Composition（`lf-Composition-profile`），各長表欄位是它參照的 TWCR_LF Condition、Observation、Procedure。共通收錄規則（`TWCancerQICommon`）由它判斷癌別、診斷日期、院內重複個案、個案分類、跨院治療、治療前已死亡，指標 2、3（癌登資料庫）也讀取它。
+- **指標 1 臨床事實**：惡性息肉（原發腫瘤）、惡性息肉病理報告、大腸鏡高風險特徵（A）、病理高風險特徵（B、C、D）、治癒性切除，每一筆都連到個案的原發腫瘤，供指標 1（醫院自行申報）使用。
+- **第五點外院資料**：外院資料排除宣告（逐個案、逐指標），用於各指標的分母排除。
+
+計算由 Library `ColorectalCancerCoreIndicators`（CQL，population basis 為 Composition）執行，Measure `crc-qi-01`、`crc-qi-02`、`crc-qi-03`（CQM proportion measure）引用它，產出 MeasureReport。
 
 ### 為什麼指標 2、3 讀癌登欄位，而不是臨床資源
 
