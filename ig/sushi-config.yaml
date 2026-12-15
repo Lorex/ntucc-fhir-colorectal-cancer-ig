@@ -38,7 +38,7 @@ dependencies:
   fhir.twcrlf:
     id: fhir_twcrlf
     uri: https://ig.fhir.tw/twcrlf/ImplementationGuide/fhir.twcrlf
-    version: current$oncology-core
+    version: current
   hl7.fhir.uv.cql: 2.0.0
   hl7.fhir.uv.crmi: 2.0.0
   hl7.fhir.uv.cqm: 2.0.0
