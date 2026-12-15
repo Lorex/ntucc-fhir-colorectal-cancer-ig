@@ -1,12 +1,12 @@
 {% include disclaimer.md %}
 
-本指引的癌症登記資料**直接重用**[臺灣癌症登記長表實作指引（TWCR_LF）](https://ig.fhir.tw/twcrlf/)的 Profiles，沒有另外定義癌症登記欄位的 Profile。資料只要符合 TWCR_LF，就能用來計算指標 2、3。
+本指引**繼承**[臺灣癌症登記長表實作指引（TWCR_LF）](https://ig.fhir.tw/twcrlf/)，癌症登記資料直接使用它的 Profiles，沒有另外定義癌症登記欄位的 Profile。資料只要符合 TWCR_LF，就能用來計算指標 2、3。
 
 這樣做的理由：癌症登記欄位只在 TWCR_LF 定義一次，指標實作指引不另外複製一份再對照回去，欄位定義改版時也只需要改一個地方。
 
 指標 1 是醫院自行申報的指標，需要的大腸鏡與病理事實不在癌症登記長表內，這一部分由本指引定義 Profiles。
 
-## 重用的 TWCR_LF Profiles
+## 使用的 TWCR_LF Profiles
 
 下表是大腸癌指標計算實際讀取的 Profiles。各 Profile 一路繼承自 TW Oncology Core 與 TW Core IG 0.3.2。
 
@@ -50,7 +50,7 @@
 
 ### 後續移到上游的項目 {#upstream-candidates}
 
-上表的 Profiles，以及代碼系統 `crc-indicator-concept`、`crc-outside-data`，並不是大腸癌獨有的需求（例如外院資料宣告適用於各癌的指標）。這一版先留在本指引，後續會提案移到 TW Oncology Core 或 TWCR_LF，移轉後本指引改為直接重用。
+上表的 Profiles，以及代碼系統 `crc-indicator-concept`、`crc-outside-data`，並不是大腸癌獨有的需求（例如外院資料宣告適用於各癌的指標）。這一版先留在本指引，後續會提案移到 TW Oncology Core 或 TWCR_LF，移轉後本指引改為直接使用上游的定義。
 
 ### 前一版移除的 Profiles
 

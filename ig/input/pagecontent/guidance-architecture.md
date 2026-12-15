@@ -75,7 +75,7 @@ Library ColorectalCancerCoreIndicators（CQL，population basis 為 Composition�
 
 本指引與它的關係：
 
-1. **直接重用 Profiles**：癌症登記資料不另外定義 Profile，也不寫欄位層級的對應（Mapping）。
+1. **繼承並使用它的 Profiles**：本指引繼承 TWCR_LF，癌症登記資料直接使用它的 Profiles，不另外定義 Profile，也不寫欄位層級的對應（Mapping）。
 2. **引用共用 CQL 函式庫**：`TWCRLFCommon."Field"(個案, 欄位序號)` 讀回長表欄位的原始申報值，`TWCancerQICommon."Eligible Cases"` 套用各癌共通的收錄規則。
 3. **Profile 繼承**：本指引的惡性息肉 Profile 繼承 TWCR_LF 的原發腫瘤 Profile。
 
@@ -94,7 +94,7 @@ Library ColorectalCancerCoreIndicators（CQL，population basis 為 Composition�
 | 日期的「不詳」值（例如 `99999999`）沒有表示方式 | 特殊日期值以 TWCR_LF 的原始值 Extension 保留，`"Field"` 讀回原始字串，由 `"Registry Date"` 判讀 |
 {: .grid .rwd-table}
 
-因此本版改為直接重用。癌登欄位在 TWCR_LF 中的位置只列在 [CQL 的欄位對照表](cql.html#fields)，共用函式庫的 API 與原始值的表示規則見 [TWCR_LF 的 CQL 共用函式庫頁](https://ig.fhir.tw/twcrlf/cql.html)。
+因此本版改為繼承 TWCR_LF，直接使用它的 Profiles。癌登欄位在 TWCR_LF 中的位置只列在 [CQL 的欄位對照表](cql.html#fields)，共用函式庫的 API 與原始值的表示規則見 [TWCR_LF 的 CQL 共用函式庫頁](https://ig.fhir.tw/twcrlf/cql.html)。
 
 #### 代碼表：原始值的意義
 
@@ -113,7 +113,7 @@ CQL 讀取的是原始代碼，代碼的意義以國民健康署公布的長表�
 | Using CQL（`hl7.fhir.uv.cql` 2.0.0） | Library 宣告 `cql-library` |
 | TW Core IG 0.3.2 | 指標 1 的病理報告與高風險特徵 Profiles 直接繼承，其餘經由 TW Oncology Core 與 TWCR_LF 繼承。外院資料排除宣告是管理性宣告，直接繼承 FHIR R4 Observation |
 | TW Oncology Core IG | 治癒性切除繼承癌症相關處置 Profile |
-| TWCR_LF | 相依並直接重用 Profiles 與共用 CQL 函式庫 |
+| TWCR_LF | 繼承。個案資料直接使用它的 Profiles，CQL 引用它的共用函式庫 |
 | mCODE | 不直接相依。原發腫瘤的部位與組織型態形狀經由 TW Oncology Core 而來 |
 {: .grid .rwd-table}
 

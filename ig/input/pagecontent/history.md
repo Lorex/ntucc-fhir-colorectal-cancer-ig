@@ -6,7 +6,7 @@
 
 | 版本 | 日期 | 狀態 | FHIR 版本 | 說明 |
 |------|------|------|-----------|------|
-| [0.2.0-preview.1](index.html) | 2026-12-15 | draft | 4.0.1 | 系列格式對齊改版。(1) 癌症登記資料改為直接重用臺灣癌症登記長表實作指引（TWCR_LF）的 Profiles，一個癌症登記個案是一份 TWCR_LF 的 Composition，Measure 的 population basis 由 Condition 改為 Composition。(2) 基礎由 TW Core IG 1.0.0 改為系列共用的 0.3.2，並相依 TW Oncology Core 與 TWCR_LF。(3) CQL 改為引用 TWCR_LF 的兩個共用函式庫（`TWCRLFCommon`、`TWCancerQICommon`），共通收錄規則不再由本指引自行實作。新增函式庫 `ColorectalCancerSupplementaryRules`，引用 TW Oncology Core 的 `TWOncoCommon`。(4) 移除自訂的病人、原發腫瘤、癌登欄位 Observation Profiles，癌登欄位代碼系統與值集，欄位對 LOINC 的代碼對應表，以及組織型態 Extension。(5) 指標 1 的臨床事實 Profiles 保留，惡性息肉改為繼承 TWCR_LF 的原發腫瘤 Profile，治癒性切除改為繼承 TW Oncology Core 的癌症相關處置 Profile。(6) 新增指標 1 的補充操作型定義、癌症登記輔助函式、生物標記（MMR、RAS、BRAF、HER2、PD-L1）與多專科團隊會議的判讀規則及範例。(7) 網站章節依衛生福利部 FHIR IG 網站內容一致化規定重新編排，新增邏輯模型、能力聲明與 CQL 專章。(8) `experimental` 改為 false。 |
+| [0.2.0-preview.1](index.html) | 2026-12-15 | draft | 4.0.1 | 系列格式對齊改版。(1) 改為繼承臺灣癌症登記長表實作指引（TWCR_LF），癌症登記資料直接使用它的 Profiles，一個癌症登記個案是一份 TWCR_LF 的 Composition，Measure 的 population basis 由 Condition 改為 Composition。(2) 基礎由 TW Core IG 1.0.0 改為系列共用的 0.3.2，並相依 TW Oncology Core 與 TWCR_LF。(3) CQL 改為引用 TWCR_LF 的兩個共用函式庫（`TWCRLFCommon`、`TWCancerQICommon`），共通收錄規則不再由本指引自行實作。新增函式庫 `ColorectalCancerSupplementaryRules`，引用 TW Oncology Core 的 `TWOncoCommon`。(4) 移除自訂的病人、原發腫瘤、癌登欄位 Observation Profiles，癌登欄位代碼系統與值集，欄位對 LOINC 的代碼對應表，以及組織型態 Extension。(5) 指標 1 的臨床事實 Profiles 保留，惡性息肉改為繼承 TWCR_LF 的原發腫瘤 Profile，治癒性切除改為繼承 TW Oncology Core 的癌症相關處置 Profile。(6) 新增指標 1 的補充操作型定義、癌症登記輔助函式、生物標記（MMR、RAS、BRAF、HER2、PD-L1）與多專科團隊會議的判讀規則及範例。(7) 網站章節依衛生福利部 FHIR IG 網站內容一致化規定重新編排，新增邏輯模型、能力聲明與 CQL 專章。(8) `experimental` 改為 false。 |
 {: .grid .rwd-table}
 
 改版前後計算結果的比對見 [CQL](cql.html#comparison)。

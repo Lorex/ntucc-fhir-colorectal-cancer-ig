@@ -60,7 +60,7 @@ Id: profiles
 Source: CRCIndicatorDataModel
 Target: "https://ig.fhir.tw/twcrlf"
 Title: "對應至 TWCR_LF 與本指引的 Profiles"
-Description: "邏輯模型的資料項目對應到哪個 Profile 的哪個路徑。lf- 開頭的是臺灣癌症登記長表實作指引（TWCR_LF）的 Profiles，本指引直接重用，crc- 開頭的是本指引定義的 Profiles。"
+Description: "邏輯模型的資料項目對應到哪個 Profile 的哪個路徑。lf- 開頭的是臺灣癌症登記長表實作指引（TWCR_LF）的 Profiles，本指引繼承該指引並直接使用，crc- 開頭的是本指引定義的 Profiles。"
 * registryCase -> "lf-Composition-profile"
 * registryCase.status -> "lf-Composition-profile.status"
 * registryCase.reportingHospital -> "lf-Organization-profile.identifier，由 lf-Composition-profile.author 參照"

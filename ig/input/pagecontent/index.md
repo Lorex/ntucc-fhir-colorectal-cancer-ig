@@ -14,15 +14,23 @@
 | 邏輯表達 | CQL 1.5 |
 {: .grid .rwd-table}
 
-本指引是臺灣癌症系列 FHIR 實作指引的一員，繼承與相依關係如下圖：
+### 與其他實作指引的關係 {#series}
+
+本指引是臺灣癌症系列 FHIR 實作指引的一員。系列的繼承關係如下圖，本指引繼承臺灣癌症登記長表實作指引：
 
 <p><img src="series-architecture.svg" alt="臺灣癌症系列 FHIR 實作指引的繼承關係圖" style="display: block; float: none; margin-left: auto; margin-right: auto; width: 100%; max-width: 820px;"/></p>
 
-| 上游實作指引 | 版本 | 與本指引的關係 |
-|--------------|------|----------------|
-| [臺灣核心實作指引（TW Core IG）](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/) | 0.3.2 | 整個系列的基礎。本指引使用的 Profiles 都由它一路繼承而來，指標 1 的病理報告與高風險特徵 Profiles 直接繼承它的 DiagnosticReport 與 Observation Profiles |
-| [臺灣腫瘤核心實作指引（TW Oncology Core IG）](https://ig.fhir.tw/oncology-core/) | CI Build | 定義癌症病人、原發腫瘤、期別與癌症相關處置的共用 Profiles。本指引的治癒性切除 Profile 繼承它的癌症相關處置 Profile，生物標記與多專科團隊會議的判讀規則也以它的 Profiles 表示 |
-| [臺灣癌症登記長表實作指引（TWCR_LF）](https://ig.fhir.tw/twcrlf/) | CI Build | 本指引直接重用它的 Profiles 作為癌症登記資料的來源，並引用它的兩個共用 CQL 函式庫。一個癌症登記個案就是一份 TWCR_LF 的 Composition |
+| 實作指引 | 在系列中的位置 | 與本指引的關係 |
+|----------|----------------|----------------|
+| [臺灣核心實作指引（TW Core IG）](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/) 0.3.2 | 整個系列的基礎 | 本指引使用的 Profiles 都由它一路繼承而來。指標 1 的病理報告與高風險特徵 Profiles 繼承它的 DiagnosticReport 與 Observation Profiles |
+| [臺灣腫瘤核心實作指引](https://ig.fhir.tw/oncology-core/) | 繼承 TW Core IG | 定義癌症病人、原發腫瘤、期別與癌症相關處置的共用 Profiles。本指引的治癒性切除 Profile 繼承它的癌症相關處置 Profile，生物標記與多專科團隊會議的判讀規則也以它的 Profiles 與共用函式庫表示 |
+| [臺灣癌症登記長表實作指引](https://ig.fhir.tw/twcrlf/) | 繼承臺灣腫瘤核心實作指引 | 本指引繼承它。個案資料直接使用它的 Profiles，一個癌症登記個案就是一份它的 Composition，CQL 引用它的兩個共用函式庫 |
+| [乳癌診療核心測量指標實作指引](https://ig.fhir.tw/breast-cancer/) | 繼承臺灣癌症登記長表實作指引 | 同一層的指標實作指引，共用同一套收錄規則函式庫 |
+| [肺癌診療核心測量指標實作指引](https://ig.fhir.tw/lung-cancer/) | 繼承臺灣癌症登記長表實作指引 | 同上 |
+| [胃癌診療核心測量指標實作指引](https://ig.fhir.tw/gastric-cancer/) | 繼承臺灣癌症登記長表實作指引 | 同上 |
+| [大腸癌診療核心測量指標實作指引](https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/) | 繼承臺灣癌症登記長表實作指引 | 本指引 |
+| 其他癌別的指標實作指引 | 規劃中，繼承臺灣癌症登記長表實作指引 | 尚未發布 |
+| 健保癌症藥品事前審查（TWPAS） | 不在繼承樹內，以邏輯模型 Mapping 對應到臺灣腫瘤核心實作指引 | 沒有直接關係 |
 {: .grid .rwd-table}
 
 本指引的範疇：
@@ -30,7 +38,7 @@
 - **定義的內容**：1 個 CQL 函式庫（Library）、3 個指標（Measure）、指標 1 所需的 6 個臨床事實與外院資料宣告 Profiles、2 個代碼系統與相關值集、1 個說明指標所需資料項目的邏輯模型、1 個能力聲明，以及合成範例。
 - **不定義的內容**：本指引沒有自己的癌症登記欄位 Profile。指標用到的每個癌症登記欄位都直接讀取 TWCR_LF 的 Profiles，資料只要符合 TWCR_LF，就能拿來計算指標 2、3，不需要另外轉換。指標 1 是醫院自行申報的指標，需要另外提供大腸鏡與病理報告的臨床事實，這一部分才由本指引定義 Profile。
 
-與前一版（0.1.0-preview.2）相比，本版把癌症登記資料的表示方式由自訂的欄位 Observation 改為重用 TWCR_LF，並把基礎由 TW Core IG 1.0.0 統一為系列共用的 0.3.2，差異見[版本歷程](history.html)與 [CQL](cql.html#comparison)。
+與前一版（0.1.0-preview.2）相比，本版把癌症登記資料的表示方式由自訂的欄位 Observation 改為繼承臺灣癌症登記長表實作指引並使用它的 Profiles，並把基礎由 TW Core IG 1.0.0 統一為系列共用的 0.3.2，差異見[版本歷程](history.html)與 [CQL](cql.html#comparison)。
 
 ## 專案背景
 
@@ -98,7 +106,7 @@
     - **[能力聲明](capabilitystatements.html)**：伺服器應支援的資源、Profiles 與操作。
     - **[查詢參數與操作定義](searchparameters-and-operations.html)**：使用的查詢參數與 `$evaluate-measure` 操作。
     - **[邏輯模型](logical-models.html)**：以易懂名稱列出的資料項目與對應（Mappings）。
-    - **[FHIR Profiles 及 Extensions](profiles-and-extensions.html)**：本指引重用的 TWCR_LF Profiles 與自行定義的 Profiles。
+    - **[FHIR Profiles 及 Extensions](profiles-and-extensions.html)**：本指引使用的 TWCR_LF Profiles 與自行定義的 Profiles。
     - **[Measure 與 Library](measures-and-libraries.html)**：指標與 CQL 函式庫的清單。
     - **[專門術語](terminologies.html)**：本指引使用的代碼系統與值集。
     - **[相依性與智慧財產權](dependencies.html)**：相依的實作指引與智慧財產權聲明。

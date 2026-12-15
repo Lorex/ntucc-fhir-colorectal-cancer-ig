@@ -17,7 +17,7 @@
 
 邏輯模型的對應在模型頁面的 Mappings 頁籤查看：
 
-- **癌症登記欄位**：對應到 TWCR_LF 哪個 Profile 的哪個路徑。本指引直接重用 TWCR_LF 的 Profiles，沒有另外定義癌症登記欄位的 Profile，所以對應的對象是 TWCR_LF。
+- **癌症登記欄位**：對應到 TWCR_LF 哪個 Profile 的哪個路徑。本指引繼承 TWCR_LF，直接使用它的 Profiles，沒有另外定義癌症登記欄位的 Profile，所以對應的對象是 TWCR_LF。
 - **指標 1 的臨床事實與第五點外院資料宣告**：對應到本指引的 Profiles，見 [FHIR Profiles 及 Extensions](profiles-and-extensions.html)。
 
 癌症登記欄位的值集沿用 TWCR_LF 或 TW Oncology Core 已定義的值集，本指引沒有另外建立癌症登記欄位的代碼系統，也沒有把欄位序號做成代碼。前一版的癌登欄位代碼系統（`crc-tcr-field`）與欄位對 LOINC 的代碼對應表已經移除。
