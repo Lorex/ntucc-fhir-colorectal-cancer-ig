@@ -314,7 +314,16 @@ function standaloneResources(bundle, standalone) {
   return [patient, organization, tumour];
 }
 
+// 指向申報醫院的參照一律帶出醫院名稱（display），資料裡看到代碼或參照時就知道是哪一家。
+function addOrganizationDisplay(node) {
+  if (Array.isArray(node)) { node.forEach(addOrganizationDisplay); return; }
+  if (!node || typeof node !== 'object') return;
+  if (typeof node.reference === 'string' && /(^|\/)Organization\//.test(node.reference)) node.display = HOSPITAL_NAME;
+  Object.values(node).forEach(addOrganizationDisplay);
+}
+
 function write(file, resource) {
+  addOrganizationDisplay(resource);
   const text = `${JSON.stringify(resource, null, 2)}\n`;
   // 底稿的病人識別值、機構名稱與機構網域不得留在輸出。
   const leaked = BASE_LEAK_PATTERNS.filter(pattern => pattern.test(text));

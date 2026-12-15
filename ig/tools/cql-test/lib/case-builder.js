@@ -333,8 +333,15 @@ const SUPPORTED_FIELDS = [...NON_ENTRY_FIELDS, ...Object.keys(FIELDS)];
 // 資源產生
 // ---------------------------------------------------------------------------
 
+// 指向申報醫院的參照。有名稱時一併寫在 display。
+function organizationReference(organizationId, organizationName) {
+  const reference = { reference: `Organization/${organizationId}` };
+  if (organizationName) reference.display = organizationName;
+  return reference;
+}
+
 // 病人。vitalStatus 與 lastContactOrDeath 是長表 5.4、5.3 的原始值。
-function buildPatient({ id, vitalStatus, lastContactOrDeath, organizationId }) {
+function buildPatient({ id, vitalStatus, lastContactOrDeath, organizationId, organizationName }) {
   const patient = {
     resourceType: 'Patient',
     id,
@@ -342,7 +349,7 @@ function buildPatient({ id, vitalStatus, lastContactOrDeath, organizationId }) {
     identifier: [{ system: 'http://www.moi.gov.tw', value: `SYN${id}`.toUpperCase().slice(0, 10) }],
     name: [{ text: `合成病人 ${id}` }]
   };
-  if (organizationId) patient.managingOrganization = { reference: `Organization/${organizationId}` };
+  if (organizationId) patient.managingOrganization = organizationReference(organizationId, organizationName);
   // 5.4：長表 0 = 死亡 → true，1 = 存活 → false。
   if (vitalStatus === '0') patient.deceasedBoolean = true;
   else if (vitalStatus === '1') patient.deceasedBoolean = false;
@@ -357,13 +364,20 @@ function buildPatient({ id, vitalStatus, lastContactOrDeath, organizationId }) {
   return patient;
 }
 
+// 測試與範例用到的醫事機構代碼與名稱。資料裡寫到機構代碼的地方一併帶出名稱，方便閱讀。
+// 其他代碼（例如測試用的格式錯誤代碼）沒有對應的機構，名稱用合成名稱。
+const HOSPITAL_NAMES = {
+  '0401020013': '國立臺灣大學醫學院附設醫院癌醫中心分院',
+  '0601160016': '臺北榮民總醫院'
+};
+
 // 申報醫院。code 是長表 1.1 的原始值。
 function buildOrganization({ id, code }) {
   const organization = {
     resourceType: 'Organization',
     id,
     meta: { profile: [`${PROFILE}lf-Organization-profile`] },
-    name: `合成醫院 ${id}`
+    name: HOSPITAL_NAMES[code] || `合成醫院 ${id}`
   };
   if (code !== undefined && code !== null) {
     organization.identifier = [{ system: HOSPITAL_SYSTEM, value: code }];
@@ -380,10 +394,11 @@ function buildOrganization({ id, code }) {
 //   id              Composition.id，也是欄位資源 id 的前綴
 //   patientId       Patient.id
 //   organizationId  申報醫院 Organization.id（1.1）
+//   organizationName  申報醫院名稱，寫在參照的 display（可省略）
 //   fields          { 欄位序號: 長表原始值 }，不含 1.1、5.3、5.4
 //   status          Composition.status，預設 final
 //   ssfCodeSystems  例如 { SSF7: 'ssf-7-breast-codesystem' }
-function buildCase({ id, patientId, organizationId, fields = {}, status = 'final', ssfCodeSystems = {} }) {
+function buildCase({ id, patientId, organizationId, organizationName, fields = {}, status = 'final', ssfCodeSystems = {} }) {
   const byProfile = {};
   const sectionEntries = Object.fromEntries(Object.keys(SECTIONS).map(key => [key, []]));
   for (const [fieldNo, raw] of Object.entries(fields)) {
@@ -422,7 +437,7 @@ function buildCase({ id, patientId, organizationId, fields = {}, status = 'final
     type: { coding: [{ system: 'http://loinc.org', code: '72134-0', display: 'Cancer event report' }] },
     subject: { reference: `Patient/${patientId}` },
     date: '2026-01-15T10:00:00+08:00',
-    author: organizationId ? [{ reference: `Organization/${organizationId}` }] : [],
+    author: organizationId ? [organizationReference(organizationId, organizationName)] : [],
     title: '癌症登記長表（合成測試個案）',
     section: Object.entries(SECTIONS).map(([key, section]) => ({
       title: section.title,
@@ -464,11 +479,11 @@ function buildPatientBundle({ patient, hospitalCode = '0401020013', cases }) {
   for (const spec of cases) {
     const code = Object.prototype.hasOwnProperty.call(spec, 'hospitalCode') ? spec.hospitalCode : hospitalCode;
     const organization = organizationFor(code);
-    resources.push(...buildCase({ ...spec, patientId: patient.id, organizationId: organization.id }).resources);
+    resources.push(...buildCase({ ...spec, patientId: patient.id, organizationId: organization.id, organizationName: organization.name }).resources);
   }
   const first = organizations.values().next().value;
   return buildBundle([
-    buildPatient({ ...patient, organizationId: first && first.id }),
+    buildPatient({ ...patient, organizationId: first && first.id, organizationName: first && first.name }),
     ...organizations.values(),
     ...resources
   ]);

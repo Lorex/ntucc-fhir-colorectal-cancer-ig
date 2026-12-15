@@ -252,7 +252,7 @@ Description: "完全合成範例：大腸直腸癌多專科團隊於 2025-03-20 
 * type = $LOINC#85231-9 "Tumor Board Note"
 * subject = Reference(Patient/crc-patient-polyp)
 * date = "2025-03-20T17:30:00+08:00"
-* author = Reference(Organization/crc-organization-synthetic)
+* author = Reference(Organization/crc-organization-synthetic) "國立臺灣大學醫學院附設醫院癌醫中心分院"
 * title = "大腸直腸癌多專科團隊討論紀錄（合成）"
 * event.code = $TWOncoTumorBoardTeam#CRC "大腸直腸癌"
 * event.period.start = "2025-03-20"

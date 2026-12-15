@@ -164,7 +164,7 @@ function toBundle(item) {
     }
     const organization = organizationFor(hospital);
     const built = buildCase({
-      id: tumour.id, patientId, organizationId: organization.id, fields,
+      id: tumour.id, patientId, organizationId: organization.id, organizationName: organization.name, fields,
       status: tumour.verification === 'entered-in-error' ? 'entered-in-error' : 'final'
     });
     const primary = built.byProfile['lf-PrimaryCancer-profile'];
@@ -197,7 +197,7 @@ function toBundle(item) {
 
   const first = organizations.values().next().value;
   const patient = buildPatient({
-    id: patientId, organizationId: first && first.id,
+    id: patientId, organizationId: first && first.id, organizationName: first && first.name,
     ...(vital === null ? {} : { vitalStatus: vital }),
     ...(last === null ? {} : { lastContactOrDeath: last })
   });

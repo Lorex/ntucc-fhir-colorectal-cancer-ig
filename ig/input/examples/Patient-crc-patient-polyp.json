@@ -71,7 +71,8 @@
     }
   ],
   "managingOrganization": {
-    "reference": "Organization/crc-organization-synthetic"
+    "reference": "Organization/crc-organization-synthetic",
+    "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
   },
   "deceasedBoolean": false
 }

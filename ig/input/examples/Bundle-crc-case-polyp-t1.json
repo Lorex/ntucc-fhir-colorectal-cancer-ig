@@ -39,7 +39,8 @@
         "date": "2026-04-08T10:00:00+08:00",
         "author": [
           {
-            "reference": "Organization/crc-case-polyp-t1-Organization"
+            "reference": "Organization/crc-case-polyp-t1-Organization",
+            "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
           },
           {
             "reference": "Practitioner/crc-case-polyp-t1-Practitioner"
@@ -425,7 +426,8 @@
           }
         ],
         "managingOrganization": {
-          "reference": "Organization/crc-case-polyp-t1-Organization"
+          "reference": "Organization/crc-case-polyp-t1-Organization",
+          "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
         },
         "deceasedBoolean": false
       }
@@ -517,7 +519,8 @@
           }
         ],
         "serviceProvider": {
-          "reference": "Organization/crc-case-polyp-t1-Organization"
+          "reference": "Organization/crc-case-polyp-t1-Organization",
+          "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
         }
       }
     },

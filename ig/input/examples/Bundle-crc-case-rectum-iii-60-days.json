@@ -39,7 +39,8 @@
         "date": "2026-03-20T10:00:00+08:00",
         "author": [
           {
-            "reference": "Organization/crc-case-rectum-iii-60-days-Organization"
+            "reference": "Organization/crc-case-rectum-iii-60-days-Organization",
+            "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
           },
           {
             "reference": "Practitioner/crc-case-rectum-iii-60-days-Practitioner"
@@ -425,7 +426,8 @@
           }
         ],
         "managingOrganization": {
-          "reference": "Organization/crc-case-rectum-iii-60-days-Organization"
+          "reference": "Organization/crc-case-rectum-iii-60-days-Organization",
+          "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
         },
         "deceasedBoolean": false
       }
@@ -517,7 +519,8 @@
           }
         ],
         "serviceProvider": {
-          "reference": "Organization/crc-case-rectum-iii-60-days-Organization"
+          "reference": "Organization/crc-case-rectum-iii-60-days-Organization",
+          "display": "國立臺灣大學醫學院附設醫院癌醫中心分院"
         }
       }
     },
