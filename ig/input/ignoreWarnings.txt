@@ -41,3 +41,16 @@
 # the other cancer QI IGs). It is run by hand and in CI; the IG Publisher never
 # executes it.
 %The IG's repository has a script or program in sub-folders: tools/cql-test/run.sh%
+
+# This IG carries a copy of the ICD-O-3 code list maintained by the Taiwan
+# Oncology Base IG (input/resources/CodeSystem-icd-o-3.json) so that value sets
+# using ICD-O-3 codes can be expanded on the web pages. The same URL is also
+# defined by the Oncology Base package and by the HL7 terminology package, so
+# the Publisher sees more than one candidate. This is expected.
+%There are multiple different potential matches for the url 'http://terminology.hl7.org/CodeSystem/icd-o-3'%
+
+# The copied list is a fragment that only carries the codes the series needs.
+# It keeps the content of the Oncology Base IG unchanged, which has no
+# definitions, and the Publisher applies HL7-owned-URL rules to it.
+%HL7 Defined CodeSystems should ensure that every concept has a definition%
+%HL7 Defined CodeSystems should ensure that every concept has a display%

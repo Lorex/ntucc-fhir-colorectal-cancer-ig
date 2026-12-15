@@ -1,0 +1,296 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "icd-o-3",
+  "url": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+  "version": "2000-tw",
+  "name": "ICDO3MorphologyFragment",
+  "title": "ICD-O-3 形態碼與名稱",
+  "status": "draft",
+  "experimental": false,
+  "date": "2026-12-15T08:57:28+00:00",
+  "publisher": "TW Oncology FHIR IG 工作小組",
+  "contact": [
+    {
+      "name": "TW Oncology FHIR IG 工作小組",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://ig.fhir.tw/"
+        }
+      ]
+    }
+  ],
+  "description": "國際疾病分類腫瘤學第三版（ICD-O-3）形態碼的部分清單，收錄癌症系列各實作指引目前用到的形態碼與英文名稱，用來辨識代碼，並檢查資料中的代碼名稱是否正確。這份清單不是完整的 ICD-O-3，也沒有部位碼，清單以外的形態碼一樣可以使用。每個代碼只附一個英文名稱，沒有定義、同義詞與階層。",
+  "copyright": "ICD-O-3 的著作權屬於世界衛生組織（World Health Organization）。這份清單的代碼與英文名稱取自 ICD-O-3，只收錄癌症系列實作指引用到的少數代碼，用途限於辨識代碼與驗證資料，不能取代 ICD-O-3 的代碼表。實作者請依世界衛生組織的授權條款取得與使用完整的代碼表。",
+  "caseSensitive": false,
+  "content": "fragment",
+  "concept": [
+    {
+      "code": "8010/3",
+      "display": "Carcinoma, NOS"
+    },
+    {
+      "code": "8012/3",
+      "display": "Large cell carcinoma, NOS"
+    },
+    {
+      "code": "8013/3",
+      "display": "Large cell neuroendocrine carcinoma"
+    },
+    {
+      "code": "8022/3",
+      "display": "Pleomorphic carcinoma"
+    },
+    {
+      "code": "8031/3",
+      "display": "Giant cell carcinoma"
+    },
+    {
+      "code": "8032/3",
+      "display": "Spindle cell carcinoma, NOS"
+    },
+    {
+      "code": "8033/3",
+      "display": "Pseudosarcomatous carcinoma"
+    },
+    {
+      "code": "8041/3",
+      "display": "Small cell carcinoma, NOS"
+    },
+    {
+      "code": "8045/3",
+      "display": "Combined small cell carcinoma"
+    },
+    {
+      "code": "8046/3",
+      "display": "Non-small cell carcinoma"
+    },
+    {
+      "code": "8070/3",
+      "display": "Squamous cell carcinoma, NOS"
+    },
+    {
+      "code": "8071/3",
+      "display": "Squamous cell carcinoma, keratinizing, NOS"
+    },
+    {
+      "code": "8072/3",
+      "display": "Squamous cell carcinoma, large cell, nonkeratinizing, NOS"
+    },
+    {
+      "code": "8073/3",
+      "display": "Squamous cell carcinoma, small cell, nonkeratinizing"
+    },
+    {
+      "code": "8074/3",
+      "display": "Squamous cell carcinoma, spindle cell"
+    },
+    {
+      "code": "8082/3",
+      "display": "Lymphoepithelial carcinoma"
+    },
+    {
+      "code": "8083/3",
+      "display": "Basaloid squamous cell carcinoma"
+    },
+    {
+      "code": "8140/3",
+      "display": "Adenocarcinoma, NOS"
+    },
+    {
+      "code": "8141/3",
+      "display": "Scirrhous adenocarcinoma"
+    },
+    {
+      "code": "8142/3",
+      "display": "Linitis plastica"
+    },
+    {
+      "code": "8143/3",
+      "display": "Superficial spreading adenocarcinoma"
+    },
+    {
+      "code": "8144/3",
+      "display": "Adenocarcinoma, intestinal type"
+    },
+    {
+      "code": "8145/3",
+      "display": "Carcinoma, diffuse type"
+    },
+    {
+      "code": "8147/3",
+      "display": "Basal cell adenocarcinoma"
+    },
+    {
+      "code": "8148/3"
+    },
+    {
+      "code": "8210/3",
+      "display": "Adenocarcinoma in adenomatous polyp"
+    },
+    {
+      "code": "8211/3",
+      "display": "Tubular adenocarcinoma"
+    },
+    {
+      "code": "8214/3",
+      "display": "Parietal cell carcinoma"
+    },
+    {
+      "code": "8230/3",
+      "display": "Solid carcinoma, NOS"
+    },
+    {
+      "code": "8240/3",
+      "display": "Carcinoid tumor, NOS"
+    },
+    {
+      "code": "8244/3",
+      "display": "Composite carcinoid"
+    },
+    {
+      "code": "8249/3",
+      "display": "Atypical carcinoid tumor"
+    },
+    {
+      "code": "8250/3",
+      "display": "Bronchiolo-alveolar adenocarcinoma, NOS"
+    },
+    {
+      "code": "8253/3",
+      "display": "Bronchiolo-alveolar carcinoma, mucinous"
+    },
+    {
+      "code": "8254/3",
+      "display": "Bronchiolo-alveolar carcinoma, mixed mucinous and non-mucinous"
+    },
+    {
+      "code": "8255/3",
+      "display": "Adenocarcinoma with mixed subtypes"
+    },
+    {
+      "code": "8256/3",
+      "display": "Minimally invasive adenocarcinoma, non-mucinous"
+    },
+    {
+      "code": "8257/3",
+      "display": "Minimally invasive adenocarcinoma, mucinous"
+    },
+    {
+      "code": "8260/3",
+      "display": "Papillary adenocarcinoma, NOS"
+    },
+    {
+      "code": "8263/3",
+      "display": "Adenocarcinoma in tubulovillous adenoma"
+    },
+    {
+      "code": "8265/3",
+      "display": "Micropapillary carcinoma, NOS"
+    },
+    {
+      "code": "8310/3",
+      "display": "Clear cell adenocarcinoma, NOS"
+    },
+    {
+      "code": "8323/3",
+      "display": "Mixed cell adenocarcinoma"
+    },
+    {
+      "code": "8333/3",
+      "display": "Fetal adenocarcinoma"
+    },
+    {
+      "code": "8480/3",
+      "display": "Mucinous adenocarcinoma"
+    },
+    {
+      "code": "8481/3",
+      "display": "Mucin-producing adenocarcinoma"
+    },
+    {
+      "code": "8490/3",
+      "display": "Signet ring cell carcinoma"
+    },
+    {
+      "code": "8500/3",
+      "display": "Infiltrating duct carcinoma, NOS"
+    },
+    {
+      "code": "8550/3",
+      "display": "Acinar cell carcinoma"
+    },
+    {
+      "code": "8551/3",
+      "display": "Acinar cell cystadenocarcinoma"
+    },
+    {
+      "code": "8560/3",
+      "display": "Adenosquamous carcinoma"
+    },
+    {
+      "code": "8576/3",
+      "display": "Hepatoid adenocarcinoma"
+    },
+    {
+      "code": "8936/3",
+      "display": "Gastrointestinal stromal sarcoma"
+    },
+    {
+      "code": "8980/3",
+      "display": "Carcinosarcoma, NOS"
+    },
+    {
+      "code": "9875/3",
+      "display": "Chronic myelogenous leukemia, BCR/ABL positive"
+    },
+    {
+      "code": "C18.0",
+      "display": "Cecum"
+    },
+    {
+      "code": "C18.1",
+      "display": "Appendix"
+    },
+    {
+      "code": "C18.2",
+      "display": "Ascending colon"
+    },
+    {
+      "code": "C18.3",
+      "display": "Hepatic flexure of colon"
+    },
+    {
+      "code": "C18.4",
+      "display": "Transverse colon"
+    },
+    {
+      "code": "C18.5",
+      "display": "Splenic flexure of colon"
+    },
+    {
+      "code": "C18.6",
+      "display": "Descending colon"
+    },
+    {
+      "code": "C18.7",
+      "display": "Sigmoid colon"
+    },
+    {
+      "code": "C18.8",
+      "display": "Overlapping lesion of colon"
+    },
+    {
+      "code": "C18.9",
+      "display": "Colon, NOS"
+    },
+    {
+      "code": "C19.9",
+      "display": "Rectosigmoid junction"
+    },
+    {
+      "code": "C20.9",
+      "display": "Rectum, NOS"
+    }
+  ]
+}
