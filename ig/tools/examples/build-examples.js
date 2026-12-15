@@ -22,6 +22,9 @@
 // 重跑本腳本，再跑 ig/tools/cql-test/run.sh。
 'use strict';
 
+const HOSPITAL_CODE = '0401020013';
+const HOSPITAL_NAME = '國立臺灣大學醫學院附設醫院癌醫中心分院';
+
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -234,9 +237,12 @@ function buildExample(spec) {
   patient.deceasedBoolean = builtPatient.deceasedBoolean;
   mergeExtensions(patient, builtPatient.extension || []);
 
-  // 2b. 申報醫院與摘錄者。醫事機構代碼沿用 TWCR_LF 範例的值，因為 profile 要求代碼必須在
-  //     TW Core 的醫事機構代碼值集內。名稱改成合成名稱，資料與該代碼所屬的醫院無關。
-  byProfile['lf-Organization-profile'].name = '合成範例醫院';
+  // 2b. 申報醫院與摘錄者。profile 要求醫事機構代碼必須在 TW Core 的醫事機構代碼值集內，
+  //     系列 IG 的範例一律使用同一個代碼。個案內容是合成資料，與該機構的實際病人無關。
+  for (const identifier of byProfile['lf-Organization-profile'].identifier || []) {
+    if (/organization-identifier-tw/.test(identifier.system || '')) identifier.value = HOSPITAL_CODE;
+  }
+  byProfile['lf-Organization-profile'].name = HOSPITAL_NAME;
   byProfile['lf-Practitioner-profile'].identifier = [{ system: 'https://example.org/fhir/sid/registrar-number', value: 'SYN-REG-001' }];
 
   // 3. 指標用到的欄位

@@ -452,7 +452,7 @@ function buildBundle(resources) {
 //   patient        { id, vitalStatus, lastContactOrDeath }
 //   hospitalCode   長表 1.1（所有個案共用）。個案可用 case.hospitalCode 另外指定
 //   cases          [{ id, fields, status, ssfCodeSystems, hospitalCode }]
-function buildPatientBundle({ patient, hospitalCode = '0601160016', cases }) {
+function buildPatientBundle({ patient, hospitalCode = '0401020013', cases }) {
   const organizations = new Map();
   const organizationFor = code => {
     if (!organizations.has(code)) {

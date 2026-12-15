@@ -452,7 +452,7 @@
               ]
             },
             "system": "https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/organization-identifier-tw",
-            "value": "0601160016"
+            "value": "0401020013"
           }
         ],
         "type": [
@@ -466,7 +466,7 @@
             ]
           }
         ],
-        "name": "合成範例醫院"
+        "name": "國立臺灣大學醫學院附設醫院癌醫中心分院"
       }
     },
     {

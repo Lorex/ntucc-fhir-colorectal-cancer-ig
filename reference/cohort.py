@@ -4,7 +4,7 @@ Input is a list of flat registry records, one per tumour (one primary cancer
 registered by one hospital):
 
     {"patient_id": "A123456789",      # 1.4 身分證統一編號
-     "hospital_id": "0401180014",     # 1.1 申報醫院代碼
+     "hospital_id": "0401020013",     # 1.1 申報醫院代碼
      "tumour_id": "T1",               # unique per record
      "fields": {"2.5": "20240315", "2.6": "C187", ...}}   # raw long-form strings
 
