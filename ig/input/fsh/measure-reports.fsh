@@ -10,7 +10,7 @@ Description: "以本 IG 116 個合成個案（量測期間 2025-01-01～2025-12-
 * language = #zh-TW
 * status = #complete
 * type = #summary
-* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-01|0.2.0-preview.2"
+* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-01|0.2.0-preview.3"
 * date = "2026-12-15"
 * period.start = "2025-01-01"
 * period.end = "2025-12-31"
@@ -33,7 +33,7 @@ Description: "以本 IG 116 個合成個案（量測期間 2025-01-01～2025-12-
 * language = #zh-TW
 * status = #complete
 * type = #summary
-* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-02|0.2.0-preview.2"
+* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-02|0.2.0-preview.3"
 * date = "2026-12-15"
 * period.start = "2025-01-01"
 * period.end = "2025-12-31"
@@ -56,7 +56,7 @@ Description: "以本 IG 116 個合成個案（量測期間 2025-01-01～2025-12-
 * language = #zh-TW
 * status = #complete
 * type = #summary
-* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-03|0.2.0-preview.2"
+* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-03|0.2.0-preview.3"
 * date = "2026-12-15"
 * period.start = "2025-01-01"
 * period.end = "2025-12-31"

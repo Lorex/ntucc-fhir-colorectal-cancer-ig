@@ -13,7 +13,7 @@ Profile: CRCMalignantPolypCondition
 Parent: $LFPrimaryCancer
 Id: crc-malignant-polyp-condition
 Title: "惡性息肉（T1）原發腫瘤"
-Description: "切除的息肉中出現 T1 腺癌（Tis 不算）的原發腫瘤。它就是癌登個案的原發腫瘤（繼承 TWCR_LF 的 lf-PrimaryCancer-profile，原發部位、組織型態與側性的寫法都沿用上游），另外以 code 的 malignantPolyp coding 標示為惡性息肉，並以 evidence 連到確立診斷的病理報告。實例的 meta.profile 要同時列出 lf-PrimaryCancer-profile 與本 Profile，TWCR_LF 的共用 CQL 函式庫才會把它認作個案的原發腫瘤。"
+Description: "切除的息肉中出現 T1 腺癌（Tis 不算）的原發腫瘤。它就是癌登個案的原發腫瘤（繼承癌登長表 IG 的 lf-PrimaryCancer-profile，原發部位、組織型態與側性的寫法都沿用上游），另外以 code 的 malignantPolyp coding 標示為惡性息肉，並以 evidence 連到確立診斷的病理報告。實例的 meta.profile 要同時列出 lf-PrimaryCancer-profile 與本 Profile，癌登長表 IG 的 的共用 CQL 函式庫才會把它認作個案的原發腫瘤。"
 * ^status = #draft
 * ^experimental = false
 * ^language = #zh-TW

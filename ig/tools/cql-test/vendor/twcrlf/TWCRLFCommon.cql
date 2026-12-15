@@ -14,7 +14,7 @@ Composition.subject 的 Patient 取得）。欄位資源以 meta.profile 辨識�
 
 原始值的判讀規則見 IG 的 CQL 專章（cql.html）。
 */
-library TWCRLFCommon version '0.6.0'
+library TWCRLFCommon version '0.7.0'
 
 using FHIR version '4.0.1'
 

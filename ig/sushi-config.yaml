@@ -1,11 +1,11 @@
 id: io.github.healthymind-tech.ntucc-colorectal-cancer
 canonical: https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig
 name: ColorectalCancerCoreIndicatorsImplementationGuide
-title: 大腸癌診療核心測量指標 FHIR 實作指引－草稿
-description: 非官方大腸癌 FHIR 草稿。以 FHIR Measure 與 CQL 表達衛生福利部國民健康署「115 年癌症診療核心測量指標」大腸癌 3 項指標（含 115/06/18 修訂對照表及診療指標說明）。本指引繼承臺灣癌症登記長表實作指引（TWCR_LF），癌症登記資料直接使用它的 Profiles 與共用 CQL 函式庫，本指引只定義指標 1（醫院自行申報）另外需要的臨床事實與第五點外院資料宣告。本 IG 非衛生福利部、國民健康署、國家衛生研究院或 HL7 International 出版品，指標的正式定義以國民健康署公告為準。
+title: 臺灣大腸癌診療核心測量指標實作指引 (TW Colorectal Cancer QI IG)
+description: 以 FHIR Measure 與 CQL 表達國民健康署「115 年癌症診療核心測量指標」大腸癌診療的三項指標（含 115/06/18 修訂的附件），並納入臨床醫師提供的院內判讀規則。癌症登記資料直接使用臺灣癌症登記長表實作指引（癌登長表 IG）的 Profiles 與共用臨床規則，本指引只定義指標 1（醫院自行申報）另外需要的臨床事實與收錄資料說明第五點的外院資料宣告。本指引是草稿，不是衛生福利部、國民健康署、中央健康保險署、國家衛生研究院、HL7 International 或 HL7 Taiwan 的官方出版物，指標的正式定義以國民健康署公告為準。
 status: draft
 experimental: false
-version: 0.2.0-preview.2
+version: 0.2.0-preview.3
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: ci-build
@@ -14,7 +14,7 @@ license: CC-BY-4.0
 jurisdiction: urn:iso:std:iso:3166#TW
 copyright: >-
   本 IG 之原創內容依 CC BY 4.0 授權。所引用之國民健康署「癌症診療核心測量指標」、
-  癌症登記長表摘錄手冊、HL7 FHIR、TW Core IG、臺灣腫瘤基礎實作指引（TW Oncology Base IG）、TWCR_LF 等第三方著作，其權利仍屬各該權利人所有。
+  癌症登記長表摘錄手冊、HL7 FHIR、TW Core IG、臺灣腫瘤基礎實作指引（TW Oncology Base IG）、臺灣癌症登記長表實作指引（TWCR LF IG）等第三方著作，其權利仍屬各該權利人所有。
   本 IG 未經上述任何機構認可或背書。
 
 publisher:
@@ -27,14 +27,14 @@ contact:
       - system: url
         value: https://github.com/healthymind-tech/ntucc-fhir-colorectal-cancer-ig/issues
 
-# 繼承樹：TW Core 0.3.2 → 腫瘤基礎 IG → TWCR_LF → 本指引
+# 繼承樹：TW Core 0.3.2 → 腫瘤基礎 IG → 癌登長表 IG → 本指引
 dependencies:
   tw.gov.mohw.twcore: 0.3.2
   # 取 HL7 CI Build。本機要用尚未推送的上游驗證時，可暫時改成 dev（上游本機建置產生的快取），commit 前改回來。
   tw.fhir.oncology.base: current
   # 癌症登記長表的 Profiles 與共用 CQL library（TWCRLFCommon、TWCancerQICommon）。
-  # 取 HL7 CI Build。本機要用尚未推送的 TWCR_LF 驗證時，可暫時改成 dev
-  # （由 TWCR_LF 本機建置產生的快取），commit 前改回來。
+  # 取 HL7 CI Build。本機要用尚未推送的 癌登長表 IG 驗證時，可暫時改成 dev
+  # （由 癌登長表 IG 本機建置產生的快取），commit 前改回來。
   fhir.twcrlf:
     id: fhir_twcrlf
     uri: https://ig.fhir.tw/twcrlf/ImplementationGuide/fhir.twcrlf
@@ -47,27 +47,27 @@ dependencies:
 resources:
   Bundle/crc-case-colon-iii-15-nodes:
     name: 合成大腸癌個案 A，結腸癌病理 IIIB 期、檢查 15 顆淋巴結
-    description: 完全合成的癌登長表個案（TWCR_LF 文件 Bundle）。乙狀結腸腺癌，做了部分結腸切除，病理期別 IIIB，區域淋巴結檢查 15 顆，落在指標 2 的分母與分子。
+    description: 完全合成的癌登長表個案（癌登長表 IG 的文件 Bundle）。乙狀結腸腺癌，做了部分結腸切除，病理期別 IIIB，區域淋巴結檢查 15 顆，落在指標 2 的分母與分子。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile
   Bundle/crc-case-colon-ii-8-nodes:
     name: 合成大腸癌個案 B，結腸癌病理 IIA 期、檢查 8 顆淋巴結
-    description: 完全合成的癌登長表個案（TWCR_LF 文件 Bundle）。升結腸腺癌，做了右半結腸切除，病理期別 IIA，區域淋巴結只檢查 8 顆，落在指標 2 的分母但不在分子。
+    description: 完全合成的癌登長表個案（癌登長表 IG 的文件 Bundle）。升結腸腺癌，做了右半結腸切除，病理期別 IIA，區域淋巴結只檢查 8 顆，落在指標 2 的分母但不在分子。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile
   Bundle/crc-case-rectum-ii-28-days:
     name: 合成大腸癌個案 C，直腸癌臨床 IIA 期、第 28 天開始治療
-    description: 完全合成的癌登長表個案（TWCR_LF 文件 Bundle）。直腸腺癌，臨床期別 IIA，首次顯微鏡檢證實後第 28 天開始首次療程，落在指標 3 的分母與分子。
+    description: 完全合成的癌登長表個案（癌登長表 IG 的文件 Bundle）。直腸腺癌，臨床期別 IIA，首次顯微鏡檢證實後第 28 天開始首次療程，落在指標 3 的分母與分子。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile
   Bundle/crc-case-rectum-iii-60-days:
     name: 合成大腸癌個案 D，直腸癌臨床 IIIB 期、第 60 天開始治療
-    description: 完全合成的癌登長表個案（TWCR_LF 文件 Bundle）。直腸腺癌，臨床期別 IIIB，首次顯微鏡檢證實後第 60 天才開始首次療程，落在指標 3 的分母但不在分子。
+    description: 完全合成的癌登長表個案（癌登長表 IG 的文件 Bundle）。直腸腺癌，臨床期別 IIIB，首次顯微鏡檢證實後第 60 天才開始首次療程，落在指標 3 的分母但不在分子。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile
   Bundle/crc-case-polyp-t1:
     name: 合成大腸癌個案 E，乙狀結腸惡性息肉（T1）
-    description: 完全合成的癌登長表個案（TWCR_LF 文件 Bundle）。乙狀結腸惡性息肉，大腸鏡息肉切除後切緣有殘存癌細胞。符合共通收錄規則，手術方式不在指標 2 的範圍。指標 1 需要的臨床事實另以獨立範例提供。
+    description: 完全合成的癌登長表個案（癌登長表 IG 的文件 Bundle）。乙狀結腸惡性息肉，大腸鏡息肉切除後切緣有殘存癌細胞。符合共通收錄規則，手術方式不在指標 2 的範圍。指標 1 需要的臨床事實另以獨立範例提供。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile
   Bundle/crc-case-class-3:
     name: 合成大腸癌個案 F，個案分類 3
-    description: 完全合成的癌登長表個案（TWCR_LF 文件 Bundle）。他院診斷與治療後才到申報醫院就診的個案，個案分類為 3，不符合共通收錄規則，不收錄。
+    description: 完全合成的癌登長表個案（癌登長表 IG 的文件 Bundle）。他院診斷與治療後才到申報醫院就診的個案，個案分類為 3，不符合共通收錄規則，不收錄。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Bundle-profile
   Patient/crc-patient-polyp:
     name: 合成病人，惡性息肉個案
@@ -79,11 +79,11 @@ resources:
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Patient-profile
   Organization/crc-organization-synthetic:
     name: 合成申報醫院
-    description: 完全合成範例。合成個案的申報醫院，名稱為合成名稱。
+    description: 完全合成範例。合成個案的申報醫院，只用來提供申報醫院代碼。
     exampleCanonical: https://ig.fhir.tw/twcrlf/StructureDefinition/lf-Organization-profile
   Condition/crc-malignant-polyp:
     name: 合成惡性息肉（T1）原發腫瘤
-    description: 完全合成範例。個案 E 的原發腫瘤，同時宣告 TWCR_LF 的 lf-PrimaryCancer-profile 與本指引的 crc-malignant-polyp-condition，標示為惡性息肉並以 evidence 連到病理報告。
+    description: 完全合成範例。個案 E 的原發腫瘤，同時宣告癌登長表 IG 的 lf-PrimaryCancer-profile 與本指引的 crc-malignant-polyp-condition，標示為惡性息肉並以 evidence 連到病理報告。
     exampleCanonical: https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/StructureDefinition/crc-malignant-polyp-condition
 
 pages:
@@ -100,13 +100,13 @@ pages:
   guidance-case-assembly.md:
     title: 個案組成與收錄規則
   guidance-ambiguities.md:
-    title: 已知歧義與待確認事項
+    title: 待確認事項
   guidance-terminology.md:
     title: 術語對應與審核
   guidance-biomarkers.md:
-    title: 生物標記判讀規則
+    title: 生物標記判讀
   guidance-mdt.md:
-    title: 多專科團隊會議
+    title: 多專科團隊討論
   guidance-sources.md:
     title: 規格來源與追溯
   cql.md:
@@ -142,10 +142,10 @@ menu:
     架構與範圍: guidance-architecture.html
     指標定義與原文對照: guidance-indicators.html
     個案組成與收錄規則: guidance-case-assembly.html
-    已知歧義與待確認事項: guidance-ambiguities.html
+    待確認事項: guidance-ambiguities.html
     術語對應與審核: guidance-terminology.html
-    生物標記判讀規則: guidance-biomarkers.html
-    多專科團隊會議: guidance-mdt.html
+    生物標記判讀: guidance-biomarkers.html
+    多專科團隊討論: guidance-mdt.html
     規格來源與追溯: guidance-sources.html
   規範文件:
     能力聲明: capabilitystatements.html

@@ -1,5 +1,7 @@
 {% include disclaimer.md %}
 
+本頁說明實作本指引時有關資料存取授權與安全的要求，供建置與維運系統的資訊人員閱讀。
+
 實作者**建議應該（SHOULD）**了解與 FHIR 交易相關的[安全考量](http://hl7.org/fhir/R4/security.html)，特別是與以下相關：
 
 - [通訊（Communication）](http://hl7.org/fhir/R4/security.html#http)

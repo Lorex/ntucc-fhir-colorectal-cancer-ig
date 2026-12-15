@@ -1,6 +1,6 @@
 {% include disclaimer.md %}
 
-本頁列出本 IG 相依的實作指引、跨版本分析、全域 Profiles 與智慧財產權聲明。
+本頁列出本指引相依的實作指引與智慧財產權聲明。建置指標計算服務的資訊人員可以在這裡確認要一併載入哪些套件與版本。
 
 ## 相依性
 
@@ -8,17 +8,17 @@
 
 | 套件 | 用途 |
 |------|------|
-| `tw.gov.mohw.twcore` | [臺灣核心實作指引](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/)，整個系列的基礎 |
-| `tw.fhir.oncology.base` | [臺灣腫瘤基礎實作指引](https://ig.fhir.tw/oncology-base/)，癌症相關處置、腫瘤標記、基因變異、多專科團隊討論紀錄等共用 Profiles，以及共用 CQL 函式庫 `TWOncoCommon` |
-| `fhir.twcrlf` | [臺灣癌症登記長表實作指引](https://ig.fhir.tw/twcrlf/)，癌症登記欄位的 Profiles 與兩個共用 CQL 函式庫 |
+| `tw.gov.mohw.twcore` | [臺灣核心實作指引（TW Core IG）](https://twcore.mohw.gov.tw/ig/twcore/0.3.2/index.html)，整個系列的基礎 |
+| `tw.fhir.oncology.base` | [臺灣腫瘤基礎實作指引（腫瘤基礎 IG）](https://ig.fhir.tw/oncology-base/)，癌症相關處置、腫瘤標記、基因變異、多專科團隊討論紀錄等共用 Profiles，以及共用的臨床規則函式庫 `TWOncoCommon` |
+| `fhir.twcrlf` | [臺灣癌症登記長表實作指引（癌登長表 IG）](https://ig.fhir.tw/twcrlf/)，癌症登記欄位的 Profiles 與兩個共用的臨床規則函式庫 |
 | `hl7.fhir.uv.cql` | Using CQL with FHIR，Library 的 Profile 與 FHIRHelpers |
 | `hl7.fhir.uv.crmi` | Canonical Resource Management Infrastructure，Library 的 Profiles |
-| `hl7.fhir.uv.cqm` | Quality Measure，Measure 的 Profiles 與 population basis Extension |
+| `hl7.fhir.uv.cqm` | Quality Measure，Measure 的 Profiles 與宣告計數單位的 Extension |
 {: .grid .rwd-table}
 
-上游兩個臺灣實作指引目前只有 CI Build，本指引相依它們的最新建置。上游發布正式版本後，本指引會改為相依固定版本。TW Core IG 已由前一版相依的版本改為系列共用的版本。各套件的實際版本見下方由 IG Publisher 產生的相依清單。
+腫瘤基礎 IG 與癌登長表 IG 目前都是草稿，本指引相依它們最新的內容。兩者發布正式版本後，本指引會改為相依固定的版本。各套件實際使用的版本見下方的相依清單。
 
-IG Publisher 解析出的完整相依清單：
+完整的相依清單：
 
 {% include dependency-table.xhtml %}
 
@@ -36,6 +36,6 @@ IG Publisher 解析出的完整相依清單：
 
 ## 智慧財產權聲明
 
-本指引的原創內容依 CC BY 4.0 授權。所引用的國民健康署「癌症診療核心測量指標」、癌症登記長表摘錄手冊、HL7 FHIR、TW Core IG 等第三方著作，權利仍屬各該權利人所有。本指引未經上述任何機構認可或背書。
+本指引的原創內容依 CC BY 4.0 授權。所引用的國民健康署「癌症診療核心測量指標」、癌症登記長表摘錄手冊、HL7 FHIR、TW Core IG、腫瘤基礎 IG、癌登長表 IG 等第三方著作，權利仍屬各該權利人所有。本指引未經上述任何機構認可或背書。
 
 {% include ip-statements.xhtml %}

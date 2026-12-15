@@ -7,15 +7,15 @@ ColorectalCancerSupplementaryRules：大腸癌的補充判讀規則。
 
 判讀邏輯全部在腫瘤基礎 IG 的共用函式庫 TWOncoCommon，本函式庫只決定取用範圍
 （病人所有已完成的檢驗結果與多專科團隊討論紀錄）與大腸癌的團隊別代碼。各規則的依據、
-資料的表示法與待確認事項見 IG 的「生物標記判讀規則」與「多專科團隊會議」兩頁。
+資料的表示法與待確認事項見 IG 的「生物標記判讀」與「多專科團隊討論」兩頁。
 
 回傳 null 表示資料不足以判讀，不代表陰性。
 
 範圍的限制：判讀以病人為單位，沒有限定到某一個原發腫瘤。同一病人有兩個原發腫瘤而且
-各自做過檢驗時，需要改用 Onco."About Condition" 限定腫瘤，見已知歧義與待確認事項。
+各自做過檢驗時，需要改用 Onco."About Condition" 限定腫瘤，見待確認事項。
 */
 
-library ColorectalCancerSupplementaryRules version '0.2.0-preview.2'
+library ColorectalCancerSupplementaryRules version '0.2.0-preview.3'
 
 using FHIR version '4.0.1'
 

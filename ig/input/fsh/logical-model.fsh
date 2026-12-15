@@ -4,7 +4,7 @@
 Logical: CRCIndicatorDataModel
 Id: CRCIndicatorDataModel
 Title: "大腸癌指標計算資料項目邏輯模型"
-Description: "計算大腸癌診療核心測量指標所需的資料項目，一筆資料代表一個癌症登記長表個案。癌登欄位對應到臺灣癌症登記長表實作指引（TWCR_LF）的 Profiles，指標 1 的臨床事實與第五點外院資料宣告對應到本指引的 Profiles，見 Mappings 頁籤。"
+Description: "計算大腸癌診療核心測量指標所需的資料項目，一筆資料代表一個癌症登記長表個案。癌登欄位對應到臺灣癌症登記長表實作指引（癌登長表 IG）的 Profiles，指標 1 的臨床事實與第五點外院資料宣告對應到本指引的 Profiles，見 Mappings 頁籤。"
 * ^status = #draft
 * ^experimental = false
 * ^language = #zh-TW
@@ -59,8 +59,8 @@ Mapping: CRCIndicatorDataModelToProfiles
 Id: profiles
 Source: CRCIndicatorDataModel
 Target: "https://ig.fhir.tw/twcrlf"
-Title: "對應至 TWCR_LF 與本指引的 Profiles"
-Description: "邏輯模型的資料項目對應到哪個 Profile 的哪個路徑。lf- 開頭的是臺灣癌症登記長表實作指引（TWCR_LF）的 Profiles，本指引繼承該指引並直接使用，crc- 開頭的是本指引定義的 Profiles。"
+Title: "對應至癌登長表 IG 與本指引的 Profiles"
+Description: "邏輯模型的資料項目對應到哪個 Profile 的哪個路徑。lf- 開頭的是臺灣癌症登記長表實作指引（癌登長表 IG）的 Profiles，本指引繼承該指引並直接使用，crc- 開頭的是本指引定義的 Profiles。"
 * registryCase -> "lf-Composition-profile"
 * registryCase.status -> "lf-Composition-profile.status"
 * registryCase.reportingHospital -> "lf-Organization-profile.identifier，由 lf-Composition-profile.author 參照"

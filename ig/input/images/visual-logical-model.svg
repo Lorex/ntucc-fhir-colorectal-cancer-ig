@@ -7,7 +7,7 @@
   <rect x="0" y="0" width="1100" height="1130" fill="#ffffff"/>
   <text x="550" y="30" font-size="16" text-anchor="middle" fill="#1f2d3d" font-weight="bold">大腸癌指標計算資料項目邏輯模型與 Profiles 對照</text>
   <text x="220" y="62" font-size="14" text-anchor="middle" fill="#005a7a" font-weight="bold">邏輯模型 CRCIndicatorDataModel</text>
-  <text x="815" y="62" font-size="14" text-anchor="middle" fill="#005a7a" font-weight="bold">TWCR_LF 與本指引的 Profiles</text>
+  <text x="815" y="62" font-size="14" text-anchor="middle" fill="#005a7a" font-weight="bold">癌登長表 IG 與本指引的 Profiles</text>
   <rect x="30" y="84" width="380" height="94" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
   <rect x="30" y="84" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
   <text x="42" y="104" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">癌症登記個案</text>
@@ -94,7 +94,7 @@
   <line x1="414" y1="811" x2="526" y2="811" stroke="#44566c" stroke-width="1.3" marker-end="url(#arr)"/>
   <rect x="30" y="848" width="380" height="172" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
   <rect x="30" y="848" width="380" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
-  <text x="42" y="868" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">指標 1 臨床事實（醫院自行申報）</text>
+  <text x="42" y="868" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">指標 1 需要的資料（醫院自行申報）</text>
   <rect x="530" y="848" width="540" height="172" rx="6" fill="#f7fafc" stroke="#005a7a" stroke-width="1.2"/>
   <rect x="530" y="848" width="540" height="30" rx="6" fill="#005a7a" stroke="#005a7a" stroke-width="1.2"/>
   <text x="542" y="868" font-size="13" text-anchor="start" fill="#ffffff" font-weight="bold">本指引的 Profiles</text>

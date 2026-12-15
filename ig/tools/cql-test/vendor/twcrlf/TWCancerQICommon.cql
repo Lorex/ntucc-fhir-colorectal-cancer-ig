@@ -24,7 +24,7 @@ TWCancerQICommon：國健署「115 年癌症診療核心測量指標」壹、收
 資料一律經由 TWCRLFCommon."Field" 讀取。同一病人的判定由 Patient context 代表，同一人
 分散在多個 Patient 資源時必須先完成身分整合。
 */
-library TWCancerQICommon version '0.6.0'
+library TWCancerQICommon version '0.7.0'
 
 using FHIR version '4.0.1'
 

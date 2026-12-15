@@ -1,12 +1,12 @@
 {% include disclaimer.md %}
 
-本頁說明大腸癌常用生物標記的判讀規則與 FHIR 表示方式。這些規則來自臨床醫師提供的院內品質指標與判讀規則，**不是**國民健康署「癌症診療核心測量指標」的內容，也不屬於本指引三個 Measure 的任何群體。
+本頁說明大腸癌常用生物標記的判讀規則與資料的表示方式，包含錯配修復（MMR）、RAS、BRAF、第二型人類表皮生長因子受體（HER2）與程式性細胞死亡配體 1（PD-L1）。臨床醫師可以用本頁核對判讀規則，資訊人員可以用本頁了解檢驗結果要怎麼提供。這些規則來自臨床醫師提供的院內品質指標與判讀規則，**不是**國民健康署「癌症診療核心測量指標」的內容，也不屬於本指引三項指標的任何群體。
 
-規則寫在 CQL 函式庫 [ColorectalCancerSupplementaryRules](Library-ColorectalCancerSupplementaryRules.html)，判讀邏輯由臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的共用函式庫 `TWOncoCommon` 提供，本指引的函式庫只決定取用範圍。函式庫的說明與測試見[臨床規則](cql.html#supplementary)。
+規則寫在臨床規則函式庫 [ColorectalCancerSupplementaryRules](Library-ColorectalCancerSupplementaryRules.html)，判讀規則由臺灣腫瘤基礎實作指引（腫瘤基礎 IG）的共用函式庫 `TWOncoCommon` 提供，本指引的函式庫只決定取用範圍。函式庫的說明與測試見[臨床規則](cql.html#supplementary)。
 
 ## 總覽
 
-| 生物標記 | CQL 定義 | 回傳值 | 表示用的腫瘤基礎 IG Profile 與代碼 |
+| 生物標記 | 臨床規則的定義 | 回傳值 | 資料的表示方式（腫瘤基礎 IG 的 Profile 與代碼） |
 |----------|----------|--------|-------------------------------------------|
 | MMR | `MMR Status` | `dMMR`、`pMMR`、null | [腫瘤標記 Observation](https://ig.fhir.tw/oncology-base/StructureDefinition-Observation-tumor-marker-twonco.html)，四個蛋白各一筆 |
 | RAS | `RAS Status` | `mutated`、`wild-type`、null | [基因變異 Observation](https://ig.fhir.tw/oncology-base/StructureDefinition-Observation-genomic-variant-twonco.html)，KRAS 與 NRAS 各一筆 |
@@ -17,11 +17,11 @@
 
 共通的規則：
 
-- 只取病人**已完成**的檢驗結果。初步報告、已取消與登錄錯誤的 Observation 不算。
+- 只取病人**已完成**的檢驗結果。初步報告、已取消與登錄錯誤的結果不算。
 - 回傳 null 表示資料不足以判讀，**不代表陰性**，也不代表沒有做檢驗。
 - 判讀以**病人**為單位，沒有限定到某一個原發腫瘤，見[範圍的限制](#per-patient)。
 
-## MMR（錯配修復蛋白） {#mmr}
+## MMR（錯配修復） {#mmr}
 
 以免疫組織化學染色（IHC）檢測四個錯配修復蛋白：
 
@@ -44,7 +44,7 @@
 | null | 四個蛋白都沒有結果 |
 {: .grid .rwd-table}
 
-四個蛋白沒有全部檢測、且已檢測的都沒有缺失時，目前回傳 `pMMR`，這一點待確認，見[已知歧義與待確認事項](guidance-ambiguities.html#physician-questions) Q15。
+四個蛋白沒有全部檢測、且已檢測的都沒有缺失時，目前回傳 `pMMR`，這一點待確認，見[待確認事項](guidance-ambiguities.html#physician-questions) Q15。
 
 ## RAS {#ras}
 
@@ -61,7 +61,7 @@
 
 表示方式：腫瘤基礎 IG 的基因變異 Observation，一個基因一筆。
 
-| 項目 | FHIR 元素 | 內容 |
+| 項目 | 資料位置 | 內容 |
 |------|-----------|------|
 | 檢驗項目 | `Observation.code` | LOINC 69548-6（Genetic variant assessment） |
 | 基因 | `Observation.component`，代碼為 LOINC 48018-6（Gene studied） | HGNC 代碼，例如 KRAS 為 `HGNC:6407` |
@@ -101,11 +101,11 @@
 
 - `PD-L1 CPS` 取綜合陽性分數（Combined Positive Score，CPS）有數值的最新一筆，回傳 Quantity，保留 comparator。`PD-L1 CPS Value` 是它的數值部分。報告為「小於 1」這類結果時，要一併看 `PD-L1 CPS` 的 comparator。
 - 只取值，不判讀。本指引不設判定門檻，也不記錄抗體株，待確認（Q10）。
-- 表示方式：`Observation.code` 為腫瘤基礎 IG `oncology-biomarker-code` 代碼系統的 `PDL1-CPS`，數值放在 `valueQuantity`。CPS 沒有合適的國際標準代碼，所以使用上游的自訂代碼。
+- 表示方式：`Observation.code` 為腫瘤基礎 IG `oncology-biomarker-code` 代碼系統的 `PDL1-CPS`，數值放在 `valueQuantity`。CPS 沒有合適的國際標準代碼，所以使用腫瘤基礎 IG 的自訂代碼。
 
 ## 範圍的限制 {#per-patient}
 
-判讀以病人為單位：函式庫取病人所有已完成的檢驗結果，**沒有限定到某一個原發腫瘤**。同一位病人有兩個原發腫瘤而且各自做過檢驗時，兩個腫瘤的結果會混在一起判讀。需要區分時，要改用 `TWOncoCommon` 的 `About Condition` 函式，以 `Observation.focus` 限定腫瘤。這個限制也列在[已知歧義與待確認事項](guidance-ambiguities.html#per-patient)。
+判讀以病人為單位：函式庫取病人所有已完成的檢驗結果，**沒有限定到某一個原發腫瘤**。同一位病人有兩個原發腫瘤而且各自做過檢驗時，兩個腫瘤的結果會混在一起判讀。需要區分時，要改用 `TWOncoCommon` 的 `About Condition` 函式，以 `Observation.focus` 限定腫瘤。這個限制也列在[待確認事項](guidance-ambiguities.html#per-patient)。
 
 ## 範例
 
@@ -122,4 +122,4 @@
 
 ## 與核心指標的關係
 
-這些規則不影響指標 1、2、3 的計算，也沒有對應的 Measure。它們與國民健康署核心指標分開管理：核心指標的定義以國民健康署公告為準，本頁的規則是院內品質管理的補充，各定義可供院內統計使用。
+這些規則不影響指標 1、2、3 的計算，也沒有對應的指標定義（Measure）。它們與國民健康署核心指標分開管理：核心指標的定義以國民健康署公告為準，本頁的規則是院內品質管理的補充，各定義可供院內統計使用。

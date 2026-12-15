@@ -21,7 +21,7 @@ population basis 是 Composition。癌登長表欄位一律經由 TWCR_LF 的共
 Condition.evidence.detail、治癒性切除以 Procedure.reasonReference。
 */
 
-library ColorectalCancerCoreIndicators version '0.2.0-preview.2'
+library ColorectalCancerCoreIndicators version '0.2.0-preview.3'
 
 using FHIR version '4.0.1'
 
@@ -222,7 +222,7 @@ define "Denominator 1 Exclusion":
 // 指標 1 的輔助函式：從癌登長表欄位找出「可能」符合分母的個案。
 // 原文的癌登資料選用欄位寫「醫院自行申報」，並註明癌登資料只能提供條件 B、D，
 // 所以這幾個函式不屬於任何 Measure 群體，只協助醫院對帳與補登臨床事實。
-// 對應關係取自臨床醫師提供的院內品質指標與判讀規則，代碼的解讀見「已知歧義與待確認事項」頁。
+// 對應關係取自臨床醫師提供的院內品質指標與判讀規則，代碼的解讀見「待確認事項」頁。
 // --------------------------------------------------------------------------
 
 // 病理 T 3.10 以 1 開頭（T1、T1a 等）。Tis 不算。

@@ -32,14 +32,14 @@ Usage: #definition
 Title: "大腸癌診療核心測量指標伺服器能力聲明"
 * id = "crc-qi-server"
 * url = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/CapabilityStatement/crc-qi-server"
-* version = "0.2.0-preview.2"
+* version = "0.2.0-preview.3"
 * name = "CRCQIMeasureServerCapabilityStatement"
 * title = "大腸癌診療核心測量指標伺服器能力聲明"
 * language = #zh-TW
 * status = #draft
 * experimental = false
 * date = "2026-12-15"
-* description = "計算大腸癌診療核心測量指標的 FHIR 伺服器應具備的能力：提供本指引的 Measure 與 Library，支援 Measure 的 $evaluate-measure 操作，並能讀取與查詢計算所需、符合 TWCR_LF Profiles 的癌症登記長表資料，以及符合本指引 Profiles 的指標 1 臨床事實與第五點外院資料宣告。"
+* description = "計算大腸癌診療核心測量指標的 FHIR 伺服器應具備的能力：提供本指引的 Measure 與 Library，支援 Measure 的 $evaluate-measure 操作，並能讀取與查詢計算所需、符合癌登長表 IG Profiles 的癌症登記長表資料，以及符合本指引 Profiles 的指標 1 臨床事實與第五點外院資料宣告。"
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[0] = #json
