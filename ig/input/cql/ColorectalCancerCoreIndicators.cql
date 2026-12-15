@@ -21,7 +21,7 @@ population basis 是 Composition。癌登長表欄位一律經由 TWCR_LF 的共
 Condition.evidence.detail、治癒性切除以 Procedure.reasonReference。
 */
 
-library ColorectalCancerCoreIndicators version '0.2.0-preview.3'
+library ColorectalCancerCoreIndicators version '0.2.0-preview.4'
 
 using FHIR version '4.0.1'
 
@@ -257,8 +257,12 @@ define function "Is Colon Excluding Appendix"(C FHIR.Composition) returns Boolea
   Coalesce(StartsWith("Primary Site"(C), 'C18') and "Primary Site"(C) != 'C181', false)
 
 // D2-SURG、X2-POLYP
+// 指標文件的手術方式條件以兩碼撰寫。摘錄手冊民國 114 年版改為三碼之後，三碼代碼先由癌登長表 IG
+// 的共用函式依原發部位轉成兩碼再比對（對應表見癌登長表 IG 的 ConceptMap
+// lf-SurProcOfPriSite-3to2-conceptmap）。兩碼申報的個案結果不變。這份對應是本系列比對摘錄手冊
+// 兩版附錄 B 整理的，尚未經主管機關確認，見「待確認事項」A-27。
 define function "Has Resection Surgery 30 To 90"(C FHIR.Composition) returns Boolean:
-  Coalesce(LF."Registry Integer"(LF."Field"(C, '4.1.4')) between 30 and 90, false)
+  LF."Surgery Code Between"(C, '4.1.4', 30, 90)
 
 // 期別組合以阿拉伯數字開頭（1A、2B、3C、4）。0、0A（原位癌）、888、999 不是 1 到 3 開頭。
 define function "Stage Leading Digit"(Raw String) returns String:

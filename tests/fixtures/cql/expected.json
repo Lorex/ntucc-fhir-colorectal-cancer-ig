@@ -365,6 +365,137 @@
   "Numerator 3": [],
   "Outside Data Excluded 3": []
  },
+ "qi02-surgery-3d-300": {
+  "Initial Population": [
+   "qi02-surgery-3d-300-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [
+   "qi02-surgery-3d-300-tumour"
+  ],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [
+   "qi02-surgery-3d-300-tumour"
+  ],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
+ "qi02-surgery-3d-401": {
+  "Initial Population": [
+   "qi02-surgery-3d-401-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [
+   "qi02-surgery-3d-401-tumour"
+  ],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [
+   "qi02-surgery-3d-401-tumour"
+  ],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
+ "qi02-surgery-3d-330": {
+  "Initial Population": [
+   "qi02-surgery-3d-330-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [
+   "qi02-surgery-3d-330-tumour"
+  ],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [
+   "qi02-surgery-3d-330-tumour"
+  ],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
+ "qi02-surgery-3d-270": {
+  "Initial Population": [
+   "qi02-surgery-3d-270-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
+ "qi02-surgery-3d-2E0": {
+  "Initial Population": [
+   "qi02-surgery-3d-2E0-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
+ "qi02-surgery-3d-990": {
+  "Initial Population": [
+   "qi02-surgery-3d-990-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
+ "qi02-surgery-3d-unlisted": {
+  "Initial Population": [
+   "qi02-surgery-3d-unlisted-tumour"
+  ],
+  "Denominator 1": [],
+  "Denominator 1 Exclusion": [],
+  "Numerator 1": [],
+  "Outside Data Excluded 1": [],
+  "Denominator 2": [],
+  "Denominator 2 Exclusion": [],
+  "Numerator 2": [],
+  "Outside Data Excluded 2": [],
+  "Denominator 3": [],
+  "Denominator 3 Exclusion": [],
+  "Numerator 3": [],
+  "Outside Data Excluded 3": []
+ },
  "qi02-stage-4": {
   "Initial Population": [
    "qi02-stage-4-tumour"

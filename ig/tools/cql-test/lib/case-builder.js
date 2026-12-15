@@ -333,13 +333,6 @@ const SUPPORTED_FIELDS = [...NON_ENTRY_FIELDS, ...Object.keys(FIELDS)];
 // 資源產生
 // ---------------------------------------------------------------------------
 
-// 指向申報醫院的參照。有名稱時一併寫在 display。
-function organizationReference(organizationId, organizationName) {
-  const reference = { reference: `Organization/${organizationId}` };
-  if (organizationName) reference.display = organizationName;
-  return reference;
-}
-
 // 病人。vitalStatus 與 lastContactOrDeath 是長表 5.4、5.3 的原始值。
 function buildPatient({ id, vitalStatus, lastContactOrDeath, organizationId, organizationName }) {
   const patient = {
@@ -364,12 +357,24 @@ function buildPatient({ id, vitalStatus, lastContactOrDeath, organizationId, org
   return patient;
 }
 
-// 測試與範例用到的醫事機構代碼與名稱。資料裡寫到機構代碼的地方一併帶出名稱，方便閱讀。
-// 其他代碼（例如測試用的格式錯誤代碼）沒有對應的機構，名稱用合成名稱。
+// 測試用到的醫事機構代碼與名稱，名稱依健保署的醫事機構代碼表。個案內容都是合成資料，
+// 不代表這些機構的任何實際資料。
 const HOSPITAL_NAMES = {
   '0401020013': '國立臺灣大學醫學院附設醫院癌醫中心分院',
   '0601160016': '臺北榮民總醫院'
 };
+
+// 代碼對應的機構名稱，前後空白與大小寫不影響。查不到回傳 undefined。
+function hospitalName(code) {
+  return typeof code === 'string' ? HOSPITAL_NAMES[code.trim().toUpperCase()] : undefined;
+}
+
+// 指向申報醫院的 Reference，知道機構名稱時一併寫 display。
+function organizationReference(organizationId, organizationName) {
+  const reference = { reference: `Organization/${organizationId}` };
+  if (organizationName) reference.display = organizationName;
+  return reference;
+}
 
 // 申報醫院。code 是長表 1.1 的原始值。
 function buildOrganization({ id, code }) {
@@ -377,7 +382,8 @@ function buildOrganization({ id, code }) {
     resourceType: 'Organization',
     id,
     meta: { profile: [`${PROFILE}lf-Organization-profile`] },
-    name: HOSPITAL_NAMES[code] || `合成醫院 ${id}`
+    // 已知代碼寫機構名稱，其他值（空白、格式不對的測試值）用合成名稱。
+    name: hospitalName(code) || `合成醫院 ${id}`
   };
   if (code !== undefined && code !== null) {
     organization.identifier = [{ system: HOSPITAL_SYSTEM, value: code }];
@@ -394,7 +400,6 @@ function buildOrganization({ id, code }) {
 //   id              Composition.id，也是欄位資源 id 的前綴
 //   patientId       Patient.id
 //   organizationId  申報醫院 Organization.id（1.1）
-//   organizationName  申報醫院名稱，寫在參照的 display（可省略）
 //   fields          { 欄位序號: 長表原始值 }，不含 1.1、5.3、5.4
 //   status          Composition.status，預設 final
 //   ssfCodeSystems  例如 { SSF7: 'ssf-7-breast-codesystem' }
@@ -479,18 +484,20 @@ function buildPatientBundle({ patient, hospitalCode = '0401020013', cases }) {
   for (const spec of cases) {
     const code = Object.prototype.hasOwnProperty.call(spec, 'hospitalCode') ? spec.hospitalCode : hospitalCode;
     const organization = organizationFor(code);
-    resources.push(...buildCase({ ...spec, patientId: patient.id, organizationId: organization.id, organizationName: organization.name }).resources);
+    resources.push(...buildCase({
+      ...spec, patientId: patient.id, organizationId: organization.id, organizationName: hospitalName(code)
+    }).resources);
   }
   const first = organizations.values().next().value;
   return buildBundle([
-    buildPatient({ ...patient, organizationId: first && first.id, organizationName: first && first.name }),
+    buildPatient({ ...patient, organizationId: first && first.id, organizationName: first && hospitalName(first.identifier && first.identifier[0].value) }),
     ...organizations.values(),
     ...resources
   ]);
 }
 
 module.exports = {
-  BASE, PROFILE, CS, RAW_EXT, DAR_EXT, HOSPITAL_SYSTEM,
+  BASE, PROFILE, CS, RAW_EXT, DAR_EXT, HOSPITAL_SYSTEM, HOSPITAL_NAMES, hospitalName,
   FIELDS, SUPPORTED_FIELDS,
   dateParts, setDate, concept,
   buildPatient, buildOrganization, buildCase, buildBundle, buildPatientBundle

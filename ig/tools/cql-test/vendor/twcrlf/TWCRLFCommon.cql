@@ -14,7 +14,7 @@ Composition.subject 的 Patient 取得）。欄位資源以 meta.profile 辨識�
 
 原始值的判讀規則見 IG 的 CQL 專章（cql.html）。
 */
-library TWCRLFCommon version '0.7.0'
+library TWCRLFCommon version '0.8.0'
 
 using FHIR version '4.0.1'
 
@@ -535,9 +535,439 @@ define function "Stage Major"(raw String) returns Integer:
 
 // 兩碼數字代碼落在 Low 到 High（含兩端）。指標文件以「20~90」這類範圍表示手術方式等
 // 代碼的區間。只接受恰好兩碼的半形數字，其他寫法（空白、2E、2M 這類英數代碼、三碼）
-// 一律回傳 false，由呼叫端另外列舉。
+// 一律回傳 false，由呼叫端另外列舉。這個函式不分欄位，手術方式以外的欄位也在用，
+// 所以不在這裡轉換三碼手術代碼。原發部位手術方式（4.1.3、4.1.4）請改用
+// "Surgery Code Between"。
 define function "Two Digit Code Between"(raw String, Low Integer, High Integer) returns Boolean:
   Coalesce(
     Matches("Trimmed"(raw), '^[0-9]{2}$')
       and "Registry Integer"(raw) between Low and High,
     false)
+
+// ==========================================================================
+// 原發部位手術方式：三碼代碼轉成兩碼
+// ==========================================================================
+//
+// 摘錄手冊 114 年版把原發部位手術方式（4.1.3、4.1.4）改為三碼，指標文件的條件仍以兩碼
+// 書寫。這裡依 ConceptMap lf-SurProcOfPriSite-3to2-conceptmap 與
+// lf-OthSurProcOfPriSite-3to2-conceptmap 把三碼轉成兩碼再比對。同一個三碼代碼在不同部位
+// 代表不同術式，所以轉換一定要有原發部位。下面的對應表由 tools/surgery-codes/gen.py
+// 產生，內容與 ConceptMap 逐筆相同（tools/cql-test 有測試比對），請勿手改。
+// 此對應為本系列依摘錄手冊的編碼結構整理，未經主管機關確認，主管機關如公告正式對照以其為準。
+// 沒有可對應術式的代碼也列在表中，target 為 null。
+
+// 原發部位（ICD-O-3 部位碼，C504 或 C50.4）所屬的手術代碼部位分組，代碼同
+// CodeSystem lf-SurgerySiteGroup-codesystem。造血與淋巴系統腫瘤依組織型態歸類的規則
+// 沒有實作，這類個案的手術方式固定為 980，不影響轉換結果。
+define function "Surgery Site Group"(primarySite String) returns String:
+  case
+    when "Trimmed"(primarySite) is null then null
+    when not Matches(ReplaceMatches("Trimmed"(primarySite), '\\.', ''), '^C[0-9]{2}[0-9]?$') then null
+    else
+      case
+        when Matches("Site Digits"(primarySite), '^(00|01|02|03|04|05|06).*') then 'oral'
+        when Matches("Site Digits"(primarySite), '^(07|08).*') then 'salivary'
+        when Matches("Site Digits"(primarySite), '^(09|10|11|12|13|140).*') then 'pharynx'
+        when Matches("Site Digits"(primarySite), '^15.*') then 'esophagus'
+        when Matches("Site Digits"(primarySite), '^16.*') then 'stomach'
+        when Matches("Site Digits"(primarySite), '^18.*') then 'colon'
+        when Matches("Site Digits"(primarySite), '^19.*') then 'rectosigmoid'
+        when Matches("Site Digits"(primarySite), '^20.*') then 'rectum'
+        when Matches("Site Digits"(primarySite), '^21.*') then 'anus'
+        when Matches("Site Digits"(primarySite), '^22.*') then 'liver'
+        when Matches("Site Digits"(primarySite), '^25.*') then 'pancreas'
+        when Matches("Site Digits"(primarySite), '^32.*') then 'larynx'
+        when Matches("Site Digits"(primarySite), '^34.*') then 'lung'
+        when Matches("Site Digits"(primarySite), '^(40|41|47|49).*') then 'bone-soft-tissue'
+        when Matches("Site Digits"(primarySite), '^422.*') then 'spleen'
+        when Matches("Site Digits"(primarySite), '^42.*') then 'hematopoietic'
+        when Matches("Site Digits"(primarySite), '^44.*') then 'skin'
+        when Matches("Site Digits"(primarySite), '^50.*') then 'breast'
+        when Matches("Site Digits"(primarySite), '^53.*') then 'cervix'
+        when Matches("Site Digits"(primarySite), '^(54|55).*') then 'corpus-uteri'
+        when Matches("Site Digits"(primarySite), '^56.*') then 'ovary'
+        when Matches("Site Digits"(primarySite), '^61.*') then 'prostate'
+        when Matches("Site Digits"(primarySite), '^62.*') then 'testis'
+        when Matches("Site Digits"(primarySite), '^(64|65|66).*') then 'kidney'
+        when Matches("Site Digits"(primarySite), '^67.*') then 'bladder'
+        when Matches("Site Digits"(primarySite), '^(70|71|72).*') then 'brain-cns'
+        when Matches("Site Digits"(primarySite), '^73.*') then 'thyroid'
+        when Matches("Site Digits"(primarySite), '^77.*') then 'lymph-nodes'
+        when Matches("Site Digits"(primarySite), '^(76|80).*') then 'unknown'
+        else 'other'
+      end
+  end
+
+// 部位碼去掉 C 與小數點後的數字（C50.4 → 504）。
+define function "Site Digits"(primarySite String) returns String:
+  ReplaceMatches(ReplaceMatches("Trimmed"(primarySite), '\\.', ''), '^C', '')
+
+// 手術方式代碼轉成兩碼：兩碼原樣回傳（含 2E、2M 這類英數代碼），三碼依部位分組查表，
+// 查不到（沒有部位、部位分組沒有這個代碼、前一版沒有可對應的術式）回傳 null。
+define function "Surgery Two Digit Code"(raw String, primarySite String) returns String:
+  case
+    when "Trimmed"(raw) is null then null
+    when Length("Trimmed"(raw)) = 2 then "Trimmed"(raw)
+    when Length("Trimmed"(raw)) = 3 then
+      First("Surgery Code Map" M
+        where M.site = "Surgery Site Group"(primarySite) and M.code = "Trimmed"(raw)
+        return M.target)
+    else null
+  end
+
+// 個案的手術方式欄位（'4.1.3' 或 '4.1.4'）轉成兩碼，部位取個案的原發部位（2.6）。
+define function "Case Surgery Two Digit Code"(C FHIR.Composition, fieldNo String) returns String:
+  "Surgery Two Digit Code"("Field"(C, fieldNo), "Primary Site Raw"(C))
+
+// 個案的手術方式欄位落在 Low 到 High（含兩端），兩碼與三碼申報都適用。
+// 兩碼個案的結果與 "Two Digit Code Between"("Field"(C, fieldNo), Low, High) 相同。
+define function "Surgery Code Between"(C FHIR.Composition, fieldNo String, Low Integer, High Integer) returns Boolean:
+  "Two Digit Code Between"("Case Surgery Two Digit Code"(C, fieldNo), Low, High)
+
+// BEGIN GENERATED surgery-code-map
+define "Surgery Code Map":
+  {
+    Tuple { site: 'anus', code: '000', target: '00' }, Tuple { site: 'anus', code: '100', target: '10' },
+    Tuple { site: 'anus', code: '120', target: '12' }, Tuple { site: 'anus', code: '150', target: '15' },
+    Tuple { site: 'anus', code: '200', target: '20' }, Tuple { site: 'anus', code: '220', target: '22' },
+    Tuple { site: 'anus', code: '260', target: '26' }, Tuple { site: 'anus', code: '270', target: '27' },
+    Tuple { site: 'anus', code: '600', target: '60' }, Tuple { site: 'anus', code: '610', target: '61' },
+    Tuple { site: 'anus', code: '620', target: '62' }, Tuple { site: 'anus', code: '630', target: '63' },
+    Tuple { site: 'anus', code: '900', target: '90' }, Tuple { site: 'anus', code: '990', target: '99' },
+    Tuple { site: 'bladder', code: '000', target: '00' }, Tuple { site: 'bladder', code: '100', target: '10' },
+    Tuple { site: 'bladder', code: '110', target: '11' }, Tuple { site: 'bladder', code: '120', target: '12' },
+    Tuple { site: 'bladder', code: '130', target: '13' }, Tuple { site: 'bladder', code: '140', target: '14' },
+    Tuple { site: 'bladder', code: '150', target: '15' }, Tuple { site: 'bladder', code: '160', target: '16' },
+    Tuple { site: 'bladder', code: '200', target: '20' }, Tuple { site: 'bladder', code: '210', target: '21' },
+    Tuple { site: 'bladder', code: '220', target: '22' }, Tuple { site: 'bladder', code: '230', target: '23' },
+    Tuple { site: 'bladder', code: '240', target: '24' }, Tuple { site: 'bladder', code: '250', target: '25' },
+    Tuple { site: 'bladder', code: '260', target: '26' }, Tuple { site: 'bladder', code: '270', target: '27' },
+    Tuple { site: 'bladder', code: '300', target: '30' }, Tuple { site: 'bladder', code: '500', target: '50' },
+    Tuple { site: 'bladder', code: '600', target: '60' }, Tuple { site: 'bladder', code: '610', target: '61' },
+    Tuple { site: 'bladder', code: '620', target: '62' }, Tuple { site: 'bladder', code: '630', target: '63' },
+    Tuple { site: 'bladder', code: '640', target: '64' }, Tuple { site: 'bladder', code: '700', target: '70' },
+    Tuple { site: 'bladder', code: '710', target: '71' }, Tuple { site: 'bladder', code: '720', target: '72' },
+    Tuple { site: 'bladder', code: '730', target: '73' }, Tuple { site: 'bladder', code: '740', target: '74' },
+    Tuple { site: 'bladder', code: '800', target: '80' }, Tuple { site: 'bladder', code: '900', target: '90' },
+    Tuple { site: 'bladder', code: '990', target: '99' }, Tuple { site: 'bone-soft-tissue', code: '000', target: '00' },
+    Tuple { site: 'bone-soft-tissue', code: '150', target: '15' }, Tuple { site: 'bone-soft-tissue', code: '190', target: '19' },
+    Tuple { site: 'bone-soft-tissue', code: '250', target: '25' }, Tuple { site: 'bone-soft-tissue', code: '260', target: '26' },
+    Tuple { site: 'bone-soft-tissue', code: '300', target: '30' }, Tuple { site: 'bone-soft-tissue', code: '400', target: '40' },
+    Tuple { site: 'bone-soft-tissue', code: '410', target: '41' }, Tuple { site: 'bone-soft-tissue', code: '420', target: '42' },
+    Tuple { site: 'bone-soft-tissue', code: '500', target: '50' }, Tuple { site: 'bone-soft-tissue', code: '510', target: '51' },
+    Tuple { site: 'bone-soft-tissue', code: '520', target: '52' }, Tuple { site: 'bone-soft-tissue', code: '530', target: '53' },
+    Tuple { site: 'bone-soft-tissue', code: '540', target: '54' }, Tuple { site: 'bone-soft-tissue', code: '900', target: '90' },
+    Tuple { site: 'bone-soft-tissue', code: '990', target: '99' }, Tuple { site: 'brain-cns', code: '000', target: '00' },
+    Tuple { site: 'brain-cns', code: '100', target: '10' }, Tuple { site: 'brain-cns', code: '200', target: '20' },
+    Tuple { site: 'brain-cns', code: '210', target: '21' }, Tuple { site: 'brain-cns', code: '220', target: '22' },
+    Tuple { site: 'brain-cns', code: '300', target: '30' }, Tuple { site: 'brain-cns', code: '400', target: '40' },
+    Tuple { site: 'brain-cns', code: '550', target: '55' }, Tuple { site: 'brain-cns', code: '900', target: '90' },
+    Tuple { site: 'brain-cns', code: '990', target: '99' }, Tuple { site: 'breast', code: '000', target: '00' },
+    Tuple { site: 'breast', code: '200', target: '20' }, Tuple { site: 'breast', code: '210', target: '22' },
+    Tuple { site: 'breast', code: '215', target: '22' }, Tuple { site: 'breast', code: '240', target: '23' },
+    Tuple { site: 'breast', code: '290', target: '21' }, Tuple { site: 'breast', code: '300', target: '40' },
+    Tuple { site: 'breast', code: '310', target: '41' }, Tuple { site: 'breast', code: '311', target: '43' },
+    Tuple { site: 'breast', code: '312', target: '44' }, Tuple { site: 'breast', code: '313', target: '45' },
+    Tuple { site: 'breast', code: '314', target: '46' }, Tuple { site: 'breast', code: '320', target: '42' },
+    Tuple { site: 'breast', code: '321', target: '47' }, Tuple { site: 'breast', code: '322', target: '48' },
+    Tuple { site: 'breast', code: '323', target: '49' }, Tuple { site: 'breast', code: '324', target: '75' },
+    Tuple { site: 'breast', code: '400', target: '30' }, Tuple { site: 'breast', code: '410', target: '30' },
+    Tuple { site: 'breast', code: '411', target: '30' }, Tuple { site: 'breast', code: '412', target: '30' },
+    Tuple { site: 'breast', code: '413', target: '30' }, Tuple { site: 'breast', code: '414', target: '30' },
+    Tuple { site: 'breast', code: '420', target: '30' }, Tuple { site: 'breast', code: '421', target: '30' },
+    Tuple { site: 'breast', code: '422', target: '30' }, Tuple { site: 'breast', code: '423', target: '30' },
+    Tuple { site: 'breast', code: '424', target: '30' }, Tuple { site: 'breast', code: '500', target: null as String },
+    Tuple { site: 'breast', code: '510', target: null as String }, Tuple { site: 'breast', code: '520', target: null as String },
+    Tuple { site: 'breast', code: '530', target: null as String }, Tuple { site: 'breast', code: '540', target: null as String },
+    Tuple { site: 'breast', code: '550', target: null as String }, Tuple { site: 'breast', code: '560', target: null as String },
+    Tuple { site: 'breast', code: '570', target: null as String }, Tuple { site: 'breast', code: '580', target: null as String },
+    Tuple { site: 'breast', code: '590', target: null as String }, Tuple { site: 'breast', code: '600', target: '40' },
+    Tuple { site: 'breast', code: '610', target: '41' }, Tuple { site: 'breast', code: '620', target: '42' },
+    Tuple { site: 'breast', code: '630', target: null as String }, Tuple { site: 'breast', code: '640', target: '43' },
+    Tuple { site: 'breast', code: '650', target: '44' }, Tuple { site: 'breast', code: '660', target: '45' },
+    Tuple { site: 'breast', code: '670', target: '46' }, Tuple { site: 'breast', code: '680', target: '47' },
+    Tuple { site: 'breast', code: '690', target: '48' }, Tuple { site: 'breast', code: '700', target: '60' },
+    Tuple { site: 'breast', code: '710', target: '61' }, Tuple { site: 'breast', code: '720', target: '62' },
+    Tuple { site: 'breast', code: '730', target: '49' }, Tuple { site: 'breast', code: '740', target: '75' },
+    Tuple { site: 'breast', code: '760', target: '76' }, Tuple { site: 'breast', code: '800', target: '80' },
+    Tuple { site: 'breast', code: '900', target: '90' }, Tuple { site: 'breast', code: '990', target: '99' },
+    Tuple { site: 'cervix', code: '000', target: '00' }, Tuple { site: 'cervix', code: '100', target: '10' },
+    Tuple { site: 'cervix', code: '110', target: '11' }, Tuple { site: 'cervix', code: '120', target: '12' },
+    Tuple { site: 'cervix', code: '130', target: '13' }, Tuple { site: 'cervix', code: '140', target: '14' },
+    Tuple { site: 'cervix', code: '150', target: '15' }, Tuple { site: 'cervix', code: '160', target: '16' },
+    Tuple { site: 'cervix', code: '200', target: '20' }, Tuple { site: 'cervix', code: '210', target: '21' },
+    Tuple { site: 'cervix', code: '220', target: '22' }, Tuple { site: 'cervix', code: '230', target: '23' },
+    Tuple { site: 'cervix', code: '240', target: '24' }, Tuple { site: 'cervix', code: '250', target: '25' },
+    Tuple { site: 'cervix', code: '260', target: '26' }, Tuple { site: 'cervix', code: '270', target: '27' },
+    Tuple { site: 'cervix', code: '280', target: '28' }, Tuple { site: 'cervix', code: '290', target: '29' },
+    Tuple { site: 'cervix', code: '300', target: '30' }, Tuple { site: 'cervix', code: '400', target: '40' },
+    Tuple { site: 'cervix', code: '500', target: '50' }, Tuple { site: 'cervix', code: '510', target: '51' },
+    Tuple { site: 'cervix', code: '520', target: '52' }, Tuple { site: 'cervix', code: '530', target: '53' },
+    Tuple { site: 'cervix', code: '540', target: '54' }, Tuple { site: 'cervix', code: '5T0', target: '5T' },
+    Tuple { site: 'cervix', code: '600', target: '60' }, Tuple { site: 'cervix', code: '610', target: '61' },
+    Tuple { site: 'cervix', code: '620', target: '62' }, Tuple { site: 'cervix', code: '700', target: '70' },
+    Tuple { site: 'cervix', code: '710', target: '71' }, Tuple { site: 'cervix', code: '720', target: '72' },
+    Tuple { site: 'cervix', code: '730', target: '73' }, Tuple { site: 'cervix', code: '740', target: '74' },
+    Tuple { site: 'cervix', code: '900', target: '90' }, Tuple { site: 'cervix', code: '990', target: '99' },
+    Tuple { site: 'colon', code: '000', target: '00' }, Tuple { site: 'colon', code: '100', target: '10' },
+    Tuple { site: 'colon', code: '120', target: '10' }, Tuple { site: 'colon', code: '200', target: '20' },
+    Tuple { site: 'colon', code: '220', target: '22' }, Tuple { site: 'colon', code: '260', target: '26' },
+    Tuple { site: 'colon', code: '270', target: '27' }, Tuple { site: 'colon', code: '280', target: '28' },
+    Tuple { site: 'colon', code: '281', target: '28' }, Tuple { site: 'colon', code: '290', target: '29' },
+    Tuple { site: 'colon', code: '291', target: '20' }, Tuple { site: 'colon', code: '2E0', target: '2E' },
+    Tuple { site: 'colon', code: '2M0', target: '2M' }, Tuple { site: 'colon', code: '300', target: '30' },
+    Tuple { site: 'colon', code: '320', target: '32' }, Tuple { site: 'colon', code: '330', target: '30' },
+    Tuple { site: 'colon', code: '400', target: '40' }, Tuple { site: 'colon', code: '401', target: '40' },
+    Tuple { site: 'colon', code: '410', target: '41' }, Tuple { site: 'colon', code: '500', target: '50' },
+    Tuple { site: 'colon', code: '510', target: '51' }, Tuple { site: 'colon', code: '600', target: '60' },
+    Tuple { site: 'colon', code: '610', target: '61' }, Tuple { site: 'colon', code: '700', target: '70' },
+    Tuple { site: 'colon', code: '800', target: '80' }, Tuple { site: 'colon', code: '900', target: '90' },
+    Tuple { site: 'colon', code: '990', target: '99' }, Tuple { site: 'corpus-uteri', code: '000', target: '00' },
+    Tuple { site: 'corpus-uteri', code: '100', target: '10' }, Tuple { site: 'corpus-uteri', code: '110', target: '11' },
+    Tuple { site: 'corpus-uteri', code: '120', target: '12' }, Tuple { site: 'corpus-uteri', code: '130', target: '13' },
+    Tuple { site: 'corpus-uteri', code: '140', target: '14' }, Tuple { site: 'corpus-uteri', code: '150', target: '15' },
+    Tuple { site: 'corpus-uteri', code: '160', target: '16' }, Tuple { site: 'corpus-uteri', code: '190', target: '19' },
+    Tuple { site: 'corpus-uteri', code: '200', target: '20' }, Tuple { site: 'corpus-uteri', code: '210', target: '21' },
+    Tuple { site: 'corpus-uteri', code: '220', target: '22' }, Tuple { site: 'corpus-uteri', code: '230', target: '23' },
+    Tuple { site: 'corpus-uteri', code: '240', target: '24' }, Tuple { site: 'corpus-uteri', code: '250', target: '25' },
+    Tuple { site: 'corpus-uteri', code: '260', target: '26' }, Tuple { site: 'corpus-uteri', code: '300', target: '30' },
+    Tuple { site: 'corpus-uteri', code: '310', target: '31' }, Tuple { site: 'corpus-uteri', code: '320', target: '32' },
+    Tuple { site: 'corpus-uteri', code: '400', target: '40' }, Tuple { site: 'corpus-uteri', code: '500', target: '50' },
+    Tuple { site: 'corpus-uteri', code: '600', target: '60' }, Tuple { site: 'corpus-uteri', code: '610', target: '61' },
+    Tuple { site: 'corpus-uteri', code: '620', target: '62' }, Tuple { site: 'corpus-uteri', code: '630', target: '63' },
+    Tuple { site: 'corpus-uteri', code: '640', target: '64' }, Tuple { site: 'corpus-uteri', code: '650', target: '65' },
+    Tuple { site: 'corpus-uteri', code: '660', target: '66' }, Tuple { site: 'corpus-uteri', code: '670', target: '67' },
+    Tuple { site: 'corpus-uteri', code: '750', target: '75' }, Tuple { site: 'corpus-uteri', code: '760', target: '76' },
+    Tuple { site: 'corpus-uteri', code: '770', target: '77' }, Tuple { site: 'corpus-uteri', code: '780', target: '78' },
+    Tuple { site: 'corpus-uteri', code: '790', target: '79' }, Tuple { site: 'corpus-uteri', code: '900', target: '90' },
+    Tuple { site: 'corpus-uteri', code: '990', target: '99' }, Tuple { site: 'esophagus', code: '000', target: '00' },
+    Tuple { site: 'esophagus', code: '100', target: '10' }, Tuple { site: 'esophagus', code: '110', target: '11' },
+    Tuple { site: 'esophagus', code: '120', target: '12' }, Tuple { site: 'esophagus', code: '130', target: '13' },
+    Tuple { site: 'esophagus', code: '140', target: '14' }, Tuple { site: 'esophagus', code: '170', target: '17' },
+    Tuple { site: 'esophagus', code: '200', target: '20' }, Tuple { site: 'esophagus', code: '210', target: '21' },
+    Tuple { site: 'esophagus', code: '220', target: '22' }, Tuple { site: 'esophagus', code: '230', target: '23' },
+    Tuple { site: 'esophagus', code: '240', target: '24' }, Tuple { site: 'esophagus', code: '250', target: '25' },
+    Tuple { site: 'esophagus', code: '260', target: '26' }, Tuple { site: 'esophagus', code: '270', target: '27' },
+    Tuple { site: 'esophagus', code: '2E0', target: '2E' }, Tuple { site: 'esophagus', code: '2M0', target: '2M' },
+    Tuple { site: 'esophagus', code: '300', target: '30' }, Tuple { site: 'esophagus', code: '400', target: '40' },
+    Tuple { site: 'esophagus', code: '500', target: '50' }, Tuple { site: 'esophagus', code: '510', target: '51' },
+    Tuple { site: 'esophagus', code: '520', target: '52' }, Tuple { site: 'esophagus', code: '530', target: '53' },
+    Tuple { site: 'esophagus', code: '540', target: '54' }, Tuple { site: 'esophagus', code: '550', target: '55' },
+    Tuple { site: 'esophagus', code: '800', target: '80' }, Tuple { site: 'esophagus', code: '900', target: '90' },
+    Tuple { site: 'esophagus', code: '990', target: '99' }, Tuple { site: 'hematopoietic', code: '980', target: '98' },
+    Tuple { site: 'kidney', code: '000', target: '00' }, Tuple { site: 'kidney', code: '100', target: '10' },
+    Tuple { site: 'kidney', code: '110', target: '11' }, Tuple { site: 'kidney', code: '120', target: '12' },
+    Tuple { site: 'kidney', code: '130', target: '13' }, Tuple { site: 'kidney', code: '140', target: '14' },
+    Tuple { site: 'kidney', code: '150', target: '15' }, Tuple { site: 'kidney', code: '200', target: '20' },
+    Tuple { site: 'kidney', code: '210', target: '21' }, Tuple { site: 'kidney', code: '220', target: '22' },
+    Tuple { site: 'kidney', code: '230', target: '23' }, Tuple { site: 'kidney', code: '240', target: '24' },
+    Tuple { site: 'kidney', code: '250', target: '25' }, Tuple { site: 'kidney', code: '260', target: '26' },
+    Tuple { site: 'kidney', code: '270', target: '27' }, Tuple { site: 'kidney', code: '300', target: '30' },
+    Tuple { site: 'kidney', code: '400', target: '40' }, Tuple { site: 'kidney', code: '500', target: '50' },
+    Tuple { site: 'kidney', code: '700', target: '70' }, Tuple { site: 'kidney', code: '800', target: '80' },
+    Tuple { site: 'kidney', code: '900', target: '90' }, Tuple { site: 'kidney', code: '990', target: '99' },
+    Tuple { site: 'larynx', code: '000', target: '00' }, Tuple { site: 'larynx', code: '100', target: '10' },
+    Tuple { site: 'larynx', code: '110', target: '11' }, Tuple { site: 'larynx', code: '120', target: '12' },
+    Tuple { site: 'larynx', code: '130', target: '13' }, Tuple { site: 'larynx', code: '140', target: '14' },
+    Tuple { site: 'larynx', code: '150', target: '15' }, Tuple { site: 'larynx', code: '200', target: '20' },
+    Tuple { site: 'larynx', code: '210', target: '21' }, Tuple { site: 'larynx', code: '220', target: '22' },
+    Tuple { site: 'larynx', code: '230', target: '23' }, Tuple { site: 'larynx', code: '240', target: '24' },
+    Tuple { site: 'larynx', code: '250', target: '25' }, Tuple { site: 'larynx', code: '260', target: '26' },
+    Tuple { site: 'larynx', code: '270', target: '27' }, Tuple { site: 'larynx', code: '280', target: '28' },
+    Tuple { site: 'larynx', code: '300', target: '30' }, Tuple { site: 'larynx', code: '310', target: '31' },
+    Tuple { site: 'larynx', code: '320', target: '32' }, Tuple { site: 'larynx', code: '330', target: '33' },
+    Tuple { site: 'larynx', code: '400', target: '40' }, Tuple { site: 'larynx', code: '410', target: '41' },
+    Tuple { site: 'larynx', code: '420', target: '42' }, Tuple { site: 'larynx', code: '500', target: '50' },
+    Tuple { site: 'larynx', code: '800', target: '80' }, Tuple { site: 'larynx', code: '900', target: '90' },
+    Tuple { site: 'larynx', code: '990', target: '99' }, Tuple { site: 'liver', code: '000', target: '00' },
+    Tuple { site: 'liver', code: '100', target: '10' }, Tuple { site: 'liver', code: '110', target: '11' },
+    Tuple { site: 'liver', code: '120', target: '12' }, Tuple { site: 'liver', code: '130', target: '13' },
+    Tuple { site: 'liver', code: '140', target: '14' }, Tuple { site: 'liver', code: '150', target: '15' },
+    Tuple { site: 'liver', code: '160', target: '16' }, Tuple { site: 'liver', code: '170', target: '17' },
+    Tuple { site: 'liver', code: '180', target: '18' }, Tuple { site: 'liver', code: '190', target: '19' },
+    Tuple { site: 'liver', code: '200', target: '20' }, Tuple { site: 'liver', code: '210', target: '21' },
+    Tuple { site: 'liver', code: '220', target: '22' }, Tuple { site: 'liver', code: '230', target: '23' },
+    Tuple { site: 'liver', code: '240', target: '24' }, Tuple { site: 'liver', code: '250', target: '25' },
+    Tuple { site: 'liver', code: '260', target: '26' }, Tuple { site: 'liver', code: '270', target: '27' },
+    Tuple { site: 'liver', code: '280', target: '28' }, Tuple { site: 'liver', code: '290', target: '29' },
+    Tuple { site: 'liver', code: '300', target: '30' }, Tuple { site: 'liver', code: '310', target: '31' },
+    Tuple { site: 'liver', code: '320', target: '32' }, Tuple { site: 'liver', code: '330', target: '33' },
+    Tuple { site: 'liver', code: '340', target: '34' }, Tuple { site: 'liver', code: '350', target: '35' },
+    Tuple { site: 'liver', code: '380', target: '38' }, Tuple { site: 'liver', code: '500', target: '50' },
+    Tuple { site: 'liver', code: '510', target: '51' }, Tuple { site: 'liver', code: '520', target: '52' },
+    Tuple { site: 'liver', code: '530', target: '53' }, Tuple { site: 'liver', code: '540', target: '54' },
+    Tuple { site: 'liver', code: '550', target: '55' }, Tuple { site: 'liver', code: '590', target: '59' },
+    Tuple { site: 'liver', code: '600', target: '60' }, Tuple { site: 'liver', code: '610', target: '61' },
+    Tuple { site: 'liver', code: '650', target: '65' }, Tuple { site: 'liver', code: '660', target: '66' },
+    Tuple { site: 'liver', code: '750', target: '75' }, Tuple { site: 'liver', code: '900', target: '90' },
+    Tuple { site: 'liver', code: '990', target: '99' }, Tuple { site: 'lung', code: '000', target: '00' },
+    Tuple { site: 'lung', code: '120', target: '12' }, Tuple { site: 'lung', code: '130', target: '13' },
+    Tuple { site: 'lung', code: '150', target: '15' }, Tuple { site: 'lung', code: '190', target: '19' },
+    Tuple { site: 'lung', code: '200', target: '20' }, Tuple { site: 'lung', code: '210', target: '21' },
+    Tuple { site: 'lung', code: '220', target: '22' }, Tuple { site: 'lung', code: '230', target: '23' },
+    Tuple { site: 'lung', code: '240', target: '24' }, Tuple { site: 'lung', code: '250', target: '25' },
+    Tuple { site: 'lung', code: '300', target: '30' }, Tuple { site: 'lung', code: '320', target: '30' },
+    Tuple { site: 'lung', code: '330', target: '33' }, Tuple { site: 'lung', code: '450', target: '45' },
+    Tuple { site: 'lung', code: '460', target: '46' }, Tuple { site: 'lung', code: '470', target: '47' },
+    Tuple { site: 'lung', code: '480', target: '48' }, Tuple { site: 'lung', code: '550', target: '55' },
+    Tuple { site: 'lung', code: '560', target: '56' }, Tuple { site: 'lung', code: '650', target: '65' },
+    Tuple { site: 'lung', code: '660', target: '66' }, Tuple { site: 'lung', code: '700', target: '70' },
+    Tuple { site: 'lung', code: '800', target: '80' }, Tuple { site: 'lung', code: '900', target: '90' },
+    Tuple { site: 'lung', code: '990', target: '99' }, Tuple { site: 'lymph-nodes', code: '000', target: '00' },
+    Tuple { site: 'lymph-nodes', code: '150', target: '15' }, Tuple { site: 'lymph-nodes', code: '190', target: '19' },
+    Tuple { site: 'lymph-nodes', code: '250', target: '25' }, Tuple { site: 'lymph-nodes', code: '300', target: '30' },
+    Tuple { site: 'lymph-nodes', code: '310', target: '31' }, Tuple { site: 'lymph-nodes', code: '320', target: '32' },
+    Tuple { site: 'lymph-nodes', code: '400', target: '40' }, Tuple { site: 'lymph-nodes', code: '410', target: '41' },
+    Tuple { site: 'lymph-nodes', code: '420', target: '42' }, Tuple { site: 'lymph-nodes', code: '500', target: '50' },
+    Tuple { site: 'lymph-nodes', code: '510', target: '51' }, Tuple { site: 'lymph-nodes', code: '520', target: '52' },
+    Tuple { site: 'lymph-nodes', code: '600', target: '60' }, Tuple { site: 'lymph-nodes', code: '610', target: '61' },
+    Tuple { site: 'lymph-nodes', code: '620', target: '62' }, Tuple { site: 'lymph-nodes', code: '900', target: '90' },
+    Tuple { site: 'lymph-nodes', code: '990', target: '99' }, Tuple { site: 'oral', code: '000', target: '00' },
+    Tuple { site: 'oral', code: '100', target: '10' }, Tuple { site: 'oral', code: '110', target: '11' },
+    Tuple { site: 'oral', code: '120', target: '12' }, Tuple { site: 'oral', code: '130', target: '13' },
+    Tuple { site: 'oral', code: '140', target: '14' }, Tuple { site: 'oral', code: '200', target: '20' },
+    Tuple { site: 'oral', code: '210', target: '21' }, Tuple { site: 'oral', code: '220', target: '22' },
+    Tuple { site: 'oral', code: '230', target: '23' }, Tuple { site: 'oral', code: '240', target: '24' },
+    Tuple { site: 'oral', code: '250', target: '25' }, Tuple { site: 'oral', code: '260', target: '26' },
+    Tuple { site: 'oral', code: '270', target: '27' }, Tuple { site: 'oral', code: '300', target: '30' },
+    Tuple { site: 'oral', code: '400', target: '40' }, Tuple { site: 'oral', code: '410', target: '41' },
+    Tuple { site: 'oral', code: '420', target: '42' }, Tuple { site: 'oral', code: '430', target: '43' },
+    Tuple { site: 'oral', code: '440', target: '44' }, Tuple { site: 'oral', code: '900', target: '90' },
+    Tuple { site: 'oral', code: '990', target: '99' }, Tuple { site: 'other', code: '000', target: '00' },
+    Tuple { site: 'other', code: '100', target: '10' }, Tuple { site: 'other', code: '110', target: '11' },
+    Tuple { site: 'other', code: '120', target: '12' }, Tuple { site: 'other', code: '130', target: '13' },
+    Tuple { site: 'other', code: '140', target: '14' }, Tuple { site: 'other', code: '200', target: '20' },
+    Tuple { site: 'other', code: '210', target: '21' }, Tuple { site: 'other', code: '220', target: '22' },
+    Tuple { site: 'other', code: '230', target: '23' }, Tuple { site: 'other', code: '240', target: '24' },
+    Tuple { site: 'other', code: '250', target: '25' }, Tuple { site: 'other', code: '260', target: '26' },
+    Tuple { site: 'other', code: '270', target: '27' }, Tuple { site: 'other', code: '300', target: '30' },
+    Tuple { site: 'other', code: '400', target: '40' }, Tuple { site: 'other', code: '410', target: '41' },
+    Tuple { site: 'other', code: '500', target: '50' }, Tuple { site: 'other', code: '600', target: '60' },
+    Tuple { site: 'other', code: '900', target: '90' }, Tuple { site: 'other', code: '990', target: '99' },
+    Tuple { site: 'ovary', code: '000', target: '00' }, Tuple { site: 'ovary', code: '170', target: '17' },
+    Tuple { site: 'ovary', code: '250', target: '25' }, Tuple { site: 'ovary', code: '260', target: '26' },
+    Tuple { site: 'ovary', code: '270', target: '27' }, Tuple { site: 'ovary', code: '280', target: '28' },
+    Tuple { site: 'ovary', code: '350', target: '35' }, Tuple { site: 'ovary', code: '360', target: '36' },
+    Tuple { site: 'ovary', code: '370', target: '37' }, Tuple { site: 'ovary', code: '500', target: '50' },
+    Tuple { site: 'ovary', code: '510', target: '51' }, Tuple { site: 'ovary', code: '520', target: '52' },
+    Tuple { site: 'ovary', code: '550', target: '55' }, Tuple { site: 'ovary', code: '560', target: '56' },
+    Tuple { site: 'ovary', code: '570', target: '57' }, Tuple { site: 'ovary', code: '600', target: '60' },
+    Tuple { site: 'ovary', code: '610', target: '61' }, Tuple { site: 'ovary', code: '620', target: '62' },
+    Tuple { site: 'ovary', code: '630', target: '63' }, Tuple { site: 'ovary', code: '700', target: '70' },
+    Tuple { site: 'ovary', code: '710', target: '71' }, Tuple { site: 'ovary', code: '720', target: '72' },
+    Tuple { site: 'ovary', code: '730', target: '73' }, Tuple { site: 'ovary', code: '740', target: '74' },
+    Tuple { site: 'ovary', code: '800', target: '80' }, Tuple { site: 'ovary', code: '900', target: '90' },
+    Tuple { site: 'ovary', code: '990', target: '99' }, Tuple { site: 'pancreas', code: '000', target: '00' },
+    Tuple { site: 'pancreas', code: '160', target: '16' }, Tuple { site: 'pancreas', code: '170', target: '17' },
+    Tuple { site: 'pancreas', code: '250', target: '25' }, Tuple { site: 'pancreas', code: '300', target: '30' },
+    Tuple { site: 'pancreas', code: '350', target: '35' }, Tuple { site: 'pancreas', code: '351', target: '36' },
+    Tuple { site: 'pancreas', code: '352', target: '37' }, Tuple { site: 'pancreas', code: '400', target: '40' },
+    Tuple { site: 'pancreas', code: '600', target: '60' }, Tuple { site: 'pancreas', code: '800', target: '80' },
+    Tuple { site: 'pancreas', code: '900', target: '90' }, Tuple { site: 'pancreas', code: '990', target: '99' },
+    Tuple { site: 'pharynx', code: '000', target: '00' }, Tuple { site: 'pharynx', code: '100', target: '10' },
+    Tuple { site: 'pharynx', code: '110', target: '11' }, Tuple { site: 'pharynx', code: '120', target: '12' },
+    Tuple { site: 'pharynx', code: '130', target: '13' }, Tuple { site: 'pharynx', code: '140', target: '14' },
+    Tuple { site: 'pharynx', code: '150', target: '15' }, Tuple { site: 'pharynx', code: '200', target: '20' },
+    Tuple { site: 'pharynx', code: '210', target: '21' }, Tuple { site: 'pharynx', code: '220', target: '22' },
+    Tuple { site: 'pharynx', code: '230', target: '23' }, Tuple { site: 'pharynx', code: '240', target: '24' },
+    Tuple { site: 'pharynx', code: '250', target: '25' }, Tuple { site: 'pharynx', code: '260', target: '26' },
+    Tuple { site: 'pharynx', code: '270', target: '27' }, Tuple { site: 'pharynx', code: '280', target: '28' },
+    Tuple { site: 'pharynx', code: '300', target: '30' }, Tuple { site: 'pharynx', code: '310', target: '31' },
+    Tuple { site: 'pharynx', code: '320', target: '32' }, Tuple { site: 'pharynx', code: '400', target: '40' },
+    Tuple { site: 'pharynx', code: '410', target: '41' }, Tuple { site: 'pharynx', code: '420', target: '42' },
+    Tuple { site: 'pharynx', code: '430', target: '43' }, Tuple { site: 'pharynx', code: '500', target: '50' },
+    Tuple { site: 'pharynx', code: '510', target: '51' }, Tuple { site: 'pharynx', code: '520', target: '52' },
+    Tuple { site: 'pharynx', code: '900', target: '90' }, Tuple { site: 'pharynx', code: '990', target: '99' },
+    Tuple { site: 'prostate', code: '000', target: '00' }, Tuple { site: 'prostate', code: '100', target: '10' },
+    Tuple { site: 'prostate', code: '140', target: '14' }, Tuple { site: 'prostate', code: '150', target: '15' },
+    Tuple { site: 'prostate', code: '160', target: '16' }, Tuple { site: 'prostate', code: '170', target: '17' },
+    Tuple { site: 'prostate', code: '180', target: '18' }, Tuple { site: 'prostate', code: '190', target: '19' },
+    Tuple { site: 'prostate', code: '200', target: '20' }, Tuple { site: 'prostate', code: '210', target: '21' },
+    Tuple { site: 'prostate', code: '220', target: '22' }, Tuple { site: 'prostate', code: '230', target: '23' },
+    Tuple { site: 'prostate', code: '240', target: '24' }, Tuple { site: 'prostate', code: '250', target: '25' },
+    Tuple { site: 'prostate', code: '260', target: '26' }, Tuple { site: 'prostate', code: '270', target: '27' },
+    Tuple { site: 'prostate', code: '300', target: '30' }, Tuple { site: 'prostate', code: '500', target: '50' },
+    Tuple { site: 'prostate', code: '700', target: '70' }, Tuple { site: 'prostate', code: '800', target: '80' },
+    Tuple { site: 'prostate', code: '900', target: '90' }, Tuple { site: 'prostate', code: '990', target: '99' },
+    Tuple { site: 'rectosigmoid', code: '000', target: '00' }, Tuple { site: 'rectosigmoid', code: '100', target: '10' },
+    Tuple { site: 'rectosigmoid', code: '120', target: '12' }, Tuple { site: 'rectosigmoid', code: '200', target: '20' },
+    Tuple { site: 'rectosigmoid', code: '220', target: '22' }, Tuple { site: 'rectosigmoid', code: '260', target: '26' },
+    Tuple { site: 'rectosigmoid', code: '270', target: '27' }, Tuple { site: 'rectosigmoid', code: '2E0', target: '2E' },
+    Tuple { site: 'rectosigmoid', code: '2M0', target: '2M' }, Tuple { site: 'rectosigmoid', code: '300', target: '30' },
+    Tuple { site: 'rectosigmoid', code: '310', target: '31' }, Tuple { site: 'rectosigmoid', code: '400', target: '40' },
+    Tuple { site: 'rectosigmoid', code: '500', target: '50' }, Tuple { site: 'rectosigmoid', code: '510', target: '51' },
+    Tuple { site: 'rectosigmoid', code: '550', target: '55' }, Tuple { site: 'rectosigmoid', code: '560', target: '56' },
+    Tuple { site: 'rectosigmoid', code: '570', target: '57' }, Tuple { site: 'rectosigmoid', code: '600', target: '60' },
+    Tuple { site: 'rectosigmoid', code: '650', target: '65' }, Tuple { site: 'rectosigmoid', code: '660', target: '66' },
+    Tuple { site: 'rectosigmoid', code: '700', target: '70' }, Tuple { site: 'rectosigmoid', code: '800', target: '80' },
+    Tuple { site: 'rectosigmoid', code: '900', target: '90' }, Tuple { site: 'rectosigmoid', code: '990', target: '99' },
+    Tuple { site: 'rectum', code: '000', target: '00' }, Tuple { site: 'rectum', code: '100', target: '10' },
+    Tuple { site: 'rectum', code: '120', target: '12' }, Tuple { site: 'rectum', code: '200', target: '20' },
+    Tuple { site: 'rectum', code: '220', target: '22' }, Tuple { site: 'rectum', code: '260', target: '26' },
+    Tuple { site: 'rectum', code: '270', target: '27' }, Tuple { site: 'rectum', code: '280', target: '28' },
+    Tuple { site: 'rectum', code: '2E0', target: '2E' }, Tuple { site: 'rectum', code: '2M0', target: '2M' },
+    Tuple { site: 'rectum', code: '300', target: '30' }, Tuple { site: 'rectum', code: '400', target: '40' },
+    Tuple { site: 'rectum', code: '500', target: '50' }, Tuple { site: 'rectum', code: '600', target: '60' },
+    Tuple { site: 'rectum', code: '700', target: '70' }, Tuple { site: 'rectum', code: '800', target: '80' },
+    Tuple { site: 'rectum', code: '900', target: '90' }, Tuple { site: 'rectum', code: '990', target: '99' },
+    Tuple { site: 'salivary', code: '000', target: '00' }, Tuple { site: 'salivary', code: '100', target: '10' },
+    Tuple { site: 'salivary', code: '110', target: '11' }, Tuple { site: 'salivary', code: '120', target: '12' },
+    Tuple { site: 'salivary', code: '130', target: '13' }, Tuple { site: 'salivary', code: '140', target: '14' },
+    Tuple { site: 'salivary', code: '200', target: '20' }, Tuple { site: 'salivary', code: '210', target: '21' },
+    Tuple { site: 'salivary', code: '220', target: '22' }, Tuple { site: 'salivary', code: '230', target: '23' },
+    Tuple { site: 'salivary', code: '240', target: '24' }, Tuple { site: 'salivary', code: '250', target: '25' },
+    Tuple { site: 'salivary', code: '260', target: '26' }, Tuple { site: 'salivary', code: '270', target: '27' },
+    Tuple { site: 'salivary', code: '300', target: '30' }, Tuple { site: 'salivary', code: '310', target: '31' },
+    Tuple { site: 'salivary', code: '320', target: '32' }, Tuple { site: 'salivary', code: '330', target: '33' },
+    Tuple { site: 'salivary', code: '340', target: '34' }, Tuple { site: 'salivary', code: '350', target: '35' },
+    Tuple { site: 'salivary', code: '360', target: '36' }, Tuple { site: 'salivary', code: '370', target: '37' },
+    Tuple { site: 'salivary', code: '380', target: '38' }, Tuple { site: 'salivary', code: '400', target: '40' },
+    Tuple { site: 'salivary', code: '410', target: '41' }, Tuple { site: 'salivary', code: '420', target: '42' },
+    Tuple { site: 'salivary', code: '500', target: '50' }, Tuple { site: 'salivary', code: '510', target: '51' },
+    Tuple { site: 'salivary', code: '520', target: '52' }, Tuple { site: 'salivary', code: '530', target: '53' },
+    Tuple { site: 'salivary', code: '800', target: '80' }, Tuple { site: 'salivary', code: '900', target: '90' },
+    Tuple { site: 'salivary', code: '990', target: '99' }, Tuple { site: 'skin', code: '000', target: '00' },
+    Tuple { site: 'skin', code: '100', target: '10' }, Tuple { site: 'skin', code: '110', target: '11' },
+    Tuple { site: 'skin', code: '120', target: '12' }, Tuple { site: 'skin', code: '130', target: '13' },
+    Tuple { site: 'skin', code: '140', target: '14' }, Tuple { site: 'skin', code: '200', target: '20' },
+    Tuple { site: 'skin', code: '220', target: null as String }, Tuple { site: 'skin', code: '230', target: null as String },
+    Tuple { site: 'skin', code: '240', target: null as String }, Tuple { site: 'skin', code: '300', target: '34' },
+    Tuple { site: 'skin', code: '310', target: '34' }, Tuple { site: 'skin', code: '320', target: '34' },
+    Tuple { site: 'skin', code: '500', target: null as String }, Tuple { site: 'skin', code: '510', target: null as String },
+    Tuple { site: 'skin', code: '520', target: null as String }, Tuple { site: 'skin', code: '530', target: null as String },
+    Tuple { site: 'skin', code: '540', target: null as String }, Tuple { site: 'skin', code: '600', target: '60' },
+    Tuple { site: 'skin', code: '900', target: '90' }, Tuple { site: 'skin', code: '990', target: '99' },
+    Tuple { site: 'spleen', code: '000', target: '00' }, Tuple { site: 'spleen', code: '190', target: '19' },
+    Tuple { site: 'spleen', code: '210', target: '21' }, Tuple { site: 'spleen', code: '220', target: '22' },
+    Tuple { site: 'spleen', code: '800', target: '80' }, Tuple { site: 'spleen', code: '900', target: '90' },
+    Tuple { site: 'spleen', code: '990', target: '99' }, Tuple { site: 'stomach', code: '000', target: '00' },
+    Tuple { site: 'stomach', code: '100', target: '10' }, Tuple { site: 'stomach', code: '110', target: '11' },
+    Tuple { site: 'stomach', code: '120', target: '12' }, Tuple { site: 'stomach', code: '130', target: '13' },
+    Tuple { site: 'stomach', code: '140', target: '14' }, Tuple { site: 'stomach', code: '200', target: '20' },
+    Tuple { site: 'stomach', code: '210', target: '21' }, Tuple { site: 'stomach', code: '220', target: '22' },
+    Tuple { site: 'stomach', code: '230', target: '23' }, Tuple { site: 'stomach', code: '240', target: '24' },
+    Tuple { site: 'stomach', code: '250', target: '25' }, Tuple { site: 'stomach', code: '260', target: '26' },
+    Tuple { site: 'stomach', code: '270', target: '27' }, Tuple { site: 'stomach', code: '2E0', target: '2E' },
+    Tuple { site: 'stomach', code: '2M0', target: '2M' }, Tuple { site: 'stomach', code: '300', target: '30' },
+    Tuple { site: 'stomach', code: '310', target: '31' }, Tuple { site: 'stomach', code: '320', target: '32' },
+    Tuple { site: 'stomach', code: '330', target: '33' }, Tuple { site: 'stomach', code: '400', target: '40' },
+    Tuple { site: 'stomach', code: '410', target: '41' }, Tuple { site: 'stomach', code: '420', target: '42' },
+    Tuple { site: 'stomach', code: '500', target: '50' }, Tuple { site: 'stomach', code: '510', target: '51' },
+    Tuple { site: 'stomach', code: '520', target: '52' }, Tuple { site: 'stomach', code: '600', target: '60' },
+    Tuple { site: 'stomach', code: '610', target: '61' }, Tuple { site: 'stomach', code: '620', target: '62' },
+    Tuple { site: 'stomach', code: '630', target: '63' }, Tuple { site: 'stomach', code: '800', target: '80' },
+    Tuple { site: 'stomach', code: '900', target: '90' }, Tuple { site: 'stomach', code: '990', target: '99' },
+    Tuple { site: 'testis', code: '000', target: '00' }, Tuple { site: 'testis', code: '120', target: '12' },
+    Tuple { site: 'testis', code: '200', target: '20' }, Tuple { site: 'testis', code: '300', target: '30' },
+    Tuple { site: 'testis', code: '400', target: '40' }, Tuple { site: 'testis', code: '800', target: '80' },
+    Tuple { site: 'testis', code: '900', target: '90' }, Tuple { site: 'testis', code: '990', target: '99' },
+    Tuple { site: 'thyroid', code: '000', target: '00' }, Tuple { site: 'thyroid', code: '130', target: '13' },
+    Tuple { site: 'thyroid', code: '200', target: '25' }, Tuple { site: 'thyroid', code: '210', target: '26' },
+    Tuple { site: 'thyroid', code: '220', target: '27' }, Tuple { site: 'thyroid', code: '250', target: '20' },
+    Tuple { site: 'thyroid', code: '251', target: '21' }, Tuple { site: 'thyroid', code: '252', target: '22' },
+    Tuple { site: 'thyroid', code: '253', target: '23' }, Tuple { site: 'thyroid', code: '300', target: '30' },
+    Tuple { site: 'thyroid', code: '400', target: '40' }, Tuple { site: 'thyroid', code: '500', target: '50' },
+    Tuple { site: 'thyroid', code: '800', target: '80' }, Tuple { site: 'thyroid', code: '900', target: '90' },
+    Tuple { site: 'thyroid', code: '990', target: '99' }, Tuple { site: 'unknown', code: '980', target: '98' }
+  }
+// END GENERATED surgery-code-map

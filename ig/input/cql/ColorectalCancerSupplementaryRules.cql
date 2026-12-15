@@ -15,7 +15,7 @@ ColorectalCancerSupplementaryRules：大腸癌的補充判讀規則。
 各自做過檢驗時，需要改用 Onco."About Condition" 限定腫瘤，見待確認事項。
 */
 
-library ColorectalCancerSupplementaryRules version '0.2.0-preview.3'
+library ColorectalCancerSupplementaryRules version '0.2.0-preview.4'
 
 using FHIR version '4.0.1'
 

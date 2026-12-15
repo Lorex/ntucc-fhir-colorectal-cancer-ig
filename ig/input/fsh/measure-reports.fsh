@@ -5,17 +5,17 @@ Instance: SyntheticSummaryReport01
 InstanceOf: MeasureReport
 Usage: #example
 Title: "合成摘要報告－大腸癌指標 1"
-Description: "以本 IG 116 個合成個案（量測期間 2025-01-01～2025-12-31，另有 4 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 crc-qi-01 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"
+Description: "以本 IG 123 個合成個案（量測期間 2025-01-01～2025-12-31，另有 4 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 crc-qi-01 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"
 * id = "synthetic-summary-crc-qi-01"
 * language = #zh-TW
 * status = #complete
 * type = #summary
-* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-01|0.2.0-preview.3"
+* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-01|0.2.0-preview.4"
 * date = "2026-12-15"
 * period.start = "2025-01-01"
 * period.end = "2025-12-31"
 * group.population[0].code = $MeasurePopulation#initial-population
-* group.population[0].count = 97
+* group.population[0].count = 104
 * group.population[1].code = $MeasurePopulation#denominator
 * group.population[1].count = 15
 * group.population[2].code = $MeasurePopulation#denominator-exclusion
@@ -28,40 +28,40 @@ Instance: SyntheticSummaryReport02
 InstanceOf: MeasureReport
 Usage: #example
 Title: "合成摘要報告－大腸癌指標 2"
-Description: "以本 IG 116 個合成個案（量測期間 2025-01-01～2025-12-31，另有 4 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 crc-qi-02 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"
+Description: "以本 IG 123 個合成個案（量測期間 2025-01-01～2025-12-31，另有 4 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 crc-qi-02 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"
 * id = "synthetic-summary-crc-qi-02"
 * language = #zh-TW
 * status = #complete
 * type = #summary
-* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-02|0.2.0-preview.3"
+* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-02|0.2.0-preview.4"
 * date = "2026-12-15"
 * period.start = "2025-01-01"
 * period.end = "2025-12-31"
 * group.population[0].code = $MeasurePopulation#initial-population
-* group.population[0].count = 97
+* group.population[0].count = 104
 * group.population[1].code = $MeasurePopulation#denominator
-* group.population[1].count = 53
+* group.population[1].count = 56
 * group.population[2].code = $MeasurePopulation#denominator-exclusion
 * group.population[2].count = 4
 * group.population[3].code = $MeasurePopulation#numerator
-* group.population[3].count = 44
-* group.measureScore.value = 0.8980
+* group.population[3].count = 47
+* group.measureScore.value = 0.9038
 
 Instance: SyntheticSummaryReport03
 InstanceOf: MeasureReport
 Usage: #example
 Title: "合成摘要報告－大腸癌指標 3"
-Description: "以本 IG 116 個合成個案（量測期間 2025-01-01～2025-12-31，另有 4 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 crc-qi-03 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"
+Description: "以本 IG 123 個合成個案（量測期間 2025-01-01～2025-12-31，另有 4 個自帶量測期間或新資料模型無法表示的個案不計入）計算的 crc-qi-03 摘要 MeasureReport，僅示範輸出格式，不代表任何醫院的實際表現。"
 * id = "synthetic-summary-crc-qi-03"
 * language = #zh-TW
 * status = #complete
 * type = #summary
-* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-03|0.2.0-preview.3"
+* measure = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Measure/crc-qi-03|0.2.0-preview.4"
 * date = "2026-12-15"
 * period.start = "2025-01-01"
 * period.end = "2025-12-31"
 * group.population[0].code = $MeasurePopulation#initial-population
-* group.population[0].count = 97
+* group.population[0].count = 104
 * group.population[1].code = $MeasurePopulation#denominator
 * group.population[1].count = 12
 * group.population[2].code = $MeasurePopulation#denominator-exclusion

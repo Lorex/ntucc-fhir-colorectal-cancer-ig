@@ -10,9 +10,11 @@ the two implementations can be compared case by case on the same synthetic data.
 
 from __future__ import annotations
 
+import csv
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 from reference.cohort import BLANKS, assemble_cohort, is_blank, normalise_site
@@ -69,6 +71,40 @@ def registry_int(raw: str | None) -> int | None:
 
 def normalized_site(raw: str | None) -> str | None:
     return normalise_site(raw)
+
+
+# Three-character surgery codes (registry manual of ROC year 114) to the
+# two-character codes the indicator text uses, per site group. Generated from
+# the shared CQL library by scripts/build_surgery_map.py. The mapping is the
+# series' own reading of the two manual editions, not yet confirmed (A-27).
+_SURGERY_MAP_FILE = Path(__file__).resolve().parent.parent / "mappings" / "twcr-surgery-3to2.csv"
+_SITE_GROUPS = {"C18": "colon", "C19": "rectosigmoid", "C20": "rectum"}
+
+
+def _load_surgery_map() -> dict[tuple[str, str], str]:
+    with _SURGERY_MAP_FILE.open(encoding="utf-8", newline="") as handle:
+        return {(r["site_group"], r["three_character_code"]): r["two_character_code"] for r in csv.DictReader(handle)}
+
+
+SURGERY_MAP = _load_surgery_map()
+
+
+def surgery_two_character_code(raw: str | None, site: str | None) -> str | None:
+    """Two-character codes are returned as they are. Three-character codes
+    are looked up by the site group of the normalised primary site (C187).
+    Anything else, a missing site, or a code the group does not have -> None."""
+    if raw is None:
+        return None
+    if len(raw) == 2:
+        return raw
+    if len(raw) == 3 and site is not None:
+        return SURGERY_MAP.get((_SITE_GROUPS.get(site[:3]), raw))
+    return None
+
+
+def surgery_between(raw: str | None, site: str | None, low: int, high: int) -> bool:
+    code = surgery_two_character_code(raw, site)
+    return code is not None and re.fullmatch(r"[0-9]{2}", code) is not None and low <= int(code) <= high
 
 
 def leading_digit(raw: str | None) -> str | None:
@@ -138,9 +174,8 @@ def evaluate(fields: dict[str, str], polyp: PolypFacts, period: tuple[date, date
 
     # --- crc-qi-02 -----------------------------------------------------------
     site = normalized_site(f("2.6"))
-    surgery = registry_int(f("4.1.4"))
     out["Is Colon Excluding Appendix"] = site in COLON_EXCLUDING_APPENDIX  # D2-SITE
-    out["Has Resection Surgery 30 To 90"] = surgery is not None and 30 <= surgery <= 90  # D2-SURG / X2-POLYP
+    out["Has Resection Surgery 30 To 90"] = surgery_between(f("4.1.4"), site, 30, 90)  # D2-SURG / X2-POLYP
     out["Is Pathological Stage I To III"] = leading_digit(f("3.13")) in {"1", "2", "3"}  # D2-PSTAGE
     out["Denominator 2"] = (
         ip

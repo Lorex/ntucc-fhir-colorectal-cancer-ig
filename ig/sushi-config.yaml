@@ -5,7 +5,7 @@ title: 臺灣大腸癌診療核心測量指標實作指引 (TW Colorectal Cancer
 description: 以 FHIR Measure 與 CQL 表達國民健康署「115 年癌症診療核心測量指標」大腸癌診療的三項指標（含 115/06/18 修訂的附件），並納入臨床醫師提供的院內判讀規則。癌症登記資料直接使用臺灣癌症登記長表實作指引（癌登長表 IG）的 Profiles 與共用臨床規則，本指引只定義指標 1（醫院自行申報）另外需要的臨床事實與收錄資料說明第五點的外院資料宣告。本指引是草稿，不是衛生福利部、國民健康署、中央健康保險署、國家衛生研究院、HL7 International 或 HL7 Taiwan 的官方出版物，指標的正式定義以國民健康署公告為準。
 status: draft
 experimental: false
-version: 0.2.0-preview.3
+version: 0.2.0-preview.4
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: ci-build

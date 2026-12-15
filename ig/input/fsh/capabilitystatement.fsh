@@ -32,7 +32,7 @@ Usage: #definition
 Title: "大腸癌診療核心測量指標伺服器能力聲明"
 * id = "crc-qi-server"
 * url = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/CapabilityStatement/crc-qi-server"
-* version = "0.2.0-preview.3"
+* version = "0.2.0-preview.4"
 * name = "CRCQIMeasureServerCapabilityStatement"
 * title = "大腸癌診療核心測量指標伺服器能力聲明"
 * language = #zh-TW

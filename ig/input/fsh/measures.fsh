@@ -12,7 +12,7 @@ Description: "115 年大腸癌診療核心測量指標 3 項的群體條件。�
 * url = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerCoreIndicators"
 * language = #zh-TW
 * name = "ColorectalCancerCoreIndicators"
-* version = "0.2.0-preview.3"
+* version = "0.2.0-preview.4"
 * date = "2026-12-15"
 * insert HPASourceCitation
 * status = #draft
@@ -34,7 +34,7 @@ Description: "臨床醫師提供的院內品質指標與判讀規則中，國民
 * url = "https://healthymind-tech.github.io/ntucc-fhir-colorectal-cancer-ig/Library/ColorectalCancerSupplementaryRules"
 * language = #zh-TW
 * name = "ColorectalCancerSupplementaryRules"
-* version = "0.2.0-preview.3"
+* version = "0.2.0-preview.4"
 * date = "2026-12-15"
 * status = #draft
 * experimental = false
@@ -66,7 +66,7 @@ RuleSet: HPASourceCitation
 
 RuleSet: CRCMeasureCommon
 * language = #zh-TW
-* version = "0.2.0-preview.3"
+* version = "0.2.0-preview.4"
 * status = #draft
 * experimental = false
 * date = "2026-12-15"

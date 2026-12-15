@@ -22,7 +22,7 @@ CQL 專章（cql.html）與各指引專章。
 Library 資源的 version 改成 IG 版號，兩者不同時下游 include 會找不到本 library。
 tools/check-cql-version.sh 會檢查。
 */
-library TWOncoCommon version '0.3.5'
+library TWOncoCommon version '0.3.8'
 
 using FHIR version '4.0.1'
 
