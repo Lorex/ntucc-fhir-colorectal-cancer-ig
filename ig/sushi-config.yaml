@@ -164,7 +164,6 @@ menu:
 
 parameters:
   path-binary: input/cql
-  path-expansion-params: '../../input/exp-params.json'
   # Self-assigned ISO/IEC 9834-8 (X.667) root: 2.25 + UUIDv5(URL namespace, canonical).
   # See OID_ASSIGNMENT.md. The generated ig/oids.ini register must be committed.
   auto-oid-root: 2.25.142027862386738326818551980187783253635
