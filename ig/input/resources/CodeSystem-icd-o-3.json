@@ -4,10 +4,10 @@
   "url": "http://terminology.hl7.org/CodeSystem/icd-o-3",
   "version": "2000-tw",
   "name": "ICDO3MorphologyFragment",
-  "title": "ICD-O-3 形態碼與名稱",
+  "title": "ICD-O-3 代碼與名稱",
   "status": "draft",
   "experimental": false,
-  "date": "2026-12-15T08:57:28+00:00",
+  "date": "2026-12-15T12:37:14+00:00",
   "publisher": "TW Oncology FHIR IG 工作小組",
   "contact": [
     {
@@ -20,7 +20,7 @@
       ]
     }
   ],
-  "description": "國際疾病分類腫瘤學第三版（ICD-O-3）形態碼的部分清單，收錄癌症系列各實作指引目前用到的形態碼與英文名稱，用來辨識代碼，並檢查資料中的代碼名稱是否正確。這份清單不是完整的 ICD-O-3，也沒有部位碼，清單以外的形態碼一樣可以使用。每個代碼只附一個英文名稱，沒有定義、同義詞與階層。",
+  "description": "國際疾病分類腫瘤學第三版（ICD-O-3）代碼的部分清單，收錄癌症系列各實作指引目前用到的形態碼、少數部位碼與英文名稱，用來辨識代碼，並檢查資料中的代碼名稱是否正確。這份清單不是完整的 ICD-O-3，清單以外的代碼一樣可以使用。每個代碼只附一個英文名稱，沒有定義、同義詞與階層。",
   "copyright": "ICD-O-3 的著作權屬於世界衛生組織（World Health Organization）。這份清單的代碼與英文名稱取自 ICD-O-3，只收錄癌症系列實作指引用到的少數代碼，用途限於辨識代碼與驗證資料，不能取代 ICD-O-3 的代碼表。實作者請依世界衛生組織的授權條款取得與使用完整的代碼表。",
   "caseSensitive": false,
   "content": "fragment",
@@ -243,6 +243,66 @@
     {
       "code": "9875/3",
       "display": "Chronic myelogenous leukemia, BCR/ABL positive"
+    },
+    {
+      "code": "8023/3",
+      "display": "Nuclear protein in testis (NUT) associated carcinoma"
+    },
+    {
+      "code": "8140/2",
+      "display": "Adenocarcinoma in situ, NOS"
+    },
+    {
+      "code": "8250/2",
+      "display": "Adenocarcinoma in situ of the lung, non-mucinous"
+    },
+    {
+      "code": "8253/2",
+      "display": "Adenocarcinoma in situ of the lung, mucinous"
+    },
+    {
+      "code": "8580/3",
+      "display": "Thymoma, NOS"
+    },
+    {
+      "code": "8581/3",
+      "display": "Thymoma, type A"
+    },
+    {
+      "code": "8582/3",
+      "display": "Thymoma, type AB"
+    },
+    {
+      "code": "8583/3",
+      "display": "Thymoma, type B1"
+    },
+    {
+      "code": "8584/3",
+      "display": "Thymoma, type B2"
+    },
+    {
+      "code": "8585/3",
+      "display": "Thymoma, type B3"
+    },
+    {
+      "code": "8586/3",
+      "display": "Thymic carcinoma, NOS"
+    },
+    {
+      "code": "9050/3",
+      "display": "Mesothelioma, malignant"
+    },
+    {
+      "code": "9051/3",
+      "display": "Fibrous mesothelioma, malignant"
+    },
+    {
+      "code": "9052/3",
+      "display": "Epithelioid mesothelioma, malignant"
+    },
+    {
+      "code": "9053/3",
+      "display": "Mesothelioma, biphasic, malignant"
     },
     {
       "code": "C18.0",
